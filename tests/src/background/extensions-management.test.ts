@@ -8,6 +8,7 @@ import {
 import { ExtensionsManagement } from '../../../src/background/extensions-management';
 import { ExtensionsUpdateStorage } from '../../../src/background/extensions-update-storage';
 import { settingsStorage } from '../../../src/background/settings-storage';
+import { DEFAULT_SETTINGS } from '../../../src/common/types/settings-types';
 
 import type { BadgeService } from '../../../src/background/badge-service';
 import type { ManagementAdapter } from '../../../src/background/management-adapter';
@@ -1051,6 +1052,7 @@ describe('management', () => {
             security: {
                 autoDisableOnUpdate: true,
             },
+            appearance: DEFAULT_SETTINGS.appearance,
         });
 
         const extensionsManagement = new ExtensionsManagement(

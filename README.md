@@ -13,11 +13,12 @@ A browser extension that tracks when your installed extensions are updated.
 - **Update notifications** - Get notified when extensions are updated with version info
 - **Update history** - View all updates with unread badge counter
 - **Notification actions** - View details, visit homepage, open Web Store, enable, or uninstall
-- **Settings** - Configure notifications and Web Store button visibility
+- **Settings** - Configure notifications and auto-disable on update
+- **Light and dark themes** - Follow the browser or pick a theme in Settings
 
 ## Development
 
-**Prerequisites:** Node.js v18+, pnpm
+**Prerequisites:** Node.js v24, pnpm
 
 ```bash
 # Install dependencies

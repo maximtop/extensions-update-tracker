@@ -12,6 +12,7 @@ const sourceManifest = {
         type: 'module',
     },
     incognito: 'split',
+    minimum_chrome_version: '123',
 };
 
 describe('buildManifest', () => {
@@ -23,6 +24,10 @@ describe('buildManifest', () => {
                 type: 'module',
             },
         });
+    });
+
+    it.each([Browser.Chrome, Browser.Edge])('keeps the minimum Chromium version for %s', (browser) => {
+        expect(buildManifest(sourceManifest, browser, '1.3.1')).toHaveProperty('minimum_chrome_version', '123');
     });
 
     it('creates an AMO-compatible Firefox manifest without changing permissions', () => {

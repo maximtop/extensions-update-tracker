@@ -207,6 +207,30 @@
         "message": "Quando uma extensão é atualizada, ela é desativada até você revisar a mudança e reativá-la. Você receberá uma notificação com um botão para ativar.",
         "description": "Explanation of the auto-disable security setting and what to expect after enabling it"
     },
+    "options_settings_section_appearance": {
+        "message": "Aparência",
+        "description": "Appearance settings section header"
+    },
+    "options_settings_theme": {
+        "message": "Tema",
+        "description": "Title of the color theme setting"
+    },
+    "options_settings_theme_desc": {
+        "message": "\"Sistema\" segue o modo claro ou escuro do navegador.",
+        "description": "Explanation of the System option of the color theme setting"
+    },
+    "options_settings_theme_system": {
+        "message": "Sistema",
+        "description": "Color theme option: follow the browser"
+    },
+    "options_settings_theme_light": {
+        "message": "Claro",
+        "description": "Color theme option: light"
+    },
+    "options_settings_theme_dark": {
+        "message": "Escuro",
+        "description": "Color theme option: dark"
+    },
     "options_settings_mute_extension": {
         "message": "Silenciar",
         "description": "Button to mute extension notifications in settings"
@@ -332,7 +356,7 @@
         "description": "Reset settings section header"
     },
     "options_settings_reset_desc": {
-        "message": "Restaura as preferências de notificações e segurança aos valores originais. O histórico de atualizações não é removido.",
+        "message": "Restaura todas as configurações aos valores originais. O histórico de atualizações não é removido.",
         "description": "Explanation of what the reset settings action does"
     },
     "options_tracker_status": {

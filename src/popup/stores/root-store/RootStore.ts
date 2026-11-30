@@ -19,7 +19,7 @@ export class RootStore {
      * Creates the feature stores owned by this root store.
      */
     constructor() {
-        this.settingsStore = new SettingsStore(this);
+        this.settingsStore = new SettingsStore();
         this.popupUpdatesStore = new PopupUpdatesStore();
     }
 }

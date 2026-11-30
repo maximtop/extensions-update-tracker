@@ -23,6 +23,7 @@ type ExtensionManifest = Record<string, unknown> & {
         [key: string]: unknown;
     };
     incognito?: string;
+    minimum_chrome_version?: string;
 };
 
 /**
@@ -54,6 +55,7 @@ export const buildManifest = (
             scripts: [serviceWorker],
         };
         delete manifest.incognito;
+        delete manifest.minimum_chrome_version;
         manifest.browser_specific_settings = {
             gecko: {
                 id: FIREFOX_GECKO_ID,

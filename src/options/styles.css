@@ -579,6 +579,19 @@ h2 {
     text-align: left;
 }
 
+/* A setting with a control other than a switch (e.g. the theme segments):
+   same rhythm as a switch row, but only the control is interactive */
+.setting-row {
+    min-height: 82px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+}
+
 .switch-row:disabled {
     cursor: not-allowed;
     color: var(--muted);
@@ -605,8 +618,7 @@ h2 {
     width: 48px;
     height: 28px;
     border-radius: 999px;
-    /* Off-state track needs >= 3:1 against the page background (WCAG 1.4.11) */
-    background: oklch(0.655 0.012 248);
+    background: var(--switch-track);
     transition: background 180ms ease;
 }
 
@@ -619,7 +631,7 @@ h2 {
     top: 3px;
     border-radius: 50%;
     background: var(--bg);
-    box-shadow: 0 1px 4px color-mix(in oklch, var(--fg) 18%, transparent);
+    box-shadow: 0 1px 4px color-mix(in oklch, var(--shadow-color) 18%, transparent);
     transition: transform 180ms ease;
 }
 
@@ -714,7 +726,7 @@ h2 {
     border-radius: var(--radius);
     background: var(--fg);
     color: var(--bg);
-    box-shadow: 0 10px 30px color-mix(in oklch, var(--fg) 25%, transparent);
+    box-shadow: 0 10px 30px color-mix(in oklch, var(--shadow-color) 25%, transparent);
     animation: fade-in 180ms ease;
 }
 
@@ -728,11 +740,17 @@ h2 {
     border: 0;
     border-radius: 7px;
     background: transparent;
-    color: oklch(0.8 0.09 262);
+    color: var(--accent-on-inverse);
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
     transition: color 160ms ease, background 160ms ease;
+}
+
+/* The toast is an inverted surface: the global --accent focus ring
+   falls below 3:1 against it */
+.toast-action:focus-visible {
+    outline-color: var(--accent-on-inverse);
 }
 
 .toast-action:hover {
@@ -748,7 +766,7 @@ h2 {
     display: grid;
     place-items: center;
     padding: 20px;
-    background: color-mix(in oklch, var(--fg) 32%, transparent);
+    background: var(--scrim);
     backdrop-filter: blur(5px);
     animation: fade-in 180ms ease;
 }
@@ -769,7 +787,7 @@ h2 {
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     background: var(--bg);
-    box-shadow: 0 24px 70px color-mix(in oklch, var(--fg) 24%, transparent);
+    box-shadow: 0 24px 70px color-mix(in oklch, var(--shadow-color) 24%, transparent);
 }
 
 .modal-title {

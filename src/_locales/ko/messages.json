@@ -207,6 +207,30 @@
         "message": "확장 프로그램이 업데이트되면 변경 내용을 확인하고 다시 활성화할 때까지 비활성화됩니다. 활성화 버튼이 있는 알림이 표시됩니다.",
         "description": "Explanation of the auto-disable security setting and what to expect after enabling it"
     },
+    "options_settings_section_appearance": {
+        "message": "모양",
+        "description": "Appearance settings section header"
+    },
+    "options_settings_theme": {
+        "message": "테마",
+        "description": "Title of the color theme setting"
+    },
+    "options_settings_theme_desc": {
+        "message": "‘시스템’은 브라우저의 라이트 또는 다크 모드를 따릅니다.",
+        "description": "Explanation of the System option of the color theme setting"
+    },
+    "options_settings_theme_system": {
+        "message": "시스템",
+        "description": "Color theme option: follow the browser"
+    },
+    "options_settings_theme_light": {
+        "message": "라이트",
+        "description": "Color theme option: light"
+    },
+    "options_settings_theme_dark": {
+        "message": "다크",
+        "description": "Color theme option: dark"
+    },
     "options_settings_mute_extension": {
         "message": "음소거",
         "description": "Button to mute extension notifications in settings"
@@ -332,7 +356,7 @@
         "description": "Reset settings section header"
     },
     "options_settings_reset_desc": {
-        "message": "알림 및 보안 설정을 원래 값으로 되돌립니다. 업데이트 기록은 삭제되지 않습니다.",
+        "message": "모든 설정을 원래 값으로 되돌립니다. 업데이트 기록은 삭제되지 않습니다.",
         "description": "Explanation of what the reset settings action does"
     },
     "options_tracker_status": {

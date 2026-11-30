@@ -207,6 +207,30 @@
         "message": "Quand une extension se met à jour, elle est désactivée jusqu'à ce que vous vérifiiez le changement et la réactiviez. Vous recevrez une notification avec un bouton d'activation.",
         "description": "Explanation of the auto-disable security setting and what to expect after enabling it"
     },
+    "options_settings_section_appearance": {
+        "message": "Apparence",
+        "description": "Appearance settings section header"
+    },
+    "options_settings_theme": {
+        "message": "Thème",
+        "description": "Title of the color theme setting"
+    },
+    "options_settings_theme_desc": {
+        "message": "« Système » suit le mode clair ou sombre du navigateur.",
+        "description": "Explanation of the System option of the color theme setting"
+    },
+    "options_settings_theme_system": {
+        "message": "Système",
+        "description": "Color theme option: follow the browser"
+    },
+    "options_settings_theme_light": {
+        "message": "Clair",
+        "description": "Color theme option: light"
+    },
+    "options_settings_theme_dark": {
+        "message": "Sombre",
+        "description": "Color theme option: dark"
+    },
     "options_settings_mute_extension": {
         "message": "Mettre en sourdine",
         "description": "Button to mute extension notifications in settings"
@@ -332,7 +356,7 @@
         "description": "Reset settings section header"
     },
     "options_settings_reset_desc": {
-        "message": "Rétablit les préférences de notifications et de sécurité à leurs valeurs d’origine. L’historique des mises à jour est conservé.",
+        "message": "Rétablit tous les paramètres à leurs valeurs d’origine. L’historique des mises à jour est conservé.",
         "description": "Explanation of what the reset settings action does"
     },
     "options_tracker_status": {

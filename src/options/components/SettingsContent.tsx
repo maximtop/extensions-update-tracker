@@ -1,15 +1,40 @@
 /**
- * @file Settings tab content: notification, security, and reset sections.
+ * @file Settings tab content: notification, security, appearance, and reset sections.
  */
 
 import { observer } from 'mobx-react-lite';
 import React, { useState } from 'react';
 
 import { SUPPORTS_EXTENSION_STATE_CHANGES } from '../../common/browser-target';
+import { ThemeMode } from '../../common/types/settings-types';
 import { t } from '../../common/utils/i18n';
 import { useRootStore } from '../stores/root-store';
 
 import { ConfirmDialog } from './ConfirmDialog';
+
+/**
+ * A color theme choice and the translation key of its label.
+ */
+interface ThemeOption {
+    /**
+     * Theme the option switches to.
+     */
+    theme: ThemeMode;
+
+    /**
+     * Translation key of the option's label.
+     */
+    labelKey: string;
+}
+
+/**
+ * Color theme choices, in display order.
+ */
+const THEME_OPTIONS: ThemeOption[] = [
+    { theme: ThemeMode.System, labelKey: 'options_settings_theme_system' },
+    { theme: ThemeMode.Light, labelKey: 'options_settings_theme_light' },
+    { theme: ThemeMode.Dark, labelKey: 'options_settings_theme_dark' },
+];
 
 /**
  * Props for SwitchRow.
@@ -87,7 +112,7 @@ function SwitchRow({
 
 /**
  * Settings content component
- * Contains all settings sections: notifications, security, and reset
+ * Contains all settings sections: notifications, security, appearance, and reset
  */
 export const SettingsContent: React.FC = observer(() => {
     const { settingsStore } = useRootStore();
@@ -155,6 +180,44 @@ export const SettingsContent: React.FC = observer(() => {
                     </div>
                 </section>
             )}
+
+            <section className="settings-section">
+                <h2>{t('options_settings_section_appearance')}</h2>
+
+                <div className="switch-list">
+                    <div className="setting-row">
+                        <span>
+                            <span className="switch-title" id="theme-label">
+                                {t('options_settings_theme')}
+                            </span>
+                            <span className="switch-description" id="theme-description">
+                                {t('options_settings_theme_desc')}
+                            </span>
+                        </span>
+                        <div
+                            className="segments"
+                            role="group"
+                            aria-labelledby="theme-label"
+                            aria-describedby="theme-description"
+                        >
+                            {THEME_OPTIONS.map(({ theme, labelKey }) => (
+                                <button
+                                    key={theme}
+                                    type="button"
+                                    className="segment"
+                                    data-testid={`theme-option-${theme}`}
+                                    aria-pressed={settings.appearance.theme === theme}
+                                    onClick={() => {
+                                        void settingsStore.setTheme(theme);
+                                    }}
+                                >
+                                    {t(labelKey)}
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            </section>
 
             {/* Reset Section */}
             <section className="settings-section">

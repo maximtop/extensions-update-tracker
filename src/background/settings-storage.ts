@@ -72,6 +72,11 @@ export class SettingsStorage {
 
     /**
      * Settles once the first read from storage has finished.
+     *
+     * A message that wakes the service worker is handled before that, while
+     * the in-memory settings are still the defaults. Answers and writes wait
+     * for it: a write merged into the defaults would wipe the stored settings,
+     * and the late read would then replace what the write left in memory.
      */
     private readonly initialLoad: Promise<UserSettings>;
 
@@ -98,6 +103,7 @@ export class SettingsStorage {
      * @param settings Complete settings object to persist and adopt.
      */
     async save(settings: UserSettings): Promise<void> {
+        await this.initialLoad;
         await storageService.set(SETTINGS_KEY, settings);
         this.settings = settings;
         this.notifyListeners();
@@ -111,6 +117,7 @@ export class SettingsStorage {
      * than replaced.
      */
     async update(partial: Partial<UserSettings>): Promise<void> {
+        await this.initialLoad;
         const updated = {
             ...this.settings,
             ...partial,
@@ -144,9 +151,7 @@ export class SettingsStorage {
 
     /**
      * Get current settings once they have been read from storage.
-     *
-     * A message that wakes the service worker is handled before the first read
-     * finishes, and {@link get} would answer it with the defaults.
+     * Until then {@link get} returns the defaults.
      */
     async getLoaded(): Promise<UserSettings> {
         await this.initialLoad;
@@ -180,6 +185,7 @@ export class SettingsStorage {
      * @param muted Whether the extension's update notifications should be muted.
      */
     async setExtensionMuted(extensionId: string, muted: boolean): Promise<void> {
+        await this.initialLoad;
         const mutedExtensions = {
             ...this.settings.extensionPreferences.mutedExtensions,
         };

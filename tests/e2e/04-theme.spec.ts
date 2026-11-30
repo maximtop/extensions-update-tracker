@@ -8,6 +8,12 @@ import type { Page } from '@playwright/test';
 const DARK_BRIGHTNESS_LIMIT = 128;
 
 /**
+ * How long to wait for a page to show the expected theme. Shorter than the
+ * test timeout, so a wrong theme fails on its assertion.
+ */
+const THEME_TIMEOUT_MS = 10000;
+
+/**
  * Reads how bright the page background is, from 0 (black) to 255 (white).
  * The color is painted onto a canvas because the computed value comes back in
  * whatever color space the stylesheet used.
@@ -39,7 +45,7 @@ const getBackgroundBrightness = (page: Page): Promise<number> => {
 const expectDarkPage = async (page: Page): Promise<void> => {
     await expect(async () => {
         expect(await getBackgroundBrightness(page)).toBeLessThan(DARK_BRIGHTNESS_LIMIT);
-    }).toPass();
+    }).toPass({ timeout: THEME_TIMEOUT_MS });
 };
 
 /**
@@ -50,7 +56,7 @@ const expectDarkPage = async (page: Page): Promise<void> => {
 const expectLightPage = async (page: Page): Promise<void> => {
     await expect(async () => {
         expect(await getBackgroundBrightness(page)).toBeGreaterThan(DARK_BRIGHTNESS_LIMIT);
-    }).toPass();
+    }).toPass({ timeout: THEME_TIMEOUT_MS });
 };
 
 /**

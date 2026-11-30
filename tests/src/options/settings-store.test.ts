@@ -95,6 +95,7 @@ describe('options SettingsStore theme', () => {
 
         await store.resetSettings();
 
+        expect(background.received).toContainEqual({ type: MessageType.ResetSettings });
         expect(store.settings.appearance.theme).toBe(ThemeMode.System);
         expect(document.documentElement.hasAttribute(THEME_ATTRIBUTE)).toBe(false);
     });

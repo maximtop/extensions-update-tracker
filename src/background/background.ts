@@ -40,7 +40,9 @@ const rpcHandlers = new RpcHandlers(
  * @returns Promise that resolves once settings and extension data have loaded.
  */
 const loadStorage = async () => {
-    await settingsStorage.load();
+    // The storage starts reading on creation; a second read could resolve after
+    // a write and put the settings from before it back in memory.
+    await settingsStorage.getLoaded();
     await extensionsUpdateStorage.init();
 };
 

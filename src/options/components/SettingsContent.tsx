@@ -190,9 +190,16 @@ export const SettingsContent: React.FC = observer(() => {
                             <span className="switch-title" id="theme-label">
                                 {t('options_settings_theme')}
                             </span>
-                            <span className="switch-description">{t('options_settings_theme_desc')}</span>
+                            <span className="switch-description" id="theme-description">
+                                {t('options_settings_theme_desc')}
+                            </span>
                         </span>
-                        <div className="segments" role="group" aria-labelledby="theme-label">
+                        <div
+                            className="segments"
+                            role="group"
+                            aria-labelledby="theme-label"
+                            aria-describedby="theme-description"
+                        >
                             {THEME_OPTIONS.map(({ theme, labelKey }) => (
                                 <button
                                     key={theme}

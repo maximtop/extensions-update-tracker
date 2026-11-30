@@ -747,6 +747,12 @@ h2 {
     transition: color 160ms ease, background 160ms ease;
 }
 
+/* The toast is an inverted surface: the global --accent focus ring
+   falls below 3:1 against it */
+.toast-action:focus-visible {
+    outline-color: var(--accent-on-inverse);
+}
+
 .toast-action:hover {
     color: var(--bg);
     background: color-mix(in oklch, var(--bg) 14%, transparent);

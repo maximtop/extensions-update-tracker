@@ -9,6 +9,7 @@ import {
 import { SettingsStorage } from '../../../src/background/settings-storage';
 import { DEFAULT_SETTINGS, ThemeMode } from '../../../src/common/types/settings-types';
 
+import type { UserSettings } from '../../../src/common/types/settings-types';
 import type { Mock } from 'vitest';
 
 interface MockedBrowser {
@@ -296,6 +297,76 @@ describe('SettingsStorage', () => {
             });
 
             expect(listener).not.toHaveBeenCalled();
+        });
+    });
+
+    // A message that wakes the service worker is handled right after the storage
+    // is created, while its first read is still in flight.
+    describe('writes that arrive before the stored settings are read', () => {
+        const storedSettings: UserSettings = {
+            notifications: {
+                enabled: false,
+                autoCloseTimeout: 20,
+                soundEnabled: false,
+            },
+            extensionPreferences: {
+                mutedExtensions: { 'ext-1': true },
+            },
+            security: {
+                autoDisableOnUpdate: true,
+            },
+            appearance: {
+                theme: ThemeMode.System,
+            },
+        };
+
+        /**
+         * Creates a storage whose first read stays pending until `finishRead` is called.
+         */
+        const createStorageOnColdStart = () => {
+            let finishRead = (): void => {};
+            browser.storage.local.get.mockReturnValueOnce(new Promise((resolve) => {
+                finishRead = () => resolve({ 'user-settings': storedSettings });
+            }));
+            return { coldStorage: new SettingsStorage(), finishRead: () => finishRead() };
+        };
+
+        it('should change only the updated setting', async () => {
+            const { coldStorage, finishRead } = createStorageOnColdStart();
+
+            const update = coldStorage.update({ appearance: { theme: ThemeMode.Dark } });
+            finishRead();
+            await update;
+
+            const expected = { ...storedSettings, appearance: { theme: ThemeMode.Dark } };
+            expect(browser.storage.local.set).toHaveBeenLastCalledWith({ 'user-settings': expected });
+            expect(coldStorage.get()).toEqual(expected);
+        });
+
+        it('should keep the other muted extensions when one more is muted', async () => {
+            const { coldStorage, finishRead } = createStorageOnColdStart();
+
+            const mute = coldStorage.setExtensionMuted('ext-2', true);
+            finishRead();
+            await mute;
+
+            const expected = {
+                ...storedSettings,
+                extensionPreferences: { mutedExtensions: { 'ext-1': true, 'ext-2': true } },
+            };
+            expect(browser.storage.local.set).toHaveBeenLastCalledWith({ 'user-settings': expected });
+            expect(coldStorage.get()).toEqual(expected);
+        });
+
+        it('should stay reset once the stored settings arrive', async () => {
+            const { coldStorage, finishRead } = createStorageOnColdStart();
+
+            const reset = coldStorage.reset();
+            finishRead();
+            await reset;
+
+            expect(browser.storage.local.set).toHaveBeenLastCalledWith({ 'user-settings': DEFAULT_SETTINGS });
+            expect(coldStorage.get()).toEqual(DEFAULT_SETTINGS);
         });
     });
 });

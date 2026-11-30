@@ -207,6 +207,30 @@
         "message": "拡張機能が更新されると、変更を確認して再度有効にするまで無効のままになります。有効化ボタン付きの通知が届きます。",
         "description": "Explanation of the auto-disable security setting and what to expect after enabling it"
     },
+    "options_settings_section_appearance": {
+        "message": "外観",
+        "description": "Appearance settings section header"
+    },
+    "options_settings_theme": {
+        "message": "テーマ",
+        "description": "Title of the color theme setting"
+    },
+    "options_settings_theme_desc": {
+        "message": "「システム」はブラウザのライトモード／ダークモードに合わせます。",
+        "description": "Explanation of the System option of the color theme setting"
+    },
+    "options_settings_theme_system": {
+        "message": "システム",
+        "description": "Color theme option: follow the browser"
+    },
+    "options_settings_theme_light": {
+        "message": "ライト",
+        "description": "Color theme option: light"
+    },
+    "options_settings_theme_dark": {
+        "message": "ダーク",
+        "description": "Color theme option: dark"
+    },
     "options_settings_mute_extension": {
         "message": "ミュート",
         "description": "Button to mute extension notifications in settings"
@@ -332,7 +356,7 @@
         "description": "Reset settings section header"
     },
     "options_settings_reset_desc": {
-        "message": "通知とセキュリティの設定を初期値に戻します。更新履歴は削除されません。",
+        "message": "すべての設定を初期値に戻します。更新履歴は削除されません。",
         "description": "Explanation of what the reset settings action does"
     },
     "options_tracker_status": {

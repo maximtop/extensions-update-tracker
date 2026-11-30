@@ -9,13 +9,15 @@ import {
 import { BadgeService } from '../../../src/background/badge-service';
 import { ExtensionsUpdateStorage } from '../../../src/background/extensions-update-storage';
 import { RpcHandlers } from '../../../src/background/message-handlers';
+import { SettingsStorage } from '../../../src/background/settings-storage';
 import { MessageDispatcherService } from '../../../src/common/messaging/message-handler';
 import { MessageType } from '../../../src/common/messaging/message-types';
+import { DEFAULT_SETTINGS, ThemeMode } from '../../../src/common/types/settings-types';
 
 import type { ManagementAdapter } from '../../../src/background/management-adapter';
-import type { SettingsStorage } from '../../../src/background/settings-storage';
 import type { StorageAdapter } from '../../../src/background/storage-adapter';
 import type { MessageHandler } from '../../../src/common/messaging/message-handler';
+import type { UserSettings } from '../../../src/common/types/settings-types';
 
 // Test-only shape exposing the private `handlers` map so tests can invoke
 // registered handlers directly, bypassing the runtime message listener.
@@ -33,9 +35,20 @@ type GetUpdatesResult = Record<string, {
     }[];
 }>;
 
+// browser.storage.local.get, replaceable per test to control when a read finishes
+const { storageLocalGet } = vi.hoisted(() => ({
+    storageLocalGet: vi.fn(async (): Promise<Record<string, unknown>> => ({})),
+}));
+
 // Mock webextension-polyfill before any imports
 vi.mock('webextension-polyfill', () => ({
     default: {
+        storage: {
+            local: {
+                get: storageLocalGet,
+                set: vi.fn(async (): Promise<void> => {}),
+            },
+        },
         action: {
             setBadgeText: vi.fn(),
             setBadgeBackgroundColor: vi.fn(),
@@ -291,6 +304,37 @@ describe('RpcHandlers', () => {
                 expect(storage['test-extension-id']!.updateHistory[0]!.isRead).toBe(false);
             }
             expect(refreshSpy).toHaveBeenCalled();
+        });
+    });
+
+    describe('GetSettings handler', () => {
+        it('should answer with the stored settings when the message arrives before they are read', async () => {
+            const storedSettings: UserSettings = {
+                ...DEFAULT_SETTINGS,
+                appearance: { theme: ThemeMode.Dark },
+            };
+            let finishStorageRead = (_stored: Record<string, unknown>): void => {};
+            storageLocalGet.mockReturnValueOnce(new Promise((resolve) => {
+                finishStorageRead = resolve;
+            }));
+
+            // A message that wakes the service worker is handled right after the
+            // storage is created, while its first read is still in flight
+            const handlersOnColdStart = new RpcHandlers(
+                messageDispatcher,
+                extensionsUpdateStorage,
+                badgeService,
+                managementAdapter,
+                new SettingsStorage(),
+            );
+            handlersOnColdStart.init();
+            const handler = (messageDispatcher as unknown as MessageDispatcherWithHandlers)
+                .handlers.get(MessageType.GetSettings)!;
+
+            const response = handler({ type: MessageType.GetSettings });
+            finishStorageRead({ 'user-settings': storedSettings });
+
+            expect(await response).toEqual(storedSettings);
         });
     });
 

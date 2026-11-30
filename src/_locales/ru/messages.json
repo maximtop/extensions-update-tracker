@@ -207,6 +207,30 @@
         "message": "При обновлении расширение отключается, пока вы не просмотрите изменения и не включите его снова. Придёт уведомление с кнопкой включения.",
         "description": "Explanation of the auto-disable security setting and what to expect after enabling it"
     },
+    "options_settings_section_appearance": {
+        "message": "Оформление",
+        "description": "Appearance settings section header"
+    },
+    "options_settings_theme": {
+        "message": "Тема",
+        "description": "Title of the color theme setting"
+    },
+    "options_settings_theme_desc": {
+        "message": "«Системная» повторяет светлый или тёмный режим браузера.",
+        "description": "Explanation of the System option of the color theme setting"
+    },
+    "options_settings_theme_system": {
+        "message": "Системная",
+        "description": "Color theme option: follow the browser"
+    },
+    "options_settings_theme_light": {
+        "message": "Светлая",
+        "description": "Color theme option: light"
+    },
+    "options_settings_theme_dark": {
+        "message": "Тёмная",
+        "description": "Color theme option: dark"
+    },
     "options_settings_mute_extension": {
         "message": "Отключить звук",
         "description": "Button to mute extension notifications in settings"
@@ -332,7 +356,7 @@
         "description": "Reset settings section header"
     },
     "options_settings_reset_desc": {
-        "message": "Вернуть настройки уведомлений и безопасности к исходным значениям. История обновлений не удаляется.",
+        "message": "Вернуть все настройки к исходным значениям. История обновлений не удаляется.",
         "description": "Explanation of what the reset settings action does"
     },
     "options_tracker_status": {

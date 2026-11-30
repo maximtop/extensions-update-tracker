@@ -43,6 +43,28 @@ export interface SecuritySettings {
 }
 
 /**
+ * Color theme of the popup and the options page.
+ */
+export enum ThemeMode {
+    /**
+     * Follow the browser's light/dark preference.
+     */
+    System = 'system',
+    Light = 'light',
+    Dark = 'dark',
+}
+
+/**
+ * Appearance settings
+ */
+export interface AppearanceSettings {
+    /**
+     * Color theme of the extension pages
+     */
+    theme: ThemeMode;
+}
+
+/**
  * Complete user settings
  */
 export interface UserSettings {
@@ -60,6 +82,11 @@ export interface UserSettings {
      * Security and automation settings.
      */
     security: SecuritySettings;
+
+    /**
+     * Appearance settings.
+     */
+    appearance: AppearanceSettings;
 }
 
 /**
@@ -76,5 +103,8 @@ export const DEFAULT_SETTINGS: UserSettings = {
     },
     security: {
         autoDisableOnUpdate: false,
+    },
+    appearance: {
+        theme: ThemeMode.System,
     },
 };

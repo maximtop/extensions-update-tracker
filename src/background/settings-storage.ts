@@ -5,7 +5,7 @@
 
 import * as v from 'valibot';
 
-import { DEFAULT_SETTINGS } from '../common/types/settings-types';
+import { DEFAULT_SETTINGS, ThemeMode } from '../common/types/settings-types';
 import { Logger } from '../common/utils/logger';
 
 import { StorageKey } from './storage-key';
@@ -37,12 +37,20 @@ const SecuritySettingsSchema = v.object({
 });
 
 /**
+ * Valibot schema for AppearanceSettings
+ */
+const AppearanceSettingsSchema = v.object({
+    theme: v.enum(ThemeMode),
+});
+
+/**
  * Valibot schema for UserSettings with automatic validation and default value fallback
  */
 const UserSettingsSchema = v.object({
     notifications: NotificationSettingsSchema,
     extensionPreferences: ExtensionNotificationPreferencesSchema,
     security: SecuritySettingsSchema,
+    appearance: AppearanceSettingsSchema,
 });
 
 /**
@@ -63,17 +71,15 @@ export class SettingsStorage {
     private changeListeners: ((settings: UserSettings) => void)[] = [];
 
     /**
+     * Settles once the first read from storage has finished.
+     */
+    private readonly initialLoad: Promise<UserSettings>;
+
+    /**
      * Creates the storage and starts loading persisted settings in the background.
      */
     constructor() {
-        void this.init();
-    }
-
-    /**
-     * Initialize settings from storage
-     */
-    private async init() {
-        await this.load();
+        this.initialLoad = this.load();
     }
 
     /**
@@ -101,7 +107,8 @@ export class SettingsStorage {
      * Update specific settings without replacing all
      *
      * @param partial Settings fields to merge into the current settings; each nested
-     * object (notifications, extensionPreferences, security) is merged rather than replaced.
+     * object (notifications, extensionPreferences, security, appearance) is merged rather
+     * than replaced.
      */
     async update(partial: Partial<UserSettings>): Promise<void> {
         const updated = {
@@ -119,6 +126,10 @@ export class SettingsStorage {
                 ...this.settings.security,
                 ...(partial.security || {}),
             },
+            appearance: {
+                ...this.settings.appearance,
+                ...(partial.appearance || {}),
+            },
         };
 
         await this.save(updated);
@@ -128,6 +139,17 @@ export class SettingsStorage {
      * Get current settings (synchronous)
      */
     get(): UserSettings {
+        return this.settings;
+    }
+
+    /**
+     * Get current settings once they have been read from storage.
+     *
+     * A message that wakes the service worker is handled before the first read
+     * finishes, and {@link get} would answer it with the defaults.
+     */
+    async getLoaded(): Promise<UserSettings> {
+        await this.initialLoad;
         return this.settings;
     }
 

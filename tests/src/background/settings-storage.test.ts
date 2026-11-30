@@ -7,7 +7,7 @@ import {
 } from 'vitest';
 
 import { SettingsStorage } from '../../../src/background/settings-storage';
-import { DEFAULT_SETTINGS } from '../../../src/common/types/settings-types';
+import { DEFAULT_SETTINGS, ThemeMode } from '../../../src/common/types/settings-types';
 
 import type { Mock } from 'vitest';
 
@@ -84,6 +84,9 @@ describe('SettingsStorage', () => {
                 security: {
                     autoDisableOnUpdate: true,
                 },
+                appearance: {
+                    theme: ThemeMode.Dark,
+                },
             };
 
             browser.storage.local.get.mockResolvedValueOnce({
@@ -93,6 +96,33 @@ describe('SettingsStorage', () => {
             const settings = await settingsStorage.load();
 
             expect(settings).toEqual(storedSettings);
+        });
+
+        it('should keep settings saved before the theme setting existed', async () => {
+            const settingsFromOlderVersion = {
+                notifications: {
+                    enabled: false,
+                    autoCloseTimeout: 20,
+                    soundEnabled: false,
+                },
+                extensionPreferences: {
+                    mutedExtensions: { 'ext-1': true },
+                },
+                security: {
+                    autoDisableOnUpdate: true,
+                },
+            };
+
+            browser.storage.local.get.mockResolvedValueOnce({
+                'user-settings': settingsFromOlderVersion,
+            });
+
+            const settings = await settingsStorage.load();
+
+            expect(settings).toEqual({
+                ...settingsFromOlderVersion,
+                appearance: { theme: ThemeMode.System },
+            });
         });
 
         it('should merge incomplete settings with defaults', async () => {
@@ -149,6 +179,18 @@ describe('SettingsStorage', () => {
             const settings = settingsStorage.get();
             expect(settings.notifications.enabled).toBe(false);
             expect(settings.security).toEqual(DEFAULT_SETTINGS.security);
+        });
+
+        it('should change the theme without touching other settings', async () => {
+            await settingsStorage.setExtensionMuted('ext-1', true);
+
+            await settingsStorage.update({ appearance: { theme: ThemeMode.Dark } });
+
+            expect(settingsStorage.get()).toEqual({
+                ...DEFAULT_SETTINGS,
+                extensionPreferences: { mutedExtensions: { 'ext-1': true } },
+                appearance: { theme: ThemeMode.Dark },
+            });
         });
     });
 

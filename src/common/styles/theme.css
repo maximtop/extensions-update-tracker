@@ -2,20 +2,33 @@
  * Shared design system for the popup and options pages.
  * Crisp browser-native utility: white and cool-neutral surfaces, restrained
  * Chrome blue accent, display serif for orientation, mono for version data.
+ *
+ * Every color is a light-dark(light, dark) pair, resolved by the root's
+ * color-scheme: the browser's preference by default, or the theme forced by
+ * the data-theme attribute (set in common/theme.ts from the user settings).
  */
 
 :root {
-    --bg: oklch(1 0 89.88);
-    --surface: oklch(0.9816 0.0017 247.84);
-    --fg: oklch(0.2621 0.0095 248.19);
-    --muted: oklch(0.51 0.017 245);
-    --border: oklch(0.9109 0.007 247.9);
+    color-scheme: light dark;
+    --bg: light-dark(oklch(1 0 89.88), oklch(0.2 0.008 248));
+    --surface: light-dark(oklch(0.9816 0.0017 247.84), oklch(0.245 0.01 248));
+    --fg: light-dark(oklch(0.2621 0.0095 248.19), oklch(0.93 0.005 248));
+    --muted: light-dark(oklch(0.51 0.017 245), oklch(0.72 0.015 245));
+    --border: light-dark(oklch(0.9109 0.007 247.9), oklch(0.31 0.01 248));
     /* Stronger border for interactive controls (inputs, selects, icon buttons):
        hairline --border stays for separators only, this one clears WCAG 1.4.11 */
-    --border-strong: oklch(0.66 0.012 248);
-    --accent: oklch(0.52 0.21 262);
-    --success: oklch(0.6401 0.1751 146.74);
-    --danger: oklch(0.5915 0.202 21.24);
+    --border-strong: light-dark(oklch(0.66 0.012 248), oklch(0.55 0.012 248));
+    --accent: light-dark(oklch(0.52 0.21 262), oklch(0.74 0.13 262));
+    --success: light-dark(oklch(0.6401 0.1751 146.74), oklch(0.76 0.17 147));
+    --danger: light-dark(oklch(0.5915 0.202 21.24), oklch(0.72 0.16 21));
+    /* Accent text on an inverted surface (--fg as background, e.g. the toast) */
+    --accent-on-inverse: light-dark(oklch(0.8 0.09 262), oklch(0.52 0.21 262));
+    /* Off-state switch track needs >= 3:1 against the page background (WCAG 1.4.11) */
+    --switch-track: light-dark(oklch(0.655 0.012 248), oklch(0.55 0.012 248));
+    /* Shadows and the modal backdrop darken the page in both themes: derived
+       from --fg they would turn into a light glow on a dark background */
+    --shadow-color: light-dark(var(--fg), oklch(0 0 0));
+    --scrim: light-dark(color-mix(in oklch, var(--fg) 32%, transparent), oklch(0 0 0 / 0.6));
     --accent-soft: color-mix(in oklch, var(--accent) 12%, transparent);
     --fg-soft: color-mix(in oklch, var(--fg) 6%, transparent);
     --font-display: 'Iowan Old Style', 'Charter', 'Bitstream Charter', Georgia, serif;
@@ -23,6 +36,14 @@
     --font-mono: 'SFMono-Regular', 'Cascadia Code', 'Roboto Mono', ui-monospace, monospace;
     --radius: 10px;
     --radius-lg: 16px;
+}
+
+:root[data-theme='light'] {
+    color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+    color-scheme: dark;
 }
 
 *,
@@ -151,7 +172,7 @@ h2 {
     color: var(--bg);
     background: var(--fg);
     border-color: var(--fg);
-    box-shadow: 0 1px 2px color-mix(in oklch, var(--fg) 10%, transparent);
+    box-shadow: 0 1px 2px color-mix(in oklch, var(--shadow-color) 10%, transparent);
 }
 
 .btn-dark:hover {

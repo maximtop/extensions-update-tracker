@@ -207,6 +207,30 @@
         "message": "扩展更新后将被停用，直到您查看变更并重新启用它。您会收到带有启用按钮的通知。",
         "description": "Explanation of the auto-disable security setting and what to expect after enabling it"
     },
+    "options_settings_section_appearance": {
+        "message": "外观",
+        "description": "Appearance settings section header"
+    },
+    "options_settings_theme": {
+        "message": "主题",
+        "description": "Title of the color theme setting"
+    },
+    "options_settings_theme_desc": {
+        "message": "“跟随系统”会与浏览器的浅色或深色模式保持一致。",
+        "description": "Explanation of the System option of the color theme setting"
+    },
+    "options_settings_theme_system": {
+        "message": "跟随系统",
+        "description": "Color theme option: follow the browser"
+    },
+    "options_settings_theme_light": {
+        "message": "浅色",
+        "description": "Color theme option: light"
+    },
+    "options_settings_theme_dark": {
+        "message": "深色",
+        "description": "Color theme option: dark"
+    },
     "options_settings_mute_extension": {
         "message": "静音",
         "description": "Button to mute extension notifications in settings"
@@ -332,7 +356,7 @@
         "description": "Reset settings section header"
     },
     "options_settings_reset_desc": {
-        "message": "将通知和安全偏好恢复为初始值。更新历史不会被删除。",
+        "message": "将所有设置恢复为初始值。更新历史不会被删除。",
         "description": "Explanation of what the reset settings action does"
     },
     "options_tracker_status": {

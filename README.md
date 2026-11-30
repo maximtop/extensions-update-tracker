@@ -14,6 +14,7 @@ A browser extension that tracks when your installed extensions are updated.
 - **Update history** - View all updates with unread badge counter
 - **Notification actions** - View details, visit homepage, open Web Store, enable, or uninstall
 - **Settings** - Configure notifications and Web Store button visibility
+- **Light and dark themes** - Follow the browser or pick a theme in Settings
 
 ## Development
 

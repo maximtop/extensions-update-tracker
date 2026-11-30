@@ -5,6 +5,8 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
+import { restoreTheme } from '../common/theme';
+
 import { App } from './components/App';
 import { RootStore, RootStoreContext } from './stores/root-store';
 
@@ -13,6 +15,9 @@ import './styles.css';
 
 export const popup = {
     init: () => {
+        // Before the first render, so the page never paints in the wrong theme
+        restoreTheme();
+
         const container = document.getElementById('root')!;
 
         const root = createRoot(container);

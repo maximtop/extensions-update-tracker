@@ -7,6 +7,7 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 
 import { MessageSender } from '../common/messaging/message-sender';
+import { restoreTheme } from '../common/theme';
 import { t } from '../common/utils/i18n';
 
 import { App } from './components/App';
@@ -17,6 +18,9 @@ import './styles.css';
 
 export const options = {
     init: () => {
+        // Before the first render, so the page never paints in the wrong theme
+        restoreTheme();
+
         // Set localized document title
         document.title = t('options_page_document_title');
 

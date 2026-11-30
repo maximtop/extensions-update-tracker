@@ -175,6 +175,30 @@
         "message": "Aktualisierte Erweiterungen bleiben deaktiviert, bis die Änderung geprüft und die Erweiterung wieder aktiviert wird. Eine Benachrichtigung mit Aktivieren-Schaltfläche wird angezeigt.",
         "description": "Explanation of the auto-disable security setting and what to expect after enabling it"
     },
+    "options_settings_section_appearance": {
+        "message": "Darstellung",
+        "description": "Appearance settings section header"
+    },
+    "options_settings_theme": {
+        "message": "Design",
+        "description": "Title of the color theme setting"
+    },
+    "options_settings_theme_desc": {
+        "message": "„System“ folgt dem hellen oder dunklen Modus des Browsers.",
+        "description": "Explanation of the System option of the color theme setting"
+    },
+    "options_settings_theme_system": {
+        "message": "System",
+        "description": "Color theme option: follow the browser"
+    },
+    "options_settings_theme_light": {
+        "message": "Hell",
+        "description": "Color theme option: light"
+    },
+    "options_settings_theme_dark": {
+        "message": "Dunkel",
+        "description": "Color theme option: dark"
+    },
     "options_settings_mute_extension": {
         "message": "Stummschalten",
         "description": "Button to mute extension notifications in settings"
@@ -332,7 +356,7 @@
         "description": "Reset settings section header"
     },
     "options_settings_reset_desc": {
-        "message": "Benachrichtigungs- und Sicherheitseinstellungen auf ihre ursprünglichen Werte zurücksetzen. Der Update-Verlauf bleibt erhalten.",
+        "message": "Alle Einstellungen auf ihre ursprünglichen Werte zurücksetzen. Der Update-Verlauf bleibt erhalten.",
         "description": "Explanation of what the reset settings action does"
     },
     "options_tracker_status": {

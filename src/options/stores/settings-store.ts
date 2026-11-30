@@ -7,6 +7,7 @@ import { makeAutoObservable, runInAction } from 'mobx';
 
 import { MessageSender } from '../../common/messaging/message-sender';
 import { MessageType } from '../../common/messaging/message-types';
+import { applyTheme } from '../../common/theme';
 import { DEFAULT_SETTINGS } from '../../common/types/settings-types';
 import {
     DEFAULT_TAB,
@@ -14,7 +15,7 @@ import {
     TAB_SETTINGS,
 } from '../types/tab-types';
 
-import type { UserSettings } from '../../common/types/settings-types';
+import type { ThemeMode, UserSettings } from '../../common/types/settings-types';
 import type { OptionsTab } from '../types/tab-types';
 
 /**
@@ -83,6 +84,7 @@ export class SettingsStore {
                 this.settings = settings || DEFAULT_SETTINGS;
                 this.isLoading = false;
             });
+            applyTheme(this.settings.appearance.theme);
         } catch (err) {
             runInAction(() => {
                 this.error = err instanceof Error ? err.message : 'Failed to load settings';
@@ -131,6 +133,20 @@ export class SettingsStore {
     }
 
     /**
+     * Choose the color theme of the extension pages
+     *
+     * @param theme Theme to switch to.
+     */
+    async setTheme(theme: ThemeMode) {
+        await this.updateSettings({
+            appearance: {
+                ...this.settings.appearance,
+                theme,
+            },
+        });
+    }
+
+    /**
      * Mute/unmute notifications for a specific extension
      *
      * @param extensionId Id of the extension to mute or unmute.
@@ -165,6 +181,7 @@ export class SettingsStore {
             runInAction(() => {
                 this.settings = DEFAULT_SETTINGS;
             });
+            applyTheme(DEFAULT_SETTINGS.appearance.theme);
         } catch (err) {
             runInAction(() => {
                 this.error = err instanceof Error ? err.message : 'Failed to reset settings';

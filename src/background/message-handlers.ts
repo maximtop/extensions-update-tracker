@@ -176,7 +176,7 @@ export class RpcHandlers {
     private registerGetSettings(): void {
         this.messageDispatcher.on(MessageType.GetSettings, () => {
             Logger.info('Received GetSettings message');
-            return this.settingsStorage.get();
+            return this.settingsStorage.getLoaded();
         });
     }
 

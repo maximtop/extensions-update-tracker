@@ -1,0 +1,434 @@
+{
+    "name": {
+        "message": "Trình theo dõi cập nhật tiện ích",
+        "description": "Name of the extension"
+    },
+    "description": {
+        "message": "Nhận thông báo khi tiện ích cập nhật, xem đủ lịch sử phiên bản và huy hiệu chưa đọc. Lưu cục bộ, không tài khoản, không theo dõi.",
+        "description": "Description of the extension"
+    },
+    "options_page_title": {
+        "message": "Bản cập nhật tiện ích",
+        "description": "Title for the options page"
+    },
+    "options_tab_general": {
+        "message": "Cập nhật",
+        "description": "Label for the General tab"
+    },
+    "options_tab_settings": {
+        "message": "Cài đặt",
+        "description": "Label for the Settings tab"
+    },
+    "options_stats_unread_updates": {
+        "message": "bản cập nhật chưa đọc | bản cập nhật chưa đọc",
+        "description": "Label for unread updates count in stats bar. Plural forms separated by |, chosen by that count"
+    },
+    "options_stats_total_updates": {
+        "message": "tổng số đã ghi",
+        "description": "Label for total updates count in stats bar"
+    },
+    "options_controls_mark_all_read": {
+        "message": "Đánh dấu tất cả là đã đọc",
+        "description": "Button to mark all updates as read in controls section"
+    },
+    "options_controls_sort_by": {
+        "message": "Sắp xếp theo",
+        "description": "Label for sort dropdown"
+    },
+    "options_controls_sort_recent": {
+        "message": "Mới nhất",
+        "description": "Sort option for most recently updated extensions"
+    },
+    "options_controls_sort_alphabetical": {
+        "message": "A-Z",
+        "description": "Sort option for alphabetical order"
+    },
+    "options_loading": {
+        "message": "Đang tải...",
+        "description": "Loading indicator text for options page"
+    },
+    "options_update_item_version": {
+        "message": "Phiên bản",
+        "description": "Version label in update item"
+    },
+    "options_update_item_new_badge": {
+        "message": "Mới",
+        "description": "Badge for new/unread updates in update item"
+    },
+    "options_update_item_view_web_store": {
+        "message": "Xem trên Web Store",
+        "description": "Button text to view the extension on Chrome Web Store"
+    },
+    "common_time_minutes_ago": {
+        "message": "0 phút trước | %count% phút trước",
+        "description": "Relative time in minutes, e.g. \"5 minutes ago\". Plural forms separated by |; %count% is the number of minutes"
+    },
+    "common_time_hours_ago": {
+        "message": "0 giờ trước | %count% giờ trước",
+        "description": "Relative time in hours, e.g. \"2 hours ago\". Plural forms separated by |; %count% is the number of hours"
+    },
+    "common_time_days_ago": {
+        "message": "0 ngày trước | %count% ngày trước",
+        "description": "Relative time in days, e.g. \"3 days ago\". Plural forms separated by |; %count% is the number of days"
+    },
+    "options_empty_no_updates": {
+        "message": "Chưa ghi nhận bản cập nhật nào",
+        "description": "Message when no updates are available in empty state"
+    },
+    "options_empty_install_hint": {
+        "message": "Cài đặt hoặc cập nhật tiện ích để xem tại đây",
+        "description": "Helper text for empty state"
+    },
+    "options_empty_no_unread": {
+        "message": "Không có bản cập nhật chưa đọc",
+        "description": "Message when filtering by unread shows no results"
+    },
+    "popup_app_title": {
+        "message": "Bản cập nhật tiện ích",
+        "description": "Title for the popup app"
+    },
+    "popup_app_unread_updates": {
+        "message": "bản cập nhật chưa đọc | bản cập nhật chưa đọc",
+        "description": "Label next to the big unread count in popup. Plural forms separated by |, chosen by that count"
+    },
+    "popup_app_view_updates": {
+        "message": "Xem các bản cập nhật | Xem các bản cập nhật",
+        "description": "Primary popup button opening the update history. Plural forms separated by |, chosen by the unread count"
+    },
+    "popup_app_mark_all_read": {
+        "message": "Đánh dấu tất cả là đã đọc",
+        "description": "Button to mark all updates as read in popup"
+    },
+    "popup_app_all_caught_up": {
+        "message": "Bạn đã xem hết!",
+        "description": "Message when there are no unread updates in popup"
+    },
+    "popup_app_last_checked": {
+        "message": "Lần kiểm tra gần nhất",
+        "description": "Label for last check timestamp in popup"
+    },
+    "common_time_just_now": {
+        "message": "vừa xong",
+        "description": "Time indicator for very recent activity in time utility"
+    },
+    "notification_title": {
+        "message": "Tiện ích đã cập nhật",
+        "description": "Notification title when an extension is updated"
+    },
+    "notification_message": {
+        "message": "%name% đã cập nhật từ %old% lên %new%",
+        "description": "Notification message body with extension name and version details"
+    },
+    "notification_message_first_install": {
+        "message": "Đã cài đặt %name% (phiên bản %version%)",
+        "description": "Notification message for first installation"
+    },
+    "notification_button_view_details": {
+        "message": "Xem chi tiết",
+        "description": "Button to view update details in notification"
+    },
+    "notification_button_dismiss": {
+        "message": "Bỏ qua",
+        "description": "Button to dismiss notification"
+    },
+    "notification_button_enable": {
+        "message": "Bật",
+        "description": "Button to enable a disabled extension in notification"
+    },
+    "notification_button_uninstall": {
+        "message": "Gỡ cài đặt",
+        "description": "Button to uninstall an extension in notification"
+    },
+    "notification_button_visit_website": {
+        "message": "Truy cập trang web",
+        "description": "Button to visit extension homepage/website in notification"
+    },
+    "options_settings_section_notifications": {
+        "message": "Thông báo",
+        "description": "Notification settings section header"
+    },
+    "options_settings_enable_notifications": {
+        "message": "Bật thông báo",
+        "description": "Toggle to enable/disable all notifications"
+    },
+    "options_settings_enable_notifications_desc": {
+        "message": "Hiện thông báo trên màn hình khi tiện ích được cập nhật",
+        "description": "Description for enable notifications toggle"
+    },
+    "options_settings_notification_sound": {
+        "message": "Âm thanh thông báo",
+        "description": "Notification sound toggle label"
+    },
+    "options_settings_notification_sound_desc": {
+        "message": "Phát âm thanh khi có thông báo",
+        "description": "Description for notification sound toggle"
+    },
+    "options_settings_section_security": {
+        "message": "Bảo vệ khi cập nhật",
+        "description": "Security settings section header"
+    },
+    "options_settings_auto_disable_on_update": {
+        "message": "Tự động tắt khi cập nhật",
+        "description": "Auto-disable on update toggle label"
+    },
+    "options_settings_auto_disable_on_update_desc": {
+        "message": "Khi một tiện ích cập nhật, tiện ích đó sẽ bị tắt cho đến khi bạn xem lại thay đổi và bật lại. Bạn sẽ nhận được thông báo có nút Bật.",
+        "description": "Explanation of the auto-disable security setting and what to expect after enabling it"
+    },
+    "options_settings_section_appearance": {
+        "message": "Giao diện",
+        "description": "Appearance settings section header"
+    },
+    "options_settings_theme": {
+        "message": "Chủ đề",
+        "description": "Title of the color theme setting"
+    },
+    "options_settings_theme_desc": {
+        "message": "Hệ thống sẽ theo chế độ sáng hoặc tối của trình duyệt.",
+        "description": "Explanation of the System option of the color theme setting"
+    },
+    "options_settings_theme_system": {
+        "message": "Hệ thống",
+        "description": "Color theme option: follow the browser"
+    },
+    "options_settings_theme_light": {
+        "message": "Sáng",
+        "description": "Color theme option: light"
+    },
+    "options_settings_theme_dark": {
+        "message": "Tối",
+        "description": "Color theme option: dark"
+    },
+    "options_settings_mute_extension": {
+        "message": "Tắt thông báo",
+        "description": "Button to mute extension notifications in settings"
+    },
+    "options_settings_unmute_extension": {
+        "message": "Bật lại thông báo",
+        "description": "Button to unmute extension notifications in settings"
+    },
+    "options_settings_reset_button": {
+        "message": "Đặt lại về mặc định",
+        "description": "Button to reset all settings"
+    },
+    "options_settings_reset_confirm": {
+        "message": "Bạn có chắc muốn đặt lại tất cả cài đặt về giá trị mặc định không?",
+        "description": "Confirmation message for reset settings"
+    },
+    "options_settings_reset_dialog_title": {
+        "message": "Đặt lại cài đặt",
+        "description": "Title for reset settings confirmation dialog"
+    },
+    "options_settings_reset_dialog_confirm": {
+        "message": "Đặt lại",
+        "description": "Confirm button text in reset settings dialog"
+    },
+    "options_settings_reset_dialog_cancel": {
+        "message": "Hủy",
+        "description": "Cancel button text in reset settings dialog"
+    },
+    "notification_welcome_title": {
+        "message": "Chào mừng bạn đến với Extensions Update Tracker!",
+        "description": "Welcome notification title"
+    },
+    "notification_welcome_message": {
+        "message": "Cảm ơn bạn đã cài đặt! Từ giờ bạn sẽ nhận được thông báo mỗi khi tiện ích cập nhật. Hãy mở trang cập nhật để xem mọi thay đổi.",
+        "description": "Welcome notification message"
+    },
+    "notification_welcome_button_view_updates": {
+        "message": "Xem bản cập nhật",
+        "description": "Button to open updates page from welcome notification"
+    },
+    "options_page_document_title": {
+        "message": "Extensions Update Tracker - Cài đặt",
+        "description": "Document title for the options page"
+    },
+    "options_extension_card_update_count": {
+        "message": "%count% bản cập nhật | %count% bản cập nhật",
+        "description": "Recorded updates count in extension card. Plural forms separated by |; %count% is the number"
+    },
+    "options_extension_card_unread_count": {
+        "message": "%count% chưa đọc | %count% chưa đọc",
+        "description": "Unread updates count in extension card. Plural forms separated by |; %count% is the number"
+    },
+    "options_extension_card_expand": {
+        "message": "mở rộng",
+        "description": "Action to expand a collapsed extension card"
+    },
+    "options_extension_card_collapse": {
+        "message": "thu gọn",
+        "description": "Action to collapse an expanded extension card"
+    },
+    "options_extension_card_show_more": {
+        "message": "Hiện thêm %count% phiên bản | Hiện thêm %count% phiên bản",
+        "description": "Button to show more version history. Plural forms separated by |; %count% is the number of hidden versions"
+    },
+    "options_extension_card_show_less": {
+        "message": "Thu gọn",
+        "description": "Button to collapse version history"
+    },
+    "options_extension_card_local_badge": {
+        "message": "Cục bộ",
+        "description": "Badge shown for locally installed (development) extensions"
+    },
+    "options_extension_card_aria_label": {
+        "message": "%name%, %summary%. Nhấp để %action%",
+        "description": "Aria label for extension card header"
+    },
+    "options_stats_total_updates_aria": {
+        "message": "Tổng cộng %count% bản cập nhật | Tổng cộng %count% bản cập nhật",
+        "description": "Aria label for total updates count in stats bar. Plural forms separated by |; %count% is the number"
+    },
+    "options_stats_unread_updates_aria": {
+        "message": "%count% bản cập nhật chưa đọc | %count% bản cập nhật chưa đọc",
+        "description": "Aria label for unread updates count in stats bar. Plural forms separated by |; %count% is the number"
+    },
+    "options_update_item_aria_label_read": {
+        "message": "Phiên bản %version%, cập nhật %time_ago%",
+        "description": "Aria label for read update item"
+    },
+    "options_update_item_aria_label_unread": {
+        "message": "Phiên bản %version%, chưa đọc, cập nhật %time_ago%",
+        "description": "Aria label for unread update item"
+    },
+    "options_update_item_new_badge_aria": {
+        "message": "Bản cập nhật mới",
+        "description": "Aria label for new/unread update badge"
+    },
+    "popup_app_since_last_review": {
+        "message": "Kể từ lần xem gần nhất",
+        "description": "Kicker line above the unread count in popup"
+    },
+    "popup_app_total_recorded": {
+        "message": "bản cập nhật đã ghi nhận tổng cộng | bản cập nhật đã ghi nhận tổng cộng",
+        "description": "Suffix after the total updates count in popup, e.g. \"126 updates recorded in total\". Plural forms separated by |, chosen by that count"
+    },
+    "popup_app_caught_up_desc": {
+        "message": "Thay đổi phiên bản mới sẽ xuất hiện ở đây sau lần kiểm tra tiếp theo.",
+        "description": "Supporting text for the caught-up state in popup"
+    },
+    "popup_app_open_history": {
+        "message": "Mở lịch sử cập nhật",
+        "description": "Button to open the update history page from popup"
+    },
+    "popup_app_retry": {
+        "message": "Thử lại",
+        "description": "Button to retry loading updates after an error in popup"
+    },
+    "options_page_lead": {
+        "message": "Xem lại những gì đã thay đổi, tắt thông báo của tiện ích gây phiền và lưu lịch sử rõ ràng của mọi phiên bản ngay trên máy.",
+        "description": "Short utility description under the options page title"
+    },
+    "options_search_label": {
+        "message": "Tìm tiện ích",
+        "description": "Label for the extension search field on options page"
+    },
+    "options_search_placeholder": {
+        "message": "Tìm theo tên tiện ích",
+        "description": "Placeholder for the extension search field on options page"
+    },
+    "options_filter_show": {
+        "message": "Hiển thị",
+        "description": "Label for the All/Unread filter segmented control"
+    },
+    "options_filter_all": {
+        "message": "Tất cả",
+        "description": "Filter option: show all updates"
+    },
+    "options_filter_unread": {
+        "message": "Chưa đọc",
+        "description": "Filter option: show unread updates only"
+    },
+    "options_empty_no_search_results": {
+        "message": "Không có tiện ích phù hợp",
+        "description": "Empty state title when search finds no extensions"
+    },
+    "options_clear_search": {
+        "message": "Xóa tìm kiếm",
+        "description": "Button to clear the extension search query"
+    },
+    "options_extension_card_muted": {
+        "message": "đã tắt thông báo",
+        "description": "Meta text shown when an extension is muted"
+    },
+    "options_settings_section_reset": {
+        "message": "Đặt lại cài đặt",
+        "description": "Reset settings section header"
+    },
+    "options_settings_reset_desc": {
+        "message": "Khôi phục tất cả cài đặt về giá trị ban đầu. Lịch sử cập nhật không bị xóa.",
+        "description": "Explanation of what the reset settings action does"
+    },
+    "options_tracker_status": {
+        "message": "Đang theo dõi tiện ích đã cài đặt",
+        "description": "Status text in the top navigation showing the tracker is active"
+    },
+    "options_tab_about": {
+        "message": "Giới thiệu",
+        "description": "Label for the About tab"
+    },
+    "options_about_version": {
+        "message": "Phiên bản %version%",
+        "description": "Version line on the About tab, e.g. \"Version 1.1.0\""
+    },
+    "options_about_section_resources": {
+        "message": "Tài nguyên",
+        "description": "Resources section header on the About tab"
+    },
+    "options_about_github": {
+        "message": "Kho mã trên GitHub",
+        "description": "Link title to the GitHub repository on the About tab"
+    },
+    "options_about_github_desc": {
+        "message": "Xem mã nguồn và lịch sử phát hành",
+        "description": "Description under the GitHub repository link on the About tab"
+    },
+    "options_about_report_issue": {
+        "message": "Báo cáo sự cố",
+        "description": "Link title to open a GitHub issue on the About tab"
+    },
+    "options_about_report_issue_desc": {
+        "message": "Bạn phát hiện lỗi hoặc có ý tưởng? Hãy tạo issue trên GitHub",
+        "description": "Description under the report-an-issue link on the About tab"
+    },
+    "options_about_rate": {
+        "message": "Đánh giá tiện ích này",
+        "description": "Link title to rate the extension on the About tab"
+    },
+    "options_about_rate_desc": {
+        "message": "Để lại đánh giá trên Cửa hàng Chrome trực tuyến",
+        "description": "Description under the rate-this-extension link on the About tab"
+    },
+    "options_about_privacy_desc": {
+        "message": "Tiện ích này không thu thập hay truyền bất kỳ dữ liệu nào. Lịch sử cập nhật được lưu cục bộ trên thiết bị của bạn.",
+        "description": "Privacy statement text on the About tab"
+    },
+    "options_about_author": {
+        "message": "Tạo bởi %author%",
+        "description": "Author credit line on the About tab, e.g. \"Created by Maxim Topciu\""
+    },
+    "options_about_license": {
+        "message": "Giấy phép MIT",
+        "description": "License link text on the About tab"
+    },
+    "popup_app_more_updates": {
+        "message": "+%count% bản cập nhật khác | +%count% bản cập nhật khác",
+        "description": "Overflow row in popup when more unread updates exist than listed. Plural forms separated by |; %count% is the hidden count"
+    },
+    "options_toast_marked_read": {
+        "message": "Đã đánh dấu %count% bản cập nhật là đã đọc | Đã đánh dấu %count% bản cập nhật là đã đọc",
+        "description": "Toast message after mark-all-as-read. Plural forms separated by |; %count% is how many updates were marked"
+    },
+    "options_toast_undo": {
+        "message": "Hoàn tác",
+        "description": "Undo action button in the mark-all-as-read toast"
+    },
+    "options_update_item_mark_read": {
+        "message": "Đánh dấu là đã đọc",
+        "description": "Per-row button marking a single update as read"
+    },
+    "options_extension_card_local_badge_title": {
+        "message": "Được cài đặt từ bên ngoài Cửa hàng Chrome trực tuyến",
+        "description": "Tooltip explaining the LOCAL badge on an extension card"
+    }
+}

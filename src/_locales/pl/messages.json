@@ -1,0 +1,434 @@
+{
+    "name": {
+        "message": "Monitor aktualizacji rozszerzeń",
+        "description": "Name of the extension"
+    },
+    "description": {
+        "message": "Powiadomienia o aktualizacjach rozszerzeń, pełna historia wersji i licznik nieprzeczytanych. Lokalnie — bez konta i śledzenia.",
+        "description": "Description of the extension"
+    },
+    "options_page_title": {
+        "message": "Aktualizacje rozszerzeń",
+        "description": "Title for the options page"
+    },
+    "options_tab_general": {
+        "message": "Aktualizacje",
+        "description": "Label for the General tab"
+    },
+    "options_tab_settings": {
+        "message": "Ustawienia",
+        "description": "Label for the Settings tab"
+    },
+    "options_stats_unread_updates": {
+        "message": "nieprzeczytanych aktualizacji | nieprzeczytana aktualizacja | nieprzeczytane aktualizacje | nieprzeczytanych aktualizacji",
+        "description": "Label for unread updates count in stats bar. Plural forms separated by |, chosen by that count"
+    },
+    "options_stats_total_updates": {
+        "message": "zapisanych łącznie",
+        "description": "Label for total updates count in stats bar"
+    },
+    "options_controls_mark_all_read": {
+        "message": "Oznacz wszystkie jako przeczytane",
+        "description": "Button to mark all updates as read in controls section"
+    },
+    "options_controls_sort_by": {
+        "message": "Sortuj według",
+        "description": "Label for sort dropdown"
+    },
+    "options_controls_sort_recent": {
+        "message": "Najnowsze",
+        "description": "Sort option for most recently updated extensions"
+    },
+    "options_controls_sort_alphabetical": {
+        "message": "A-Z",
+        "description": "Sort option for alphabetical order"
+    },
+    "options_loading": {
+        "message": "Wczytywanie...",
+        "description": "Loading indicator text for options page"
+    },
+    "options_update_item_version": {
+        "message": "Wersja",
+        "description": "Version label in update item"
+    },
+    "options_update_item_new_badge": {
+        "message": "Nowe",
+        "description": "Badge for new/unread updates in update item"
+    },
+    "options_update_item_view_web_store": {
+        "message": "Zobacz w Web Store",
+        "description": "Button text to view the extension on Chrome Web Store"
+    },
+    "common_time_minutes_ago": {
+        "message": "0 minut temu | %count% minutę temu | %count% minuty temu | %count% minut temu",
+        "description": "Relative time in minutes, e.g. \"5 minutes ago\". Plural forms separated by |; %count% is the number of minutes"
+    },
+    "common_time_hours_ago": {
+        "message": "0 godzin temu | %count% godzinę temu | %count% godziny temu | %count% godzin temu",
+        "description": "Relative time in hours, e.g. \"2 hours ago\". Plural forms separated by |; %count% is the number of hours"
+    },
+    "common_time_days_ago": {
+        "message": "0 dni temu | %count% dzień temu | %count% dni temu | %count% dni temu",
+        "description": "Relative time in days, e.g. \"3 days ago\". Plural forms separated by |; %count% is the number of days"
+    },
+    "options_empty_no_updates": {
+        "message": "Nie zarejestrowano jeszcze aktualizacji",
+        "description": "Message when no updates are available in empty state"
+    },
+    "options_empty_install_hint": {
+        "message": "Zainstaluj lub zaktualizuj rozszerzenia, aby je tu zobaczyć",
+        "description": "Helper text for empty state"
+    },
+    "options_empty_no_unread": {
+        "message": "Brak nieprzeczytanych aktualizacji",
+        "description": "Message when filtering by unread shows no results"
+    },
+    "popup_app_title": {
+        "message": "Aktualizacje rozszerzeń",
+        "description": "Title for the popup app"
+    },
+    "popup_app_unread_updates": {
+        "message": "nieprzeczytanych aktualizacji | nieprzeczytana aktualizacja | nieprzeczytane aktualizacje | nieprzeczytanych aktualizacji",
+        "description": "Label next to the big unread count in popup. Plural forms separated by |, chosen by that count"
+    },
+    "popup_app_view_updates": {
+        "message": "Przejrzyj aktualizacje | Przejrzyj aktualizację | Przejrzyj aktualizacje | Przejrzyj aktualizacje",
+        "description": "Primary popup button opening the update history. Plural forms separated by |, chosen by the unread count"
+    },
+    "popup_app_mark_all_read": {
+        "message": "Oznacz wszystkie jako przeczytane",
+        "description": "Button to mark all updates as read in popup"
+    },
+    "popup_app_all_caught_up": {
+        "message": "Wszystko przejrzane!",
+        "description": "Message when there are no unread updates in popup"
+    },
+    "popup_app_last_checked": {
+        "message": "Ostatnie sprawdzenie",
+        "description": "Label for last check timestamp in popup"
+    },
+    "common_time_just_now": {
+        "message": "przed chwilą",
+        "description": "Time indicator for very recent activity in time utility"
+    },
+    "notification_title": {
+        "message": "Rozszerzenie zaktualizowane",
+        "description": "Notification title when an extension is updated"
+    },
+    "notification_message": {
+        "message": "Zaktualizowano %name% z wersji %old% do %new%",
+        "description": "Notification message body with extension name and version details"
+    },
+    "notification_message_first_install": {
+        "message": "Zainstalowano %name% (wersja %version%)",
+        "description": "Notification message for first installation"
+    },
+    "notification_button_view_details": {
+        "message": "Zobacz szczegóły",
+        "description": "Button to view update details in notification"
+    },
+    "notification_button_dismiss": {
+        "message": "Odrzuć",
+        "description": "Button to dismiss notification"
+    },
+    "notification_button_enable": {
+        "message": "Włącz",
+        "description": "Button to enable a disabled extension in notification"
+    },
+    "notification_button_uninstall": {
+        "message": "Odinstaluj",
+        "description": "Button to uninstall an extension in notification"
+    },
+    "notification_button_visit_website": {
+        "message": "Odwiedź stronę",
+        "description": "Button to visit extension homepage/website in notification"
+    },
+    "options_settings_section_notifications": {
+        "message": "Powiadomienia",
+        "description": "Notification settings section header"
+    },
+    "options_settings_enable_notifications": {
+        "message": "Włącz powiadomienia",
+        "description": "Toggle to enable/disable all notifications"
+    },
+    "options_settings_enable_notifications_desc": {
+        "message": "Pokazuj powiadomienia na pulpicie po aktualizacji rozszerzeń",
+        "description": "Description for enable notifications toggle"
+    },
+    "options_settings_notification_sound": {
+        "message": "Dźwięk powiadomień",
+        "description": "Notification sound toggle label"
+    },
+    "options_settings_notification_sound_desc": {
+        "message": "Odtwarzaj dźwięk, gdy pojawia się powiadomienie",
+        "description": "Description for notification sound toggle"
+    },
+    "options_settings_section_security": {
+        "message": "Ochrona przy aktualizacjach",
+        "description": "Security settings section header"
+    },
+    "options_settings_auto_disable_on_update": {
+        "message": "Automatycznie wyłączaj po aktualizacji",
+        "description": "Auto-disable on update toggle label"
+    },
+    "options_settings_auto_disable_on_update_desc": {
+        "message": "Po aktualizacji rozszerzenie jest wyłączane, dopóki nie sprawdzisz zmiany i nie włączysz go ponownie. Otrzymasz powiadomienie z przyciskiem „Włącz”.",
+        "description": "Explanation of the auto-disable security setting and what to expect after enabling it"
+    },
+    "options_settings_section_appearance": {
+        "message": "Wygląd",
+        "description": "Appearance settings section header"
+    },
+    "options_settings_theme": {
+        "message": "Motyw",
+        "description": "Title of the color theme setting"
+    },
+    "options_settings_theme_desc": {
+        "message": "„Systemowy” dopasowuje się do jasnego lub ciemnego trybu przeglądarki.",
+        "description": "Explanation of the System option of the color theme setting"
+    },
+    "options_settings_theme_system": {
+        "message": "Systemowy",
+        "description": "Color theme option: follow the browser"
+    },
+    "options_settings_theme_light": {
+        "message": "Jasny",
+        "description": "Color theme option: light"
+    },
+    "options_settings_theme_dark": {
+        "message": "Ciemny",
+        "description": "Color theme option: dark"
+    },
+    "options_settings_mute_extension": {
+        "message": "Wycisz",
+        "description": "Button to mute extension notifications in settings"
+    },
+    "options_settings_unmute_extension": {
+        "message": "Wyłącz wyciszenie",
+        "description": "Button to unmute extension notifications in settings"
+    },
+    "options_settings_reset_button": {
+        "message": "Przywróć domyślne",
+        "description": "Button to reset all settings"
+    },
+    "options_settings_reset_confirm": {
+        "message": "Czy na pewno chcesz przywrócić domyślne wartości wszystkich ustawień?",
+        "description": "Confirmation message for reset settings"
+    },
+    "options_settings_reset_dialog_title": {
+        "message": "Resetowanie ustawień",
+        "description": "Title for reset settings confirmation dialog"
+    },
+    "options_settings_reset_dialog_confirm": {
+        "message": "Resetuj",
+        "description": "Confirm button text in reset settings dialog"
+    },
+    "options_settings_reset_dialog_cancel": {
+        "message": "Anuluj",
+        "description": "Cancel button text in reset settings dialog"
+    },
+    "notification_welcome_title": {
+        "message": "Witamy w Extensions Update Tracker!",
+        "description": "Welcome notification title"
+    },
+    "notification_welcome_message": {
+        "message": "Dziękujemy za instalację! Od teraz będziesz otrzymywać powiadomienia o aktualizacjach rozszerzeń. Wszystkie zmiany znajdziesz na stronie aktualizacji.",
+        "description": "Welcome notification message"
+    },
+    "notification_welcome_button_view_updates": {
+        "message": "Zobacz aktualizacje",
+        "description": "Button to open updates page from welcome notification"
+    },
+    "options_page_document_title": {
+        "message": "Extensions Update Tracker – Ustawienia",
+        "description": "Document title for the options page"
+    },
+    "options_extension_card_update_count": {
+        "message": "%count% aktualizacji | %count% aktualizacja | %count% aktualizacje | %count% aktualizacji",
+        "description": "Recorded updates count in extension card. Plural forms separated by |; %count% is the number"
+    },
+    "options_extension_card_unread_count": {
+        "message": "%count% nieprzeczytanych | %count% nieprzeczytana | %count% nieprzeczytane | %count% nieprzeczytanych",
+        "description": "Unread updates count in extension card. Plural forms separated by |; %count% is the number"
+    },
+    "options_extension_card_expand": {
+        "message": "rozwinąć",
+        "description": "Action to expand a collapsed extension card"
+    },
+    "options_extension_card_collapse": {
+        "message": "zwinąć",
+        "description": "Action to collapse an expanded extension card"
+    },
+    "options_extension_card_show_more": {
+        "message": "Pokaż jeszcze %count% wersji | Pokaż jeszcze %count% wersję | Pokaż jeszcze %count% wersje | Pokaż jeszcze %count% wersji",
+        "description": "Button to show more version history. Plural forms separated by |; %count% is the number of hidden versions"
+    },
+    "options_extension_card_show_less": {
+        "message": "Pokaż mniej",
+        "description": "Button to collapse version history"
+    },
+    "options_extension_card_local_badge": {
+        "message": "Lokalne",
+        "description": "Badge shown for locally installed (development) extensions"
+    },
+    "options_extension_card_aria_label": {
+        "message": "%name%, %summary%. Kliknij, aby %action%",
+        "description": "Aria label for extension card header"
+    },
+    "options_stats_total_updates_aria": {
+        "message": "Łącznie %count% aktualizacji | Łącznie %count% aktualizacja | Łącznie %count% aktualizacje | Łącznie %count% aktualizacji",
+        "description": "Aria label for total updates count in stats bar. Plural forms separated by |; %count% is the number"
+    },
+    "options_stats_unread_updates_aria": {
+        "message": "%count% nieprzeczytanych aktualizacji | %count% nieprzeczytana aktualizacja | %count% nieprzeczytane aktualizacje | %count% nieprzeczytanych aktualizacji",
+        "description": "Aria label for unread updates count in stats bar. Plural forms separated by |; %count% is the number"
+    },
+    "options_update_item_aria_label_read": {
+        "message": "Wersja %version%, aktualizacja %time_ago%",
+        "description": "Aria label for read update item"
+    },
+    "options_update_item_aria_label_unread": {
+        "message": "Wersja %version%, nieprzeczytana, aktualizacja %time_ago%",
+        "description": "Aria label for unread update item"
+    },
+    "options_update_item_new_badge_aria": {
+        "message": "Nowa aktualizacja",
+        "description": "Aria label for new/unread update badge"
+    },
+    "popup_app_since_last_review": {
+        "message": "Od ostatniego sprawdzenia",
+        "description": "Kicker line above the unread count in popup"
+    },
+    "popup_app_total_recorded": {
+        "message": "zapisanych aktualizacji łącznie | zapisana aktualizacja łącznie | zapisane aktualizacje łącznie | zapisanych aktualizacji łącznie",
+        "description": "Suffix after the total updates count in popup, e.g. \"126 updates recorded in total\". Plural forms separated by |, chosen by that count"
+    },
+    "popup_app_caught_up_desc": {
+        "message": "Nowe zmiany wersji pojawią się tutaj po następnym sprawdzeniu.",
+        "description": "Supporting text for the caught-up state in popup"
+    },
+    "popup_app_open_history": {
+        "message": "Otwórz historię aktualizacji",
+        "description": "Button to open the update history page from popup"
+    },
+    "popup_app_retry": {
+        "message": "Spróbuj ponownie",
+        "description": "Button to retry loading updates after an error in popup"
+    },
+    "options_page_lead": {
+        "message": "Sprawdzaj, co się zmieniło, wyciszaj hałaśliwe rozszerzenia i zachowuj przejrzystą lokalną historię wszystkich wersji.",
+        "description": "Short utility description under the options page title"
+    },
+    "options_search_label": {
+        "message": "Znajdź rozszerzenie",
+        "description": "Label for the extension search field on options page"
+    },
+    "options_search_placeholder": {
+        "message": "Szukaj po nazwie rozszerzenia",
+        "description": "Placeholder for the extension search field on options page"
+    },
+    "options_filter_show": {
+        "message": "Pokaż",
+        "description": "Label for the All/Unread filter segmented control"
+    },
+    "options_filter_all": {
+        "message": "Wszystkie",
+        "description": "Filter option: show all updates"
+    },
+    "options_filter_unread": {
+        "message": "Nieprzeczytane",
+        "description": "Filter option: show unread updates only"
+    },
+    "options_empty_no_search_results": {
+        "message": "Brak pasujących rozszerzeń",
+        "description": "Empty state title when search finds no extensions"
+    },
+    "options_clear_search": {
+        "message": "Wyczyść wyszukiwanie",
+        "description": "Button to clear the extension search query"
+    },
+    "options_extension_card_muted": {
+        "message": "powiadomienia wyciszone",
+        "description": "Meta text shown when an extension is muted"
+    },
+    "options_settings_section_reset": {
+        "message": "Resetowanie ustawień",
+        "description": "Reset settings section header"
+    },
+    "options_settings_reset_desc": {
+        "message": "Przywróć początkowe wartości wszystkich ustawień. Historia aktualizacji nie zostanie usunięta.",
+        "description": "Explanation of what the reset settings action does"
+    },
+    "options_tracker_status": {
+        "message": "Śledzenie zainstalowanych rozszerzeń",
+        "description": "Status text in the top navigation showing the tracker is active"
+    },
+    "options_tab_about": {
+        "message": "Informacje",
+        "description": "Label for the About tab"
+    },
+    "options_about_version": {
+        "message": "Wersja %version%",
+        "description": "Version line on the About tab, e.g. \"Version 1.1.0\""
+    },
+    "options_about_section_resources": {
+        "message": "Zasoby",
+        "description": "Resources section header on the About tab"
+    },
+    "options_about_github": {
+        "message": "Repozytorium na GitHubie",
+        "description": "Link title to the GitHub repository on the About tab"
+    },
+    "options_about_github_desc": {
+        "message": "Przejrzyj kod źródłowy i historię wydań",
+        "description": "Description under the GitHub repository link on the About tab"
+    },
+    "options_about_report_issue": {
+        "message": "Zgłoś problem",
+        "description": "Link title to open a GitHub issue on the About tab"
+    },
+    "options_about_report_issue_desc": {
+        "message": "Masz pomysł lub widzisz błąd? Utwórz zgłoszenie na GitHubie",
+        "description": "Description under the report-an-issue link on the About tab"
+    },
+    "options_about_rate": {
+        "message": "Oceń rozszerzenie",
+        "description": "Link title to rate the extension on the About tab"
+    },
+    "options_about_rate_desc": {
+        "message": "Dodaj opinię w Chrome Web Store",
+        "description": "Description under the rate-this-extension link on the About tab"
+    },
+    "options_about_privacy_desc": {
+        "message": "To rozszerzenie nie zbiera ani nie przesyła żadnych danych. Historia aktualizacji jest przechowywana lokalnie na Twoim urządzeniu.",
+        "description": "Privacy statement text on the About tab"
+    },
+    "options_about_author": {
+        "message": "Autor: %author%",
+        "description": "Author credit line on the About tab, e.g. \"Created by Maxim Topciu\""
+    },
+    "options_about_license": {
+        "message": "Licencja MIT",
+        "description": "License link text on the About tab"
+    },
+    "popup_app_more_updates": {
+        "message": "+%count% kolejnych aktualizacji | +%count% kolejna aktualizacja | +%count% kolejne aktualizacje | +%count% kolejnych aktualizacji",
+        "description": "Overflow row in popup when more unread updates exist than listed. Plural forms separated by |; %count% is the hidden count"
+    },
+    "options_toast_marked_read": {
+        "message": "Oznaczono %count% aktualizacji jako przeczytane | Oznaczono %count% aktualizację jako przeczytaną | Oznaczono %count% aktualizacje jako przeczytane | Oznaczono %count% aktualizacji jako przeczytane",
+        "description": "Toast message after mark-all-as-read. Plural forms separated by |; %count% is how many updates were marked"
+    },
+    "options_toast_undo": {
+        "message": "Cofnij",
+        "description": "Undo action button in the mark-all-as-read toast"
+    },
+    "options_update_item_mark_read": {
+        "message": "Oznacz jako przeczytane",
+        "description": "Per-row button marking a single update as read"
+    },
+    "options_extension_card_local_badge_title": {
+        "message": "Zainstalowane spoza Chrome Web Store",
+        "description": "Tooltip explaining the LOCAL badge on an extension card"
+    }
+}

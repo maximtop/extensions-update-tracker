@@ -11,9 +11,10 @@
 - Visibility: public
 - Icon: `src/assets/icons/icon-128.png`
 
-Use the 10 localized names and summaries from `src/_locales/` and the 10 full
-descriptions from `CHROME_STORE_DESCRIPTION.md`. The Edge package is
-`dist/release/edge.zip`.
+Use the 16 localized names and summaries from `src/_locales/`. Full descriptions
+in `CHROME_STORE_DESCRIPTION.md` cover 10 of those locales; Ukrainian, Polish,
+Turkish, Traditional Chinese, Indonesian and Vietnamese have none there. The
+Edge package is `dist/release/edge.zip`.
 
 Permission explanations:
 

@@ -1,0 +1,434 @@
+{
+    "name": {
+        "message": "Pelacak Pembaruan Ekstensi",
+        "description": "Name of the extension"
+    },
+    "description": {
+        "message": "Dapatkan notifikasi saat ekstensi diperbarui, riwayat versi lengkap, dan lencana belum dibaca. Lokal, tanpa akun atau pelacakan.",
+        "description": "Description of the extension"
+    },
+    "options_page_title": {
+        "message": "Pembaruan ekstensi",
+        "description": "Title for the options page"
+    },
+    "options_tab_general": {
+        "message": "Pembaruan",
+        "description": "Label for the General tab"
+    },
+    "options_tab_settings": {
+        "message": "Setelan",
+        "description": "Label for the Settings tab"
+    },
+    "options_stats_unread_updates": {
+        "message": "pembaruan belum dibaca | pembaruan belum dibaca",
+        "description": "Label for unread updates count in stats bar. Plural forms separated by |, chosen by that count"
+    },
+    "options_stats_total_updates": {
+        "message": "total tercatat",
+        "description": "Label for total updates count in stats bar"
+    },
+    "options_controls_mark_all_read": {
+        "message": "Tandai semua sudah dibaca",
+        "description": "Button to mark all updates as read in controls section"
+    },
+    "options_controls_sort_by": {
+        "message": "Urutkan",
+        "description": "Label for sort dropdown"
+    },
+    "options_controls_sort_recent": {
+        "message": "Terbaru",
+        "description": "Sort option for most recently updated extensions"
+    },
+    "options_controls_sort_alphabetical": {
+        "message": "A-Z",
+        "description": "Sort option for alphabetical order"
+    },
+    "options_loading": {
+        "message": "Memuat...",
+        "description": "Loading indicator text for options page"
+    },
+    "options_update_item_version": {
+        "message": "Versi",
+        "description": "Version label in update item"
+    },
+    "options_update_item_new_badge": {
+        "message": "Baru",
+        "description": "Badge for new/unread updates in update item"
+    },
+    "options_update_item_view_web_store": {
+        "message": "Lihat di Web Store",
+        "description": "Button text to view the extension on Chrome Web Store"
+    },
+    "common_time_minutes_ago": {
+        "message": "0 menit yang lalu | %count% menit yang lalu",
+        "description": "Relative time in minutes, e.g. \"5 minutes ago\". Plural forms separated by |; %count% is the number of minutes"
+    },
+    "common_time_hours_ago": {
+        "message": "0 jam yang lalu | %count% jam yang lalu",
+        "description": "Relative time in hours, e.g. \"2 hours ago\". Plural forms separated by |; %count% is the number of hours"
+    },
+    "common_time_days_ago": {
+        "message": "0 hari yang lalu | %count% hari yang lalu",
+        "description": "Relative time in days, e.g. \"3 days ago\". Plural forms separated by |; %count% is the number of days"
+    },
+    "options_empty_no_updates": {
+        "message": "Belum ada pembaruan yang tercatat",
+        "description": "Message when no updates are available in empty state"
+    },
+    "options_empty_install_hint": {
+        "message": "Instal atau perbarui ekstensi untuk melihatnya di sini",
+        "description": "Helper text for empty state"
+    },
+    "options_empty_no_unread": {
+        "message": "Tidak ada pembaruan yang belum dibaca",
+        "description": "Message when filtering by unread shows no results"
+    },
+    "popup_app_title": {
+        "message": "Pembaruan ekstensi",
+        "description": "Title for the popup app"
+    },
+    "popup_app_unread_updates": {
+        "message": "pembaruan belum dibaca | pembaruan belum dibaca",
+        "description": "Label next to the big unread count in popup. Plural forms separated by |, chosen by that count"
+    },
+    "popup_app_view_updates": {
+        "message": "Tinjau pembaruan | Tinjau pembaruan",
+        "description": "Primary popup button opening the update history. Plural forms separated by |, chosen by the unread count"
+    },
+    "popup_app_mark_all_read": {
+        "message": "Tandai semua sudah dibaca",
+        "description": "Button to mark all updates as read in popup"
+    },
+    "popup_app_all_caught_up": {
+        "message": "Semua sudah dilihat!",
+        "description": "Message when there are no unread updates in popup"
+    },
+    "popup_app_last_checked": {
+        "message": "Terakhir diperiksa",
+        "description": "Label for last check timestamp in popup"
+    },
+    "common_time_just_now": {
+        "message": "baru saja",
+        "description": "Time indicator for very recent activity in time utility"
+    },
+    "notification_title": {
+        "message": "Ekstensi Diperbarui",
+        "description": "Notification title when an extension is updated"
+    },
+    "notification_message": {
+        "message": "%name% diperbarui dari %old% ke %new%",
+        "description": "Notification message body with extension name and version details"
+    },
+    "notification_message_first_install": {
+        "message": "%name% diinstal (versi %version%)",
+        "description": "Notification message for first installation"
+    },
+    "notification_button_view_details": {
+        "message": "Lihat detail",
+        "description": "Button to view update details in notification"
+    },
+    "notification_button_dismiss": {
+        "message": "Tutup",
+        "description": "Button to dismiss notification"
+    },
+    "notification_button_enable": {
+        "message": "Aktifkan",
+        "description": "Button to enable a disabled extension in notification"
+    },
+    "notification_button_uninstall": {
+        "message": "Uninstal",
+        "description": "Button to uninstall an extension in notification"
+    },
+    "notification_button_visit_website": {
+        "message": "Kunjungi situs web",
+        "description": "Button to visit extension homepage/website in notification"
+    },
+    "options_settings_section_notifications": {
+        "message": "Notifikasi",
+        "description": "Notification settings section header"
+    },
+    "options_settings_enable_notifications": {
+        "message": "Aktifkan notifikasi",
+        "description": "Toggle to enable/disable all notifications"
+    },
+    "options_settings_enable_notifications_desc": {
+        "message": "Tampilkan notifikasi desktop saat ekstensi diperbarui",
+        "description": "Description for enable notifications toggle"
+    },
+    "options_settings_notification_sound": {
+        "message": "Suara notifikasi",
+        "description": "Notification sound toggle label"
+    },
+    "options_settings_notification_sound_desc": {
+        "message": "Putar suara saat notifikasi muncul",
+        "description": "Description for notification sound toggle"
+    },
+    "options_settings_section_security": {
+        "message": "Perlindungan pembaruan",
+        "description": "Security settings section header"
+    },
+    "options_settings_auto_disable_on_update": {
+        "message": "Nonaktifkan otomatis saat diperbarui",
+        "description": "Auto-disable on update toggle label"
+    },
+    "options_settings_auto_disable_on_update_desc": {
+        "message": "Saat ekstensi diperbarui, ekstensi dimatikan sampai Anda meninjau perubahannya dan mengaktifkannya kembali. Anda akan menerima notifikasi dengan tombol Aktifkan.",
+        "description": "Explanation of the auto-disable security setting and what to expect after enabling it"
+    },
+    "options_settings_section_appearance": {
+        "message": "Tampilan",
+        "description": "Appearance settings section header"
+    },
+    "options_settings_theme": {
+        "message": "Tema",
+        "description": "Title of the color theme setting"
+    },
+    "options_settings_theme_desc": {
+        "message": "Sistem mengikuti mode terang atau gelap browser Anda.",
+        "description": "Explanation of the System option of the color theme setting"
+    },
+    "options_settings_theme_system": {
+        "message": "Sistem",
+        "description": "Color theme option: follow the browser"
+    },
+    "options_settings_theme_light": {
+        "message": "Terang",
+        "description": "Color theme option: light"
+    },
+    "options_settings_theme_dark": {
+        "message": "Gelap",
+        "description": "Color theme option: dark"
+    },
+    "options_settings_mute_extension": {
+        "message": "Bisukan",
+        "description": "Button to mute extension notifications in settings"
+    },
+    "options_settings_unmute_extension": {
+        "message": "Bunyikan",
+        "description": "Button to unmute extension notifications in settings"
+    },
+    "options_settings_reset_button": {
+        "message": "Reset ke default",
+        "description": "Button to reset all settings"
+    },
+    "options_settings_reset_confirm": {
+        "message": "Yakin ingin mereset semua setelan ke nilai default?",
+        "description": "Confirmation message for reset settings"
+    },
+    "options_settings_reset_dialog_title": {
+        "message": "Reset Setelan",
+        "description": "Title for reset settings confirmation dialog"
+    },
+    "options_settings_reset_dialog_confirm": {
+        "message": "Reset",
+        "description": "Confirm button text in reset settings dialog"
+    },
+    "options_settings_reset_dialog_cancel": {
+        "message": "Batal",
+        "description": "Cancel button text in reset settings dialog"
+    },
+    "notification_welcome_title": {
+        "message": "Selamat datang di Extensions Update Tracker!",
+        "description": "Welcome notification title"
+    },
+    "notification_welcome_message": {
+        "message": "Terima kasih telah menginstal! Mulai sekarang Anda akan menerima notifikasi setiap kali ekstensi diperbarui. Buka halaman pembaruan untuk melihat semua perubahan.",
+        "description": "Welcome notification message"
+    },
+    "notification_welcome_button_view_updates": {
+        "message": "Lihat Pembaruan",
+        "description": "Button to open updates page from welcome notification"
+    },
+    "options_page_document_title": {
+        "message": "Extensions Update Tracker - Setelan",
+        "description": "Document title for the options page"
+    },
+    "options_extension_card_update_count": {
+        "message": "%count% pembaruan | %count% pembaruan",
+        "description": "Recorded updates count in extension card. Plural forms separated by |; %count% is the number"
+    },
+    "options_extension_card_unread_count": {
+        "message": "%count% belum dibaca | %count% belum dibaca",
+        "description": "Unread updates count in extension card. Plural forms separated by |; %count% is the number"
+    },
+    "options_extension_card_expand": {
+        "message": "meluaskan",
+        "description": "Action to expand a collapsed extension card"
+    },
+    "options_extension_card_collapse": {
+        "message": "menciutkan",
+        "description": "Action to collapse an expanded extension card"
+    },
+    "options_extension_card_show_more": {
+        "message": "Tampilkan %count% versi lainnya | Tampilkan %count% versi lainnya",
+        "description": "Button to show more version history. Plural forms separated by |; %count% is the number of hidden versions"
+    },
+    "options_extension_card_show_less": {
+        "message": "Tampilkan lebih sedikit",
+        "description": "Button to collapse version history"
+    },
+    "options_extension_card_local_badge": {
+        "message": "Lokal",
+        "description": "Badge shown for locally installed (development) extensions"
+    },
+    "options_extension_card_aria_label": {
+        "message": "%name%, %summary%. Klik untuk %action%",
+        "description": "Aria label for extension card header"
+    },
+    "options_stats_total_updates_aria": {
+        "message": "Total %count% pembaruan | Total %count% pembaruan",
+        "description": "Aria label for total updates count in stats bar. Plural forms separated by |; %count% is the number"
+    },
+    "options_stats_unread_updates_aria": {
+        "message": "%count% pembaruan belum dibaca | %count% pembaruan belum dibaca",
+        "description": "Aria label for unread updates count in stats bar. Plural forms separated by |; %count% is the number"
+    },
+    "options_update_item_aria_label_read": {
+        "message": "Versi %version%, diperbarui %time_ago%",
+        "description": "Aria label for read update item"
+    },
+    "options_update_item_aria_label_unread": {
+        "message": "Versi %version%, belum dibaca, diperbarui %time_ago%",
+        "description": "Aria label for unread update item"
+    },
+    "options_update_item_new_badge_aria": {
+        "message": "Pembaruan baru",
+        "description": "Aria label for new/unread update badge"
+    },
+    "popup_app_since_last_review": {
+        "message": "Sejak terakhir Anda memeriksa",
+        "description": "Kicker line above the unread count in popup"
+    },
+    "popup_app_total_recorded": {
+        "message": "pembaruan tercatat seluruhnya | pembaruan tercatat seluruhnya",
+        "description": "Suffix after the total updates count in popup, e.g. \"126 updates recorded in total\". Plural forms separated by |, chosen by that count"
+    },
+    "popup_app_caught_up_desc": {
+        "message": "Perubahan versi baru akan muncul di sini setelah pemeriksaan berikutnya.",
+        "description": "Supporting text for the caught-up state in popup"
+    },
+    "popup_app_open_history": {
+        "message": "Buka riwayat pembaruan",
+        "description": "Button to open the update history page from popup"
+    },
+    "popup_app_retry": {
+        "message": "Coba lagi",
+        "description": "Button to retry loading updates after an error in popup"
+    },
+    "options_page_lead": {
+        "message": "Tinjau apa yang berubah, bisukan ekstensi yang terlalu sering memberi notifikasi, dan simpan riwayat lokal yang jelas untuk setiap versi.",
+        "description": "Short utility description under the options page title"
+    },
+    "options_search_label": {
+        "message": "Cari ekstensi",
+        "description": "Label for the extension search field on options page"
+    },
+    "options_search_placeholder": {
+        "message": "Cari berdasarkan nama ekstensi",
+        "description": "Placeholder for the extension search field on options page"
+    },
+    "options_filter_show": {
+        "message": "Tampilkan",
+        "description": "Label for the All/Unread filter segmented control"
+    },
+    "options_filter_all": {
+        "message": "Semua",
+        "description": "Filter option: show all updates"
+    },
+    "options_filter_unread": {
+        "message": "Belum dibaca",
+        "description": "Filter option: show unread updates only"
+    },
+    "options_empty_no_search_results": {
+        "message": "Tidak ada ekstensi yang cocok",
+        "description": "Empty state title when search finds no extensions"
+    },
+    "options_clear_search": {
+        "message": "Hapus pencarian",
+        "description": "Button to clear the extension search query"
+    },
+    "options_extension_card_muted": {
+        "message": "notifikasi dibisukan",
+        "description": "Meta text shown when an extension is muted"
+    },
+    "options_settings_section_reset": {
+        "message": "Reset setelan",
+        "description": "Reset settings section header"
+    },
+    "options_settings_reset_desc": {
+        "message": "Kembalikan semua setelan ke nilai awal. Riwayat pembaruan tidak dihapus.",
+        "description": "Explanation of what the reset settings action does"
+    },
+    "options_tracker_status": {
+        "message": "Melacak ekstensi yang terinstal",
+        "description": "Status text in the top navigation showing the tracker is active"
+    },
+    "options_tab_about": {
+        "message": "Tentang",
+        "description": "Label for the About tab"
+    },
+    "options_about_version": {
+        "message": "Versi %version%",
+        "description": "Version line on the About tab, e.g. \"Version 1.1.0\""
+    },
+    "options_about_section_resources": {
+        "message": "Referensi",
+        "description": "Resources section header on the About tab"
+    },
+    "options_about_github": {
+        "message": "Repositori GitHub",
+        "description": "Link title to the GitHub repository on the About tab"
+    },
+    "options_about_github_desc": {
+        "message": "Jelajahi kode sumber dan riwayat rilis",
+        "description": "Description under the GitHub repository link on the About tab"
+    },
+    "options_about_report_issue": {
+        "message": "Laporkan masalah",
+        "description": "Link title to open a GitHub issue on the About tab"
+    },
+    "options_about_report_issue_desc": {
+        "message": "Menemukan bug atau punya ide? Buat issue di GitHub",
+        "description": "Description under the report-an-issue link on the About tab"
+    },
+    "options_about_rate": {
+        "message": "Beri rating ekstensi ini",
+        "description": "Link title to rate the extension on the About tab"
+    },
+    "options_about_rate_desc": {
+        "message": "Tulis ulasan di Chrome Web Store",
+        "description": "Description under the rate-this-extension link on the About tab"
+    },
+    "options_about_privacy_desc": {
+        "message": "Ekstensi ini tidak mengumpulkan atau mengirim data apa pun. Riwayat pembaruan disimpan secara lokal di perangkat Anda.",
+        "description": "Privacy statement text on the About tab"
+    },
+    "options_about_author": {
+        "message": "Dibuat oleh %author%",
+        "description": "Author credit line on the About tab, e.g. \"Created by Maxim Topciu\""
+    },
+    "options_about_license": {
+        "message": "Lisensi MIT",
+        "description": "License link text on the About tab"
+    },
+    "popup_app_more_updates": {
+        "message": "+%count% pembaruan lainnya | +%count% pembaruan lainnya",
+        "description": "Overflow row in popup when more unread updates exist than listed. Plural forms separated by |; %count% is the hidden count"
+    },
+    "options_toast_marked_read": {
+        "message": "%count% pembaruan ditandai sudah dibaca | %count% pembaruan ditandai sudah dibaca",
+        "description": "Toast message after mark-all-as-read. Plural forms separated by |; %count% is how many updates were marked"
+    },
+    "options_toast_undo": {
+        "message": "Urungkan",
+        "description": "Undo action button in the mark-all-as-read toast"
+    },
+    "options_update_item_mark_read": {
+        "message": "Tandai sudah dibaca",
+        "description": "Per-row button marking a single update as read"
+    },
+    "options_extension_card_local_badge_title": {
+        "message": "Diinstal dari luar Chrome Web Store",
+        "description": "Tooltip explaining the LOCAL badge on an extension card"
+    }
+}

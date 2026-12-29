@@ -120,6 +120,20 @@ describe('real i18n pipeline', () => {
         });
     });
 
+    describe('bundled locale resolution', () => {
+        it.each([
+            ['uk', 'uk', 21, '21 оновлення'],
+            ['pl', 'pl', 22, '22 aktualizacje'],
+            ['tr', 'tr-TR', 5, '5 güncelleme'],
+            ['zh_TW', 'zh-TW', 5, '5 次更新'],
+            ['id', 'id', 5, '5 pembaruan'],
+            ['vi', 'vi', 5, '5 bản cập nhật'],
+        ])('applies %s plural rules for UI language %s', (dir, uiLanguage, count, expected) => {
+            useLocale(dir, uiLanguage);
+            expect(tPlural('options_extension_card_update_count', count)).toBe(expected);
+        });
+    });
+
     describe('plural forms (ja, single form)', () => {
         it('uses the same form for any count', () => {
             useLocale('ja', 'ja');

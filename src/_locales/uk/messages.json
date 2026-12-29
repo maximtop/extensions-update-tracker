@@ -1,0 +1,434 @@
+{
+    "name": {
+        "message": "Трекер оновлень розширень",
+        "description": "Name of the extension"
+    },
+    "description": {
+        "message": "Сповіщення про оновлення розширень, повна історія версій і лічильник непрочитаних. Усе локально, без облікових записів і стеження.",
+        "description": "Description of the extension"
+    },
+    "options_page_title": {
+        "message": "Оновлення розширень",
+        "description": "Title for the options page"
+    },
+    "options_tab_general": {
+        "message": "Оновлення",
+        "description": "Label for the General tab"
+    },
+    "options_tab_settings": {
+        "message": "Налаштування",
+        "description": "Label for the Settings tab"
+    },
+    "options_stats_unread_updates": {
+        "message": "непрочитаних оновлень | непрочитане оновлення | непрочитані оновлення | непрочитаних оновлень",
+        "description": "Label for unread updates count in stats bar. Plural forms separated by |, chosen by that count"
+    },
+    "options_stats_total_updates": {
+        "message": "усього записано",
+        "description": "Label for total updates count in stats bar"
+    },
+    "options_controls_mark_all_read": {
+        "message": "Позначити все прочитаним",
+        "description": "Button to mark all updates as read in controls section"
+    },
+    "options_controls_sort_by": {
+        "message": "Сортувати",
+        "description": "Label for sort dropdown"
+    },
+    "options_controls_sort_recent": {
+        "message": "Найновіші",
+        "description": "Sort option for most recently updated extensions"
+    },
+    "options_controls_sort_alphabetical": {
+        "message": "А-Я",
+        "description": "Sort option for alphabetical order"
+    },
+    "options_loading": {
+        "message": "Завантаження...",
+        "description": "Loading indicator text for options page"
+    },
+    "options_update_item_version": {
+        "message": "Версія",
+        "description": "Version label in update item"
+    },
+    "options_update_item_new_badge": {
+        "message": "Нове",
+        "description": "Badge for new/unread updates in update item"
+    },
+    "options_update_item_view_web_store": {
+        "message": "Переглянути у Вебмагазині",
+        "description": "Button text to view the extension on Chrome Web Store"
+    },
+    "common_time_minutes_ago": {
+        "message": "0 хвилин тому | %count% хвилину тому | %count% хвилини тому | %count% хвилин тому",
+        "description": "Relative time in minutes, e.g. \"5 minutes ago\". Plural forms separated by |; %count% is the number of minutes"
+    },
+    "common_time_hours_ago": {
+        "message": "0 годин тому | %count% годину тому | %count% години тому | %count% годин тому",
+        "description": "Relative time in hours, e.g. \"2 hours ago\". Plural forms separated by |; %count% is the number of hours"
+    },
+    "common_time_days_ago": {
+        "message": "0 днів тому | %count% день тому | %count% дні тому | %count% днів тому",
+        "description": "Relative time in days, e.g. \"3 days ago\". Plural forms separated by |; %count% is the number of days"
+    },
+    "options_empty_no_updates": {
+        "message": "Ще немає відстежених оновлень",
+        "description": "Message when no updates are available in empty state"
+    },
+    "options_empty_install_hint": {
+        "message": "Установіть або оновіть розширення, щоб побачити їх тут",
+        "description": "Helper text for empty state"
+    },
+    "options_empty_no_unread": {
+        "message": "Немає непрочитаних оновлень",
+        "description": "Message when filtering by unread shows no results"
+    },
+    "popup_app_title": {
+        "message": "Оновлення розширень",
+        "description": "Title for the popup app"
+    },
+    "popup_app_unread_updates": {
+        "message": "непрочитаних оновлень | непрочитане оновлення | непрочитані оновлення | непрочитаних оновлень",
+        "description": "Label next to the big unread count in popup. Plural forms separated by |, chosen by that count"
+    },
+    "popup_app_view_updates": {
+        "message": "Переглянути оновлення | Переглянути оновлення | Переглянути оновлення | Переглянути оновлення",
+        "description": "Primary popup button opening the update history. Plural forms separated by |, chosen by the unread count"
+    },
+    "popup_app_mark_all_read": {
+        "message": "Позначити все прочитаним",
+        "description": "Button to mark all updates as read in popup"
+    },
+    "popup_app_all_caught_up": {
+        "message": "Ви все переглянули!",
+        "description": "Message when there are no unread updates in popup"
+    },
+    "popup_app_last_checked": {
+        "message": "Остання перевірка",
+        "description": "Label for last check timestamp in popup"
+    },
+    "common_time_just_now": {
+        "message": "щойно",
+        "description": "Time indicator for very recent activity in time utility"
+    },
+    "notification_title": {
+        "message": "Розширення оновлено",
+        "description": "Notification title when an extension is updated"
+    },
+    "notification_message": {
+        "message": "%name% оновлено з %old% до %new%",
+        "description": "Notification message body with extension name and version details"
+    },
+    "notification_message_first_install": {
+        "message": "%name% установлено (версія %version%)",
+        "description": "Notification message for first installation"
+    },
+    "notification_button_view_details": {
+        "message": "Докладніше",
+        "description": "Button to view update details in notification"
+    },
+    "notification_button_dismiss": {
+        "message": "Закрити",
+        "description": "Button to dismiss notification"
+    },
+    "notification_button_enable": {
+        "message": "Увімкнути",
+        "description": "Button to enable a disabled extension in notification"
+    },
+    "notification_button_uninstall": {
+        "message": "Видалити",
+        "description": "Button to uninstall an extension in notification"
+    },
+    "notification_button_visit_website": {
+        "message": "Відвідати сайт",
+        "description": "Button to visit extension homepage/website in notification"
+    },
+    "options_settings_section_notifications": {
+        "message": "Сповіщення",
+        "description": "Notification settings section header"
+    },
+    "options_settings_enable_notifications": {
+        "message": "Увімкнути сповіщення",
+        "description": "Toggle to enable/disable all notifications"
+    },
+    "options_settings_enable_notifications_desc": {
+        "message": "Показувати сповіщення на робочому столі, коли розширення оновлюються",
+        "description": "Description for enable notifications toggle"
+    },
+    "options_settings_notification_sound": {
+        "message": "Звук сповіщень",
+        "description": "Notification sound toggle label"
+    },
+    "options_settings_notification_sound_desc": {
+        "message": "Відтворювати звук, коли з’являються сповіщення",
+        "description": "Description for notification sound toggle"
+    },
+    "options_settings_section_security": {
+        "message": "Захист під час оновлень",
+        "description": "Security settings section header"
+    },
+    "options_settings_auto_disable_on_update": {
+        "message": "Вимикати після оновлення",
+        "description": "Auto-disable on update toggle label"
+    },
+    "options_settings_auto_disable_on_update_desc": {
+        "message": "Оновлене розширення вимикається, доки ви не переглянете зміни й не ввімкнете його знову. Ви отримаєте сповіщення з кнопкою «Увімкнути».",
+        "description": "Explanation of the auto-disable security setting and what to expect after enabling it"
+    },
+    "options_settings_section_appearance": {
+        "message": "Вигляд",
+        "description": "Appearance settings section header"
+    },
+    "options_settings_theme": {
+        "message": "Тема",
+        "description": "Title of the color theme setting"
+    },
+    "options_settings_theme_desc": {
+        "message": "«Системна» відповідає світлому чи темному режиму браузера.",
+        "description": "Explanation of the System option of the color theme setting"
+    },
+    "options_settings_theme_system": {
+        "message": "Системна",
+        "description": "Color theme option: follow the browser"
+    },
+    "options_settings_theme_light": {
+        "message": "Світла",
+        "description": "Color theme option: light"
+    },
+    "options_settings_theme_dark": {
+        "message": "Темна",
+        "description": "Color theme option: dark"
+    },
+    "options_settings_mute_extension": {
+        "message": "Вимкнути сповіщення",
+        "description": "Button to mute extension notifications in settings"
+    },
+    "options_settings_unmute_extension": {
+        "message": "Увімкнути сповіщення",
+        "description": "Button to unmute extension notifications in settings"
+    },
+    "options_settings_reset_button": {
+        "message": "Відновити стандартні",
+        "description": "Button to reset all settings"
+    },
+    "options_settings_reset_confirm": {
+        "message": "Справді відновити стандартні значення всіх налаштувань?",
+        "description": "Confirmation message for reset settings"
+    },
+    "options_settings_reset_dialog_title": {
+        "message": "Скидання налаштувань",
+        "description": "Title for reset settings confirmation dialog"
+    },
+    "options_settings_reset_dialog_confirm": {
+        "message": "Скинути",
+        "description": "Confirm button text in reset settings dialog"
+    },
+    "options_settings_reset_dialog_cancel": {
+        "message": "Скасувати",
+        "description": "Cancel button text in reset settings dialog"
+    },
+    "notification_welcome_title": {
+        "message": "Ласкаво просимо до Extensions Update Tracker!",
+        "description": "Welcome notification title"
+    },
+    "notification_welcome_message": {
+        "message": "Дякуємо за встановлення! Тепер ви отримуватимете сповіщення про оновлення розширень. Усі зміни можна переглянути на сторінці оновлень.",
+        "description": "Welcome notification message"
+    },
+    "notification_welcome_button_view_updates": {
+        "message": "Переглянути оновлення",
+        "description": "Button to open updates page from welcome notification"
+    },
+    "options_page_document_title": {
+        "message": "Extensions Update Tracker – Налаштування",
+        "description": "Document title for the options page"
+    },
+    "options_extension_card_update_count": {
+        "message": "%count% оновлень | %count% оновлення | %count% оновлення | %count% оновлень",
+        "description": "Recorded updates count in extension card. Plural forms separated by |; %count% is the number"
+    },
+    "options_extension_card_unread_count": {
+        "message": "%count% непрочитаних | %count% непрочитане | %count% непрочитані | %count% непрочитаних",
+        "description": "Unread updates count in extension card. Plural forms separated by |; %count% is the number"
+    },
+    "options_extension_card_expand": {
+        "message": "розгорнути",
+        "description": "Action to expand a collapsed extension card"
+    },
+    "options_extension_card_collapse": {
+        "message": "згорнути",
+        "description": "Action to collapse an expanded extension card"
+    },
+    "options_extension_card_show_more": {
+        "message": "Показати ще %count% версій | Показати ще %count% версію | Показати ще %count% версії | Показати ще %count% версій",
+        "description": "Button to show more version history. Plural forms separated by |; %count% is the number of hidden versions"
+    },
+    "options_extension_card_show_less": {
+        "message": "Показати менше",
+        "description": "Button to collapse version history"
+    },
+    "options_extension_card_local_badge": {
+        "message": "Локальне",
+        "description": "Badge shown for locally installed (development) extensions"
+    },
+    "options_extension_card_aria_label": {
+        "message": "%name%, %summary%. Натисніть, щоб %action%",
+        "description": "Aria label for extension card header"
+    },
+    "options_stats_total_updates_aria": {
+        "message": "Усього %count% оновлень | Усього %count% оновлення | Усього %count% оновлення | Усього %count% оновлень",
+        "description": "Aria label for total updates count in stats bar. Plural forms separated by |; %count% is the number"
+    },
+    "options_stats_unread_updates_aria": {
+        "message": "%count% непрочитаних оновлень | %count% непрочитане оновлення | %count% непрочитані оновлення | %count% непрочитаних оновлень",
+        "description": "Aria label for unread updates count in stats bar. Plural forms separated by |; %count% is the number"
+    },
+    "options_update_item_aria_label_read": {
+        "message": "Версія %version%, оновлено %time_ago%",
+        "description": "Aria label for read update item"
+    },
+    "options_update_item_aria_label_unread": {
+        "message": "Версія %version%, непрочитане, оновлено %time_ago%",
+        "description": "Aria label for unread update item"
+    },
+    "options_update_item_new_badge_aria": {
+        "message": "Нове оновлення",
+        "description": "Aria label for new/unread update badge"
+    },
+    "popup_app_since_last_review": {
+        "message": "Від вашого останнього перегляду",
+        "description": "Kicker line above the unread count in popup"
+    },
+    "popup_app_total_recorded": {
+        "message": "оновлень записано загалом | оновлення записано загалом | оновлення записано загалом | оновлень записано загалом",
+        "description": "Suffix after the total updates count in popup, e.g. \"126 updates recorded in total\". Plural forms separated by |, chosen by that count"
+    },
+    "popup_app_caught_up_desc": {
+        "message": "Нові зміни версій з’являться тут після наступної перевірки.",
+        "description": "Supporting text for the caught-up state in popup"
+    },
+    "popup_app_open_history": {
+        "message": "Відкрити історію оновлень",
+        "description": "Button to open the update history page from popup"
+    },
+    "popup_app_retry": {
+        "message": "Спробувати ще раз",
+        "description": "Button to retry loading updates after an error in popup"
+    },
+    "options_page_lead": {
+        "message": "Переглядайте зміни, вимикайте сповіщення надто активних розширень і зберігайте зрозумілу локальну історію всіх версій.",
+        "description": "Short utility description under the options page title"
+    },
+    "options_search_label": {
+        "message": "Знайти розширення",
+        "description": "Label for the extension search field on options page"
+    },
+    "options_search_placeholder": {
+        "message": "Пошук за назвою розширення",
+        "description": "Placeholder for the extension search field on options page"
+    },
+    "options_filter_show": {
+        "message": "Показувати",
+        "description": "Label for the All/Unread filter segmented control"
+    },
+    "options_filter_all": {
+        "message": "Усі",
+        "description": "Filter option: show all updates"
+    },
+    "options_filter_unread": {
+        "message": "Непрочитані",
+        "description": "Filter option: show unread updates only"
+    },
+    "options_empty_no_search_results": {
+        "message": "Відповідних розширень не знайдено",
+        "description": "Empty state title when search finds no extensions"
+    },
+    "options_clear_search": {
+        "message": "Очистити пошук",
+        "description": "Button to clear the extension search query"
+    },
+    "options_extension_card_muted": {
+        "message": "сповіщення вимкнено",
+        "description": "Meta text shown when an extension is muted"
+    },
+    "options_settings_section_reset": {
+        "message": "Скидання налаштувань",
+        "description": "Reset settings section header"
+    },
+    "options_settings_reset_desc": {
+        "message": "Відновити початкові значення всіх налаштувань. Історія оновлень не видаляється.",
+        "description": "Explanation of what the reset settings action does"
+    },
+    "options_tracker_status": {
+        "message": "Відстеження встановлених розширень",
+        "description": "Status text in the top navigation showing the tracker is active"
+    },
+    "options_tab_about": {
+        "message": "Про розширення",
+        "description": "Label for the About tab"
+    },
+    "options_about_version": {
+        "message": "Версія %version%",
+        "description": "Version line on the About tab, e.g. \"Version 1.1.0\""
+    },
+    "options_about_section_resources": {
+        "message": "Ресурси",
+        "description": "Resources section header on the About tab"
+    },
+    "options_about_github": {
+        "message": "Репозиторій на GitHub",
+        "description": "Link title to the GitHub repository on the About tab"
+    },
+    "options_about_github_desc": {
+        "message": "Вихідний код та історія випусків",
+        "description": "Description under the GitHub repository link on the About tab"
+    },
+    "options_about_report_issue": {
+        "message": "Повідомити про проблему",
+        "description": "Link title to open a GitHub issue on the About tab"
+    },
+    "options_about_report_issue_desc": {
+        "message": "Знайшли помилку чи маєте ідею? Створіть issue на GitHub",
+        "description": "Description under the report-an-issue link on the About tab"
+    },
+    "options_about_rate": {
+        "message": "Оцінити розширення",
+        "description": "Link title to rate the extension on the About tab"
+    },
+    "options_about_rate_desc": {
+        "message": "Залиште відгук у Вебмагазині Chrome",
+        "description": "Description under the rate-this-extension link on the About tab"
+    },
+    "options_about_privacy_desc": {
+        "message": "Це розширення не збирає й не передає жодних даних. Історія оновлень зберігається локально на вашому пристрої.",
+        "description": "Privacy statement text on the About tab"
+    },
+    "options_about_author": {
+        "message": "Автор: %author%",
+        "description": "Author credit line on the About tab, e.g. \"Created by Maxim Topciu\""
+    },
+    "options_about_license": {
+        "message": "Ліцензія MIT",
+        "description": "License link text on the About tab"
+    },
+    "popup_app_more_updates": {
+        "message": "+%count% інших оновлень | +%count% інше оновлення | +%count% інші оновлення | +%count% інших оновлень",
+        "description": "Overflow row in popup when more unread updates exist than listed. Plural forms separated by |; %count% is the hidden count"
+    },
+    "options_toast_marked_read": {
+        "message": "%count% оновлень позначено прочитаними | %count% оновлення позначено прочитаним | %count% оновлення позначено прочитаними | %count% оновлень позначено прочитаними",
+        "description": "Toast message after mark-all-as-read. Plural forms separated by |; %count% is how many updates were marked"
+    },
+    "options_toast_undo": {
+        "message": "Повернути",
+        "description": "Undo action button in the mark-all-as-read toast"
+    },
+    "options_update_item_mark_read": {
+        "message": "Позначити прочитаним",
+        "description": "Per-row button marking a single update as read"
+    },
+    "options_extension_card_local_badge_title": {
+        "message": "Установлено не з Вебмагазину Chrome",
+        "description": "Tooltip explaining the LOCAL badge on an extension card"
+    }
+}

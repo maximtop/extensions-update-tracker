@@ -11,7 +11,9 @@ const BASE_LOCALE: Locale = 'en';
  * Locales bundled with the extension (folders in src/_locales),
  * in `@adguard/translate` notation: lowercase with underscore separators
  */
-const SUPPORTED_LOCALES: Locale[] = ['de', 'en', 'es', 'fr', 'it', 'ja', 'ko', 'pt_br', 'ru', 'zh_cn'];
+const SUPPORTED_LOCALES: Locale[] = [
+    'de', 'en', 'es', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt_br', 'ru', 'tr', 'uk', 'vi', 'zh_cn', 'zh_tw',
+];
 
 /**
  * Resolves the browser UI language (BCP 47, e.g. "pt-BR") to the bundled locale

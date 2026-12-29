@@ -21,21 +21,26 @@ the store's description field actually accepts
 
 ## Images
 
-The icon, five 1280×800 screenshots, the 440×280 tile and the 1400×560 marquee
-currently in the dashboard were uploaded on 2026-07-26. They were produced by a
-Playwright generator that rendered the built extension UI and composed the
-frames; the generator was later removed from the repo as one-off tooling.
+`pnpm store-assets` builds the release bundle and writes the images for the
+dashboard to `store-assets/out/`, which is not tracked:
 
-To bring it back (e.g. after a redesign that needs a new screenshot set):
+| File | Dashboard slot |
+| --- | --- |
+| `global/screenshot-1.png` to `screenshot-4.png` | Global screenshots (English) |
+| `locales/<locale>/screenshot-1.png` to `screenshot-4.png` | Screenshots of that language |
+| `small-tile-440x280.png` | Small promo tile |
+| `marquee-1400x560.png` | Marquee promo tile |
 
-```bash
-git checkout df8c6f1 -- store-assets package.json tsconfig.json
-```
+The generator in `scripts/store-assets/` renders the built popup and options
+page with demo data in headless Chromium and composes the frames. It needs
+Playwright's Chromium (`pnpm exec playwright install chromium`) and the macOS
+system fonts.
 
-Its design contract, in one line: capture every UI shot at exactly twice the
-pixel size of its slot and draw it at half — a clean 2:1 reduction is what
-keeps text stems and 1px hairlines sharp. Local copies of the uploaded PNGs
-remain in `store-assets/out/` (untracked).
+- Captions are in `captions.ts`, one entry per folder of `src/_locales`. A
+  caption that does not fit its frame fails the run.
+- Demo extension names must not match real store extensions.
+- Every capture is taken at twice the pixel size of its slot and drawn at half,
+  which keeps text stems and 1px hairlines sharp.
 
 ## Dashboard state, 2026-07-26
 

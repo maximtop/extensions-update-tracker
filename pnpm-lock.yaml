@@ -102,9 +102,6 @@ importers:
       happy-dom:
         specifier: ^17.2.2
         version: 17.6.3
-      playwright:
-        specifier: ^1.56.1
-        version: 1.56.1
       style-loader:
         specifier: ^4.0.0
         version: 4.0.0(webpack@5.101.2(esbuild@0.25.9))

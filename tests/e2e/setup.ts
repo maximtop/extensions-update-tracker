@@ -20,6 +20,5 @@ export function setupConsoleErrorDetection(page: Page) {
 
     return {
         getErrors: () => errors,
-        hasErrors: () => errors.length > 0,
     };
 }

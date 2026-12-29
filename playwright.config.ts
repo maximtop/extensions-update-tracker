@@ -18,7 +18,7 @@ export default defineConfig({
     retries: process.env.CI ? 2 : 0,
     // Reporter to use
     reporter: [
-        ['html', { outputFolder: 'playwright-report' }],
+        ['html', { outputFolder: 'playwright-report', open: 'never' }],
         ['list'],
     ],
     // Shared settings for all projects

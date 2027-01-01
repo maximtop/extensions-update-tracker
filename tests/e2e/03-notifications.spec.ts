@@ -1,5 +1,4 @@
 import { test, expect } from './fixtures';
-import { waitForUpdatesToBeTracked } from './helpers';
 
 /**
  * Covers the notification surface end-to-end in a real browser.
@@ -11,35 +10,34 @@ import { waitForUpdatesToBeTracked } from './helpers';
  */
 test.describe('Notifications', () => {
     test('creates a notification through the extension\'s own startup flow', async ({ serviceWorker }) => {
-        await waitForUpdatesToBeTracked();
-
-        // getAll's callback is typed as `Object` by @types/chrome, so the ids are
-        // extracted inside the worker where the shape is known.
-        const notificationIds = await serviceWorker.evaluate(() => {
-            return new Promise<string[]>((resolve) => {
-                chrome.notifications.getAll((all) => resolve(Object.keys(all)));
-            });
-        });
-
         // The welcome notification is created by showWelcomeNotification() on
         // first install, and it is built with two action buttons. Chrome rejects
         // create() outright if the buttons array is malformed, so its presence
         // proves the whole options payload was accepted.
-        expect(notificationIds).toContain('extension-welcome');
+        await expect.poll(() => {
+            // getAll's callback is typed as `Object` by @types/chrome, so the ids are
+            // extracted inside the worker where the shape is known.
+            return serviceWorker.evaluate(() => {
+                return new Promise<string[]>((resolve) => {
+                    chrome.notifications.getAll((all) => resolve(Object.keys(all)));
+                });
+            });
+        }).toContain('extension-welcome');
     });
 
     test('registers click and button-click listeners in the service worker', async ({ serviceWorker }) => {
-        await waitForUpdatesToBeTracked();
-
-        const listeners = await serviceWorker.evaluate(() => ({
-            onClicked: chrome.notifications.onClicked.hasListeners(),
-            onButtonClicked: chrome.notifications.onButtonClicked.hasListeners(),
-            onClosed: chrome.notifications.onClosed.hasListeners(),
-        }));
-
-        expect(listeners.onClicked).toBe(true);
-        expect(listeners.onButtonClicked).toBe(true);
-        expect(listeners.onClosed).toBe(true);
+        // The worker may still be starting up, so the listeners can appear a bit later
+        await expect.poll(() => {
+            return serviceWorker.evaluate(() => ({
+                onClicked: chrome.notifications.onClicked.hasListeners(),
+                onButtonClicked: chrome.notifications.onButtonClicked.hasListeners(),
+                onClosed: chrome.notifications.onClosed.hasListeners(),
+            }));
+        }).toEqual({
+            onClicked: true,
+            onButtonClicked: true,
+            onClosed: true,
+        });
     });
 
     test('accepts a notification carrying action buttons and can clear it', async ({ serviceWorker }) => {

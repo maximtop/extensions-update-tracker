@@ -11,7 +11,7 @@ test-results/
 .cursor/
 
 # Local copies of the images uploaded to the Chrome Web Store
-store-assets/
+/store-assets/
 
 .env
 .env.*

@@ -4,28 +4,20 @@
  * extensions.
  */
 
+import type { MessageCatalog } from './message';
+import type { Message as RpcMessage, MessageType } from '../../src/common/messaging/message-types';
 import type { UserSettings } from '../../src/common/types/settings-types';
 import type { ExtensionInfo, ExtensionsUpdateStorageType } from '../../src/common/update-storage';
-
-/**
- * One entry of `messages.json`.
- */
-export interface Message {
-    /**
-     * Translated text.
-     */
-    message: string;
-}
-
-/**
- * Parsed `messages.json`.
- */
-export type MessageCatalog = Record<string, Message>;
 
 /**
  * Everything the injected shim needs, passed as one serializable argument.
  */
 export interface MockExtensionApiConfig {
+    /**
+     * The `MessageType` enum, which the serialized shim cannot import.
+     */
+    messageTypes: typeof MessageType;
+
     /**
      * Catalog of the captured locale.
      */
@@ -55,15 +47,11 @@ export interface MockExtensionApiConfig {
      * UI language as a BCP 47 tag.
      */
     lang: string;
-
-    /**
-     * Version reported by the manifest.
-     */
-    version: string;
 }
 
 /**
- * Installs `globalThis.chrome` and `globalThis.browser`.
+ * Installs `globalThis.chrome` and `globalThis.browser` with the calls the
+ * captured pages make.
  *
  * webextension-polyfill passes `globalThis.browser` through when it has a
  * `runtime.id`, so the shim can be promise-based. The function is serialized
@@ -72,41 +60,34 @@ export interface MockExtensionApiConfig {
  * @param config Demo data and locale.
  */
 export function installMockExtensionApi(config: MockExtensionApiConfig): void {
-    const noopEvent = {
-        addListener: (): void => {},
-        removeListener: (): void => {},
-        hasListener: (): boolean => {
-            return false;
-        },
-    };
+    const { messageTypes } = config;
 
-    const handle = (message: { type: string; extensionIds?: string[] }): unknown => {
+    const handle = (message: RpcMessage): unknown => {
         switch (message.type) {
-            case 'GetUpdates':
-                return structuredClone(config.storage);
-            case 'GetExtensionsInfo':
-                return Object.fromEntries((message.extensionIds ?? []).map((id) => [id, config.extensionsInfo[id]]));
-            case 'GetSettings':
-                return structuredClone(config.settings);
-            case 'GetLastCheckedTimestamp':
+            case messageTypes.GetUpdates:
+                return config.storage;
+            case messageTypes.GetExtensionsInfo:
+                return Object.fromEntries(message.extensionIds.map((id) => [id, config.extensionsInfo[id]]));
+            case messageTypes.GetSettings:
+                return config.settings;
+            case messageTypes.GetLastCheckedTimestamp:
                 return config.nowMs;
-            default:
+            case messageTypes.UpdatesPageOpened:
+            case messageTypes.SetLastCheckedTimestamp:
                 return undefined;
+            default:
+                throw new Error(`The demo data has no answer to "${message.type}"`);
         }
     };
 
     const api = {
         runtime: {
             id: 'store-assets-demo',
-            getURL: (resourcePath: string): string => {
-                return resourcePath;
-            },
-            sendMessage: (message: { type: string }): Promise<unknown> => {
-                return Promise.resolve(handle(message));
-            },
-            onMessage: noopEvent,
-            getManifest: (): { version: string } => {
-                return { version: config.version };
+            sendMessage: (message: RpcMessage): Promise<unknown> => {
+                return new Promise((resolve) => {
+                    // Real messages are copied on the way, so a page cannot change the demo data.
+                    resolve(structuredClone(handle(message)));
+                });
             },
         },
         i18n: {
@@ -115,30 +96,6 @@ export function installMockExtensionApi(config: MockExtensionApiConfig): void {
             },
             getUILanguage: (): string => {
                 return config.lang;
-            },
-        },
-        storage: {
-            local: {
-                get: (): Promise<Record<string, unknown>> => {
-                    return Promise.resolve({});
-                },
-                set: (): Promise<void> => {
-                    return Promise.resolve();
-                },
-                remove: (): Promise<void> => {
-                    return Promise.resolve();
-                },
-            },
-            onChanged: noopEvent,
-        },
-        tabs: {
-            create: (): Promise<void> => {
-                return Promise.resolve();
-            },
-        },
-        action: {
-            setBadgeText: (): Promise<void> => {
-                return Promise.resolve();
             },
         },
     };

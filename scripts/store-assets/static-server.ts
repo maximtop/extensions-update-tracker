@@ -44,13 +44,9 @@ export interface StaticServer {
  */
 export async function startStaticServer(root: string): Promise<StaticServer> {
     const server = http.createServer((request, response) => {
+        // `URL` resolves every `..` segment, so the path stays below `root`.
         const requestPath = new URL(request.url ?? '/', 'http://localhost').pathname;
-        const filePath = path.join(root, path.normalize(requestPath));
-
-        if (!filePath.startsWith(root)) {
-            response.writeHead(403).end();
-            return;
-        }
+        const filePath = path.join(root, requestPath);
 
         fs.readFile(filePath)
             .then((content) => {

@@ -1,10 +1,27 @@
 /**
  * @file HTML of the store images. Each template is rendered at its exact target
  * size; `data-fit` marks a title that may shrink to fit and `data-inside` marks
- * a box that must stay within the canvas.
+ * a box that must stay within the canvas, clear of the caption, and hold its
+ * own content.
  */
 
-import { POPUP_WIDTH, POPUP_ZOOM, UI_SLOT } from './capture-ui';
+import {
+    FEATURED_EXTENSION,
+    FEATURED_SHORT_NAME,
+    iconDataUrl,
+    latestUpdate,
+    UNREAD_COUNT,
+} from './demo-data';
+import {
+    BAND_HEIGHT,
+    MARQUEE_SIZE,
+    POPUP_WIDTH,
+    POPUP_ZOOM,
+    SCREENSHOT_SIZE,
+    SMALL_TILE_SIZE,
+    UI_SLOT,
+    type Size,
+} from './sizes';
 
 /**
  * The product's button blue.
@@ -27,14 +44,13 @@ const SCRIPT_SERIFS: Record<string, string> = {
     'zh-CN': "'Songti SC'",
 };
 
-const SHIELD = '<svg viewBox="0 0 48 48" width="100%" height="100%">'
-    + '<path d="M24 2 44 9v15c0 12-8.5 19.5-20 24C12.5 43.5 4 36 4 24V9z" fill="#2B8A3E"/>'
-    + '<rect x="17" y="22" width="14" height="11.5" rx="3" fill="#fff"/>'
-    + '<path d="M20 22v-3.2a4 4 0 0 1 8 0V22" stroke="#fff" stroke-width="2.6" fill="none"/></svg>';
+const FEATURED_ICON = `<img src="${iconDataUrl(FEATURED_EXTENSION.icon)}" width="100%" height="100%">`;
+
+const MINUTES_PER_DAY = 24 * 60;
 
 /**
  * Recolors the icon for a blue ground, where its own blues barely show: the
- * outline becomes white and the pale fill a lighter shade of white.
+ * outline becomes white and the pale fill a translucent white.
  */
 const ON_BLUE_FILTER = '<svg width="0" height="0" style="position:absolute">'
     + '<filter id="on-blue" color-interpolation-filters="sRGB">'
@@ -87,6 +103,38 @@ export interface NotificationStrings {
 }
 
 /**
+ * Escapes a text for use in the markup of a frame.
+ *
+ * @param text Plain text.
+ *
+ * @returns The text with HTML special characters replaced.
+ */
+const escapeHtml = (text: string): string => {
+    return text
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;');
+};
+
+/**
+ * Words the age of a version the way the English extension UI does.
+ *
+ * @param agoMs Age in milliseconds.
+ *
+ * @returns Text such as "9 days ago".
+ */
+const formatAge = (agoMs: number): string => {
+    const minutes = Math.floor(agoMs / 60_000);
+    const format = new Intl.RelativeTimeFormat('en');
+    if (minutes >= MINUTES_PER_DAY) {
+        return format.format(-Math.floor(minutes / MINUTES_PER_DAY), 'day');
+    }
+    return minutes >= 60
+        ? format.format(-Math.floor(minutes / 60), 'hour')
+        : format.format(-minutes, 'minute');
+};
+
+/**
  * Draws the extension icon.
  *
  * @param icon Data URI of the icon.
@@ -104,18 +152,17 @@ const mark = (icon: string, size: number, onBlue = false): string => {
  * Wraps a frame body into a document of the given size.
  *
  * @param lang BCP 47 tag of the text.
- * @param width Canvas width.
- * @param height Canvas height.
+ * @param size Canvas size.
  * @param css Frame styles.
  * @param body Frame markup.
  *
  * @returns The document.
  */
-const page = (lang: string, width: number, height: number, css: string, body: string): string => {
+const page = (lang: string, size: Size, css: string, body: string): string => {
     const serif = [SERIF, SCRIPT_SERIFS[lang], 'serif'].filter(Boolean).join(', ');
     return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><style>
 *{box-sizing:border-box;margin:0}img{display:block;flex:none}
-body{width:${width}px;height:${height}px;overflow:hidden;position:relative;color:${INK};
+body{width:${size.width}px;height:${size.height}px;overflow:hidden;position:relative;color:${INK};
 font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif}
 h1{font-family:${serif};font-weight:600;letter-spacing:-.015em;color:#fff;text-wrap:balance;word-break:keep-all}
 .mono{font-family:'SFMono-Regular','Cascadia Code','Roboto Mono',ui-monospace,monospace}
@@ -131,7 +178,7 @@ ${css}</style></head><body>${body}</body></html>`;
  * @returns The document.
  */
 export const popupFrame = (content: FrameContent, icon: string): string => {
-    return page(content.lang, 1280, 800, `
+    return page(content.lang, SCREENSHOT_SIZE, `
 body{background:#F1F3F4}
 .left{position:absolute;inset:0 740px 0 0;background:${BLUE};display:flex;align-items:center;padding:0 40px 0 51px}
 h1{font-size:58px;line-height:1.17;white-space:pre-line}
@@ -144,8 +191,9 @@ color:#fff;font-size:18px;font-weight:700;line-height:24px;text-align:center}
 .dots{width:5px;height:5px;border-radius:50%;background:#5F6368;box-shadow:0 -9px #5F6368,0 9px #5F6368}
 .pop{position:absolute;right:56px;top:86px;width:${POPUP_WIDTH * POPUP_ZOOM}px;border-radius:14px;
 box-shadow:0 0 0 1px rgba(0,0,0,.12),0 14px 36px rgba(0,0,0,.2)}
-`, `<div class="left"><h1 data-fit="46">${content.caption}</h1></div>
-<div class="bar"><div class="omni"></div><div class="act">${mark(icon, 34)}<span class="badge">4</span></div>
+`, `<div class="left"><h1 data-fit="46">${escapeHtml(content.caption)}</h1></div>
+<div class="bar"><div class="omni"></div><div class="act">${mark(icon, 34)}
+<span class="badge">${UNREAD_COUNT}</span></div>
 <div class="dots"></div></div><img class="pop" data-inside src="${content.image}">`);
 };
 
@@ -159,11 +207,11 @@ box-shadow:0 0 0 1px rgba(0,0,0,.12),0 14px 36px rgba(0,0,0,.2)}
  * @returns The document.
  */
 export const bandFrame = (content: FrameContent, css = '', overlay = ''): string => {
-    return page(content.lang, 1280, 800, `
-.band{height:120px;background:${BLUE};display:flex;align-items:center;padding:0 51px}
+    return page(content.lang, SCREENSHOT_SIZE, `
+.band{height:${BAND_HEIGHT}px;background:${BLUE};display:flex;align-items:center;padding:0 51px}
 h1{font-size:46px;line-height:1.13;white-space:nowrap}
-.ui{position:absolute;left:0;top:120px;width:${UI_SLOT.width}px;height:${UI_SLOT.height}px}
-${css}`, `<div class="band"><h1 data-fit="36">${content.caption}</h1></div>
+.ui{position:absolute;left:0;top:${BAND_HEIGHT}px;width:${UI_SLOT.width}px;height:${UI_SLOT.height}px}
+${css}`, `<div class="band"><h1 data-fit="36">${escapeHtml(content.caption)}</h1></div>
 <img class="ui" src="${content.image}">${overlay}`);
 };
 
@@ -186,9 +234,10 @@ box-shadow:0 0 0 1px rgba(0,0,0,.12),0 24px 60px rgba(0,0,0,.28);padding:28px 30
 .b{height:52px;padding:0 26px;border-radius:26px;font-size:22px;font-weight:600;display:flex;align-items:center;
 background:#E8EEFB;color:${BLUE}}.b.p{background:${BLUE};color:#fff}
 `, `<div class="note" data-inside><div class="top">${mark(icon, 56)}<div>
-<div class="t">${notification.title}</div><div class="m">${notification.message}</div></div></div>
-<div class="btns"><span class="b p">${notification.enable}</span><span class="b">${notification.uninstall}</span>
-</div></div>`);
+<div class="t">${escapeHtml(notification.title)}</div>
+<div class="m">${escapeHtml(notification.message)}</div></div></div>
+<div class="btns"><span class="b p">${escapeHtml(notification.enable)}</span>
+<span class="b">${escapeHtml(notification.uninstall)}</span></div></div>`);
 };
 
 /**
@@ -199,18 +248,27 @@ background:#E8EEFB;color:${BLUE}}.b.p{background:${BLUE};color:#fff}
  * @returns The document.
  */
 export const smallTile = (icon: string): string => {
-    return page('en', 440, 280, `
+    const { previous, current } = latestUpdate(FEATURED_EXTENSION);
+
+    return page('en', SMALL_TILE_SIZE, `
 body{background:${BLUE};padding:24px}
 .n{display:flex;align-items:center;gap:11px;height:40px}h1{font-size:27px;line-height:40px;white-space:nowrap}
 .card{margin-top:18px;height:174px;border-radius:16px;background:#fff;padding:22px 22px 0}
-.r{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:650}.r i{width:40px;height:40px}
+.r{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:650;white-space:nowrap}
+.r i{width:40px;height:40px}
 .pill{margin-left:auto;background:${BLUE};color:#fff;border-radius:99px;font-size:18px;font-weight:700;padding:4px 13px}
 .v{margin-top:25px;font-size:43px;line-height:52px;font-weight:700;letter-spacing:-.045em;color:#5B646C;
 white-space:nowrap}.v b{color:${BLUE}}
 `, `${ON_BLUE_FILTER}<div class="n">${mark(icon, 34, true)}<h1>Extensions Update Tracker</h1></div>
-<div class="card" data-inside><div class="r"><i>${SHIELD}</i>Vaultwise<span class="pill">New</span></div>
-<div class="v mono">4.0.4 → <b>4.1.0</b></div></div>`);
+<div class="card" data-inside><div class="r"><i>${FEATURED_ICON}</i>${FEATURED_SHORT_NAME}
+<span class="pill">New</span></div>
+<div class="v mono">${previous} → <b>${current}</b></div></div>`);
 };
+
+/**
+ * Left edges of the versions on the marquee's timeline, oldest first.
+ */
+const MARQUEE_NODE_LEFT = [30, 325, 630];
 
 /**
  * Marquee, 1400x560, with everything inside the central 1000x400 area.
@@ -220,17 +278,15 @@ white-space:nowrap}.v b{color:${BLUE}}
  * @returns The document.
  */
 export const marquee = (icon: string): string => {
-    const nodes = [
-        ['4.0.3', '23 days ago', 30],
-        ['4.0.4', '9 days ago', 325],
-        ['4.1.0', '26 minutes ago', 630],
-    ].map(([version, age, left], index, all) => {
-        const current = index === all.length - 1 ? ' cur' : '';
-        return `<div class="node${current}" style="left:${left}px"><div class="ver mono">${version}</div>`
-            + `<div class="dot"></div><div class="d">${age}</div></div>`;
+    const versions = FEATURED_EXTENSION.versions.slice(-MARQUEE_NODE_LEFT.length);
+    const nodes = versions.map(({ version, agoMs }, index) => {
+        const current = index === versions.length - 1 ? ' cur' : '';
+        return `<div class="node${current}" style="left:${MARQUEE_NODE_LEFT[index]}px">`
+            + `<div class="ver mono">${version}</div><div class="dot"></div>`
+            + `<div class="d">${formatAge(agoMs)}</div></div>`;
     }).join('');
 
-    return page('en', 1400, 560, `
+    return page('en', MARQUEE_SIZE, `
 body{background:${BLUE}}
 .n{position:absolute;left:0;right:0;top:88px;display:flex;justify-content:center;align-items:center;gap:20px}
 h1{font-size:62px;line-height:72px;white-space:nowrap}
@@ -249,6 +305,6 @@ border:5px solid #8A97A8}
 .pill{position:absolute;right:44px;top:32px;background:${BLUE};color:#fff;border-radius:99px;font-size:23px;
 font-weight:700;padding:4px 18px}
 `, `${ON_BLUE_FILTER}<div class="n">${mark(icon, 62, true)}<h1>Extensions Update Tracker</h1></div>
-<div class="card" data-inside><div class="h"><i>${SHIELD}</i>Vaultwise Password Manager</div>
+<div class="card" data-inside><div class="h"><i>${FEATURED_ICON}</i>${FEATURED_EXTENSION.name}</div>
 <span class="pill">New</span><div class="line"></div>${nodes}</div>`);
 };

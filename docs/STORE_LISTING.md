@@ -21,11 +21,13 @@ the store's description field actually accepts
 
 ## Images
 
-`pnpm store-assets` builds the release bundle and writes the images for the
-dashboard to `store-assets/out/`, which is not tracked:
+`pnpm store-assets` builds the Chrome release bundle and writes the images for
+the dashboard to `store-assets/out/`, which is not tracked. A complete run
+replaces the folder; a failed run leaves the previous set in place.
 
 | File | Dashboard slot |
 | --- | --- |
+| `src/assets/icons/icon-128.png` (in the repository, not generated) | Store icon, 128x128 |
 | `global/screenshot-1.png` to `screenshot-4.png` | Global screenshots (English) |
 | `locales/<locale>/screenshot-1.png` to `screenshot-4.png` | Screenshots of that language |
 | `small-tile-440x280.png` | Small promo tile |
@@ -38,15 +40,19 @@ system fonts.
 
 - Captions are in `captions.ts`, one entry per folder of `src/_locales`. A
   caption that does not fit its frame fails the run.
-- Demo extension names must not match real store extensions.
+- Demo extension names must not match real products. Search the store and the web
+  before adding one to `demo-data.ts`.
 - Every capture is taken at twice the pixel size of its slot and drawn at half,
   which keeps text stems and 1px hairlines sharp.
 
-## Dashboard state, 2026-07-26
+## Dashboard state, 2027-01-01
 
-- Draft with the new images and descriptions in all ten locales
-  (en, de, es, fr, it, ja, ko, pt-BR, ru, zh-CN) **submitted for review**,
-  auto-publish on approval. The public listing shows the old content until then.
+- The public listing (version 1.4.0, updated 2026-12-30) shows a set of this
+  generator: four screenshots for each of the ten locales (en, de, es, fr, it,
+  ja, ko, pt-BR, ru, zh-CN), the global screenshots and both promo tiles.
+- That set still shows the demo name Vaultwise, which belongs to a real product,
+  and the earlier captions of screenshots 2 and 3. The current output replaces
+  both and is **not uploaded yet**.
 - Homepage URL: the GitHub repo. Support URL: GitHub issues.
 - Privacy policy URL:
   `https://github.com/maximtop/extensions-update-tracker/blob/master/PRIVACY.md`
@@ -80,5 +86,5 @@ Known starting point: 150 users, 5.0 from 3 ratings, version 1.3.0.
   incomplete — two screenshots, no privacy URL — not an A/B variant.)
 - Only localise further based on install data. It already points somewhere:
   zh-CN is the second install language at 26%.
-- No paid ads until the organic listing shows a healthy installs-to-uninstalls
+- No paid ads until the organic listing shows a healthy uninstalls-to-installs
   ratio over a full cycle (currently ~11%, which is acceptable).

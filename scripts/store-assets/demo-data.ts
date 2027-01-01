@@ -41,7 +41,7 @@ interface DemoVersion {
 /**
  * A demo extension: identity plus the versions it has shipped.
  */
-interface DemoExtension {
+export interface DemoExtension {
     /**
      * Extension ID.
      */
@@ -64,13 +64,28 @@ interface DemoExtension {
 }
 
 /**
+ * Version numbers before and after an update.
+ */
+interface VersionChange {
+    /**
+     * Version that was replaced.
+     */
+    previous: string;
+
+    /**
+     * Version that was installed.
+     */
+    current: string;
+}
+
+/**
  * Builds an SVG data URI for a demo extension icon.
  *
  * @param body Inner SVG markup.
  *
  * @returns The data URI.
  */
-const iconDataUrl = (body: string): string => {
+export const iconDataUrl = (body: string): string => {
     const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">'
         + `${body}</svg>`;
     return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
@@ -89,7 +104,39 @@ const release = (version: string, agoMs: number, isRead = true): DemoVersion => 
     return { version, agoMs, isRead };
 };
 
-const DEMO_EXTENSIONS: DemoExtension[] = [
+/**
+ * Brand part of the featured extension's name: finds its card in the search and
+ * fits the small promo tile.
+ */
+export const FEATURED_SHORT_NAME = 'Tarnkey';
+
+/**
+ * The extension that the version history, the notification and both promo tiles
+ * show.
+ */
+export const FEATURED_EXTENSION: DemoExtension = {
+    id: 'ekmpbdlgohcjdmnfhalkbpdjfienchmb',
+    name: `${FEATURED_SHORT_NAME} Password Manager`,
+    icon: '<defs><linearGradient id="v" x1="0" y1="0" x2="0" y2="1">'
+        + '<stop offset="0" stop-color="#37B24D"/><stop offset="1" stop-color="#1B6B2E"/>'
+        + '</linearGradient></defs>'
+        + '<path d="M24 2 44 9v15c0 12-8.5 19.5-20 24C12.5 43.5 4 36 4 24V9z" fill="url(#v)"/>'
+        + '<rect x="17" y="22" width="14" height="11.5" rx="3" fill="#fff"/>'
+        + '<path d="M20 22v-3.2a4 4 0 0 1 8 0V22" stroke="#fff" stroke-width="2.6" fill="none"/>',
+    versions: [
+        release('3.9.1', 201 * DAY_MS),
+        release('3.9.5', 168 * DAY_MS),
+        release('3.9.7', 133 * DAY_MS),
+        release('4.0.0', 96 * DAY_MS),
+        release('4.0.1', 62 * DAY_MS),
+        release('4.0.2', 41 * DAY_MS),
+        release('4.0.3', 23 * DAY_MS),
+        release('4.0.4', 9 * DAY_MS),
+        release('4.1.0', 26 * MINUTE_MS, false),
+    ],
+};
+
+export const DEMO_EXTENSIONS: DemoExtension[] = [
     {
         id: 'bkfmnhcpdlmkfibdmnhcpalkjfibdmna',
         name: 'Cropwell',
@@ -130,27 +177,7 @@ const DEMO_EXTENSIONS: DemoExtension[] = [
             release('1.9.3', 5 * HOUR_MS, false),
         ],
     },
-    {
-        id: 'ekmpbdlgohcjdmnfhalkbpdjfienchmb',
-        name: 'Vaultwise Password Manager',
-        icon: '<defs><linearGradient id="v" x1="0" y1="0" x2="0" y2="1">'
-            + '<stop offset="0" stop-color="#37B24D"/><stop offset="1" stop-color="#1B6B2E"/>'
-            + '</linearGradient></defs>'
-            + '<path d="M24 2 44 9v15c0 12-8.5 19.5-20 24C12.5 43.5 4 36 4 24V9z" fill="url(#v)"/>'
-            + '<rect x="17" y="22" width="14" height="11.5" rx="3" fill="#fff"/>'
-            + '<path d="M20 22v-3.2a4 4 0 0 1 8 0V22" stroke="#fff" stroke-width="2.6" fill="none"/>',
-        versions: [
-            release('3.9.1', 201 * DAY_MS),
-            release('3.9.5', 168 * DAY_MS),
-            release('3.9.7', 133 * DAY_MS),
-            release('4.0.0', 96 * DAY_MS),
-            release('4.0.1', 62 * DAY_MS),
-            release('4.0.2', 41 * DAY_MS),
-            release('4.0.3', 23 * DAY_MS),
-            release('4.0.4', 9 * DAY_MS),
-            release('4.1.0', 26 * MINUTE_MS, false),
-        ],
-    },
+    FEATURED_EXTENSION,
     {
         id: 'fhalkbncjdmpegkbdlmnahcpfjeibdlk',
         name: 'Quillmark Reader',
@@ -165,7 +192,7 @@ const DEMO_EXTENSIONS: DemoExtension[] = [
     },
     {
         id: 'gjmpdlkbnfhecaidmlbpnkjfhgcbadle',
-        name: 'Pinfold Bookmarks',
+        name: 'Fernstash Bookmarks',
         icon: '<defs><linearGradient id="s" x1="0" y1="0" x2="1" y2="1">'
             + '<stop offset="0" stop-color="#22B8CF"/><stop offset="1" stop-color="#0B7285"/>'
             + '</linearGradient></defs>'
@@ -214,7 +241,7 @@ const DEMO_EXTENSIONS: DemoExtension[] = [
     },
     {
         id: 'kcfmbdlnhapejgidbmlknchafpjedblm',
-        name: 'Tabharbor Session Saver',
+        name: 'Larkstow Session Saver',
         icon: '<defs><linearGradient id="z" x1="0" y1="0" x2="1" y2="1">'
             + '<stop offset="0" stop-color="#9C36B5"/><stop offset="1" stop-color="#5F3DC4"/>'
             + '</linearGradient></defs>'
@@ -228,6 +255,59 @@ const DEMO_EXTENSIONS: DemoExtension[] = [
 ];
 
 /**
+ * Unread updates across all demo extensions, as counted by the toolbar badge.
+ */
+export const UNREAD_COUNT = DEMO_EXTENSIONS
+    .flatMap((extension) => extension.versions)
+    .filter((entry) => !entry.isRead)
+    .length;
+
+/**
+ * Returns the newest update of an extension.
+ *
+ * @param extension Demo extension.
+ *
+ * @returns Version numbers before and after the update.
+ *
+ * @throws When the extension was never updated.
+ */
+export const latestUpdate = (extension: DemoExtension): VersionChange => {
+    const [previous, current] = extension.versions.slice(-2);
+    if (!previous || !current) {
+        throw new Error(`${extension.name} has no update`);
+    }
+    return { previous: previous.version, current: current.version };
+};
+
+/**
+ * Returns the version an extension currently has.
+ *
+ * @param extension Demo extension.
+ *
+ * @returns Version string.
+ *
+ * @throws When the extension has no versions.
+ */
+const currentVersion = (extension: DemoExtension): string => {
+    const latest = extension.versions.at(-1);
+    if (!latest) {
+        throw new Error(`${extension.name} has no versions`);
+    }
+    return latest.version;
+};
+
+/**
+ * Returns the icon list of an extension.
+ *
+ * @param extension Demo extension.
+ *
+ * @returns Icons in the format of the management API.
+ */
+const extensionIcons = (extension: DemoExtension): NonNullable<ExtensionInfo['icons']> => {
+    return [{ size: 48, url: iconDataUrl(extension.icon) }];
+};
+
+/**
  * Builds the update history the mocked `GetUpdates` message answers with.
  *
  * @returns Storage payload keyed by extension ID.
@@ -236,10 +316,8 @@ export const buildDemoStorage = (): ExtensionsUpdateStorageType => {
     const storage: ExtensionsUpdateStorageType = {};
 
     for (const extension of DEMO_EXTENSIONS) {
-        const icons = [{ size: 48, url: iconDataUrl(extension.icon) }];
-
         storage[extension.id] = {
-            currentVersion: extension.versions.at(-1)!.version,
+            currentVersion: currentVersion(extension),
             updateHistory: extension.versions.map((entry, index) => {
                 const previous = extension.versions[index - 1];
                 return {
@@ -247,7 +325,7 @@ export const buildDemoStorage = (): ExtensionsUpdateStorageType => {
                     detectedTimestampMs: FROZEN_NOW_MS - entry.agoMs,
                     isRead: entry.isRead,
                     ...(previous && { previousVersion: previous.version }),
-                    infoSnapshot: { name: extension.name, icons },
+                    infoSnapshot: { name: extension.name, icons: extensionIcons(extension) },
                 };
             }),
         };
@@ -271,9 +349,9 @@ export const buildDemoExtensionsInfo = (): Record<string, ExtensionInfo> => {
         info[extension.id] = {
             id: extension.id,
             name: extension.name,
-            version: extension.versions.at(-1)!.version,
+            version: currentVersion(extension),
             enabled: true,
-            icons: [{ size: 48, url: iconDataUrl(extension.icon) }],
+            icons: extensionIcons(extension),
             installType: 'normal',
             homepageUrl: 'https://example.com',
         };

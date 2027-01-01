@@ -2,7 +2,8 @@
  * @file Renders a template to a PNG of the exact size the store expects.
  */
 
-import { type Browser, type Page } from 'playwright';
+import type { Size } from './sizes';
+import type { Browser, Page } from '@playwright/test';
 
 const PNG_WIDTH_OFFSET = 16;
 const PNG_HEIGHT_OFFSET = 20;
@@ -10,53 +11,36 @@ const PNG_DEPTH_OFFSET = 24;
 const PNG_COLOR_TYPE_OFFSET = 25;
 
 /**
- * PNG color types: 24-bit RGB.
+ * PNG color type of an RGB image without an alpha channel.
  */
-export enum PngColor {
-    Rgb = 2,
-}
+const PNG_COLOR_RGB = 2;
 
 /**
- * Pixel dimensions.
- */
-export interface Size {
-    /**
-     * Width in pixels.
-     */
-    width: number;
-
-    /**
-     * Height in pixels.
-     */
-    height: number;
-}
-
-/**
- * Checks the dimensions and color mode in a PNG header.
+ * Checks that a PNG header describes a 24-bit RGB image of the given size.
  *
  * @param png File contents.
  * @param size Required dimensions.
- * @param color Required color type, at 8 bits per channel.
  * @param label Name used in the error.
  *
  * @throws When the header differs.
  */
-export const assertPng = (png: Buffer, size: Size, color: PngColor, label: string): void => {
+export const assertPng = (png: Buffer, size: Size, label: string): void => {
     const actual = [
         png.readUInt32BE(PNG_WIDTH_OFFSET),
         png.readUInt32BE(PNG_HEIGHT_OFFSET),
         png.readUInt8(PNG_DEPTH_OFFSET),
         png.readUInt8(PNG_COLOR_TYPE_OFFSET),
     ].join('/');
-    const expected = [size.width, size.height, 8, color].join('/');
+    const expected = [size.width, size.height, 8, PNG_COLOR_RGB].join('/');
     if (actual !== expected) {
         throw new Error(`${label}: PNG width/height/depth/color is ${actual}, expected ${expected}`);
     }
 };
 
 /**
- * Shrinks the title marked `data-fit` until it fits and checks that nothing
- * marked `data-inside` leaves the canvas.
+ * Shrinks the title marked `data-fit` until it fits and checks the boxes marked
+ * `data-inside`: each stays within the canvas, does not cover the caption and
+ * holds its own content.
  *
  * @param page Rendered frame.
  * @param maxLines Lines the title may take.
@@ -84,11 +68,31 @@ const fitFrame = async (page: Page, maxLines: number): Promise<string | null> =>
             }
         }
 
-        const outside = [...document.querySelectorAll('[data-inside]')].find((element) => {
+        const caption = title?.parentElement?.getBoundingClientRect();
+        for (const element of document.querySelectorAll('[data-inside]')) {
             const rect = element.getBoundingClientRect();
-            return rect.right > window.innerWidth || rect.bottom > window.innerHeight;
-        });
-        return outside ? `.${outside.className} leaves the canvas` : null;
+            if (
+                rect.left < 0
+                || rect.top < 0
+                || rect.right > window.innerWidth
+                || rect.bottom > window.innerHeight
+            ) {
+                return `.${element.className} leaves the canvas`;
+            }
+            if (
+                caption
+                && rect.left < caption.right
+                && rect.right > caption.left
+                && rect.top < caption.bottom
+                && rect.bottom > caption.top
+            ) {
+                return `.${element.className} covers the caption`;
+            }
+            if (element.scrollWidth > element.clientWidth || element.scrollHeight > element.clientHeight) {
+                return `.${element.className} is too small for its content`;
+            }
+        }
+        return null;
     }, maxLines);
 };
 
@@ -121,7 +125,7 @@ export const renderFrame = async (
             throw new Error(`${label}: ${problem}`);
         }
         const png = await page.screenshot();
-        assertPng(png, size, PngColor.Rgb, label);
+        assertPng(png, size, label);
         return png;
     } finally {
         await page.close();

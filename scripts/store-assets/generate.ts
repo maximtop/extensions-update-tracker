@@ -8,22 +8,31 @@
 import fs from 'fs/promises';
 import path from 'path';
 
-import { chromium, type Browser } from 'playwright';
+import { chromium, type Browser } from '@playwright/test';
+
+import {
+    Browser as TargetBrowser,
+    BROWSERS_CONF,
+    BUILD_PATH,
+    BuildTargetEnv,
+    ENV_CONF,
+} from '../build/constants';
 
 import { CAPTIONS } from './captions';
+import { captureUi } from './capture-ui';
+import { FEATURED_EXTENSION, latestUpdate } from './demo-data';
+import { message, type MessageCatalog } from './message';
+import { assertPng, renderFrame } from './render';
 import {
     CAPTURE_DENSITY,
-    captureUi,
+    MARQUEE_SIZE,
     POPUP_WIDTH,
     POPUP_ZOOM,
+    SCREENSHOT_SIZE,
+    SMALL_TILE_SIZE,
     UI_SLOT,
-} from './capture-ui';
-import {
-    assertPng,
-    PngColor,
-    renderFrame,
     type Size,
-} from './render';
+} from './sizes';
 import { startStaticServer } from './static-server';
 import {
     bandFrame,
@@ -33,20 +42,26 @@ import {
     smallTile,
 } from './templates';
 
-import type { MessageCatalog } from './mock-extension-api';
-
 const REPO_ROOT = path.join(import.meta.dirname, '../..');
-const BUILD_DIR = path.join(REPO_ROOT, 'dist/release/chrome');
+const BUILD_DIR = path.join(
+    BUILD_PATH,
+    ENV_CONF[BuildTargetEnv.Release].outputPath,
+    BROWSERS_CONF[TargetBrowser.Chrome].buildDir,
+);
 const LOCALES_DIR = path.join(REPO_ROOT, 'src/_locales');
 const ICONS_DIR = path.join(REPO_ROOT, 'src/assets/icons');
 const OUTPUT_DIR = path.join(REPO_ROOT, 'store-assets/out');
 
 /**
+ * Collects the images of a run, which replace the output directory only when
+ * the whole set is complete.
+ */
+const STAGING_DIR = path.join(REPO_ROOT, 'store-assets/out.tmp');
+
+/**
  * Locale whose screenshots also fill the global slots of the listing.
  */
 const GLOBAL_LOCALE = 'en';
-
-const SCREENSHOT_SIZE = { width: 1280, height: 800 };
 
 /**
  * Lines the first caption may take when it has no manual breaks.
@@ -54,13 +69,13 @@ const SCREENSHOT_SIZE = { width: 1280, height: 800 };
 const POPUP_CAPTION_LINES = 4;
 
 /**
- * Writes one image below the output directory.
+ * Writes one image of the new set.
  *
  * @param file Path relative to the output directory.
  * @param png Image.
  */
 const save = async (file: string, png: Buffer): Promise<void> => {
-    const target = path.join(OUTPUT_DIR, file);
+    const target = path.join(STAGING_DIR, file);
     await fs.mkdir(path.dirname(target), { recursive: true });
     await fs.writeFile(target, png);
 };
@@ -77,30 +92,10 @@ const dataUrl = (png: Buffer): string => {
 };
 
 /**
- * Returns a message with its `%placeholder%` markers filled in.
- *
- * @param messages Locale catalog.
- * @param key Message key.
- * @param values Placeholder values.
- *
- * @returns The message.
- *
- * @throws When the catalog has no such key.
- */
-const message = (messages: MessageCatalog, key: string, values: Record<string, string> = {}): string => {
-    const entry = messages[key];
-    if (!entry) {
-        throw new Error(`Message "${key}" is missing`);
-    }
-    return entry.message.replace(/%(\w+)%/g, (marker, name: string) => values[name] ?? marker);
-};
-
-/**
  * Captures the UI in one locale and composes its four screenshots.
  *
  * @param browser Browser to capture and render in.
  * @param origin Base URL of the served build.
- * @param version Extension version.
  * @param icon Data URI of the extension icon.
  * @param locale Folder name in `src/_locales`.
  *
@@ -109,7 +104,6 @@ const message = (messages: MessageCatalog, key: string, values: Record<string, s
 const generateLocale = async (
     browser: Browser,
     origin: string,
-    version: string,
     icon: string,
     locale: string,
 ): Promise<void> => {
@@ -126,27 +120,29 @@ const generateLocale = async (
         origin,
         messages,
         lang,
-        version,
     });
 
     // A capture of any other size would be resampled when drawn into its box.
     const uiSize: Size = { width: UI_SLOT.width * CAPTURE_DENSITY, height: UI_SLOT.height * CAPTURE_DENSITY };
-    assertPng(captures.history, uiSize, PngColor.Rgb, `${locale} history capture`);
-    assertPng(captures.settings, uiSize, PngColor.Rgb, `${locale} settings capture`);
-    assertPng(captures.dark, uiSize, PngColor.Rgb, `${locale} dark capture`);
+    assertPng(captures.history, uiSize, `${locale} history capture`);
+    assertPng(captures.settings, uiSize, `${locale} settings capture`);
+    assertPng(captures.dark, uiSize, `${locale} dark capture`);
     assertPng(
         captures.popup,
-        { width: POPUP_WIDTH * POPUP_ZOOM * CAPTURE_DENSITY, height: captures.popup.readUInt32BE(20) },
-        PngColor.Rgb,
+        {
+            width: Math.round(POPUP_WIDTH * POPUP_ZOOM * CAPTURE_DENSITY),
+            height: Math.round(captures.popupHeight * POPUP_ZOOM * CAPTURE_DENSITY),
+        },
         `${locale} popup capture`,
     );
 
+    const { previous, current } = latestUpdate(FEATURED_EXTENSION);
     const notification = {
         title: message(messages, 'notification_title'),
         message: message(messages, 'notification_message', {
-            name: 'Vaultwise Password Manager',
-            old: '4.0.4',
-            new: '4.1.0',
+            name: FEATURED_EXTENSION.name,
+            old: previous,
+            new: current,
         }),
         enable: message(messages, 'notification_button_enable'),
         uninstall: message(messages, 'notification_button_uninstall'),
@@ -187,34 +183,36 @@ const generateLocale = async (
  * Generates every store image.
  */
 const main = async (): Promise<void> => {
-    const { version } = JSON.parse(await fs.readFile(path.join(REPO_ROOT, 'package.json'), 'utf8')) as {
-        version: string;
-    };
     const icon = dataUrl(await fs.readFile(path.join(ICONS_DIR, 'icon-128.png')));
     const locales = (await fs.readdir(LOCALES_DIR, { withFileTypes: true }))
         .filter((entry) => entry.isDirectory())
         .map((entry) => entry.name)
         .sort();
 
+    await fs.rm(STAGING_DIR, { recursive: true, force: true });
+
     const server = await startStaticServer(BUILD_DIR);
-    const browser = await chromium.launch();
-
     try {
-        for (const locale of locales) {
-            await generateLocale(browser, server.origin, version, icon, locale);
+        const browser = await chromium.launch();
+        try {
+            for (const locale of locales) {
+                await generateLocale(browser, server.origin, icon, locale);
+            }
+
+            const tile = 'small-tile-440x280.png';
+            await save(tile, await renderFrame(browser, smallTile(icon), SMALL_TILE_SIZE, tile));
+
+            const wide = 'marquee-1400x560.png';
+            await save(wide, await renderFrame(browser, marquee(icon), MARQUEE_SIZE, wide));
+        } finally {
+            await browser.close();
         }
-
-        const tileSize = { width: 440, height: 280 };
-        const tile = 'small-tile-440x280.png';
-        await save(tile, await renderFrame(browser, smallTile(icon), tileSize, tile));
-
-        const marqueeSize = { width: 1400, height: 560 };
-        const wide = 'marquee-1400x560.png';
-        await save(wide, await renderFrame(browser, marquee(icon), marqueeSize, wide));
     } finally {
-        await browser.close();
         await server.close();
     }
+
+    await fs.rm(OUTPUT_DIR, { recursive: true, force: true });
+    await fs.rename(STAGING_DIR, OUTPUT_DIR);
 
     console.log(`Store images written to ${path.relative(REPO_ROOT, OUTPUT_DIR)}/`);
 };

@@ -25,6 +25,7 @@
     "release": "cross-env BUILD_ENV=release tsx ./scripts/build/index.ts",
     "prerelease": "pnpm validate-translations",
     "start": "pnpm build --watch",
+    "store-assets": "pnpm release chrome && tsx ./scripts/store-assets/generate.ts",
     "validate-translations": "node ./scripts/validate-translations.js",
     "convert-store-descriptions": "node ./scripts/convert-store-descriptions.js",
     "lint": "eslint .",

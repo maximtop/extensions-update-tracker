@@ -42,27 +42,8 @@ pnpm test:e2e:debug
 
 ### Run specific test file
 ```bash
-pnpm exec playwright test 01-basic-functionality
+pnpm test:e2e 01-basic-functionality
 ```
-
-## Test Structure
-
-### Test 1: Basic Functionality (`01-basic-functionality.spec.ts`)
-- Installs the extension in a Chrome browser
-- Verifies no console errors in:
-  - Background page
-  - Options page
-  - Popup page
-- Checks that all pages load correctly
-
-### Test 2: Mark All as Read (`02-mark-all-as-read.spec.ts`)
-- Opens the options page
-- Clicks "Mark All as Read" button
-- Verifies:
-  - Message is sent to background page
-  - Storage is updated (badge count becomes 0)
-  - UI updates to show 0 unread updates
-  - "New" badges are removed from items
 
 ## Test Reports
 
@@ -74,15 +55,16 @@ pnpm exec playwright show-report
 ## Troubleshooting
 
 ### Extension not loading
-Make sure you've built the extension first:
+The tests load the extension from `dist/test/chrome/`. If you run Playwright
+directly instead of `pnpm test:e2e`, build it first:
 ```bash
-pnpm build
+pnpm build:test
 ```
 
-### Chrome not found
-Install Chrome browser for Playwright:
+### Chromium not found
+Install the browser the tests run in:
 ```bash
-pnpm exec playwright install chrome
+pnpm exec playwright install chromium
 ```
 
 ### Tests timing out
@@ -91,28 +73,23 @@ The extension might need more time to initialize. The tests include reasonable t
 ## Writing New Tests
 
 1. Create a new file: `tests/e2e/XX-test-name.spec.ts`
-2. Import helpers from `./setup.ts`
-3. Use the `getExtensionPath()` to load the extension
-4. Use `getExtensionUrls()` to get extension page URLs
-5. Use `setupConsoleErrorDetection()` to monitor console errors
+2. Import `test` and `expect` from `./fixtures`, not from `@playwright/test`:
+   these fixtures start Chromium with the extension loaded
+3. Use the `context` fixture to open pages and `extensionId` to build their URLs
+4. Use `setupConsoleErrorDetection()` from `./setup` to monitor console errors
 
 Example:
 ```typescript
-import { test, expect, chromium } from '@playwright/test';
-import { getExtensionPath, getExtensionUrls, setupConsoleErrorDetection } from './setup';
+import { test, expect } from './fixtures';
+import { setupConsoleErrorDetection } from './setup';
 
-test('my new test', async () => {
-    const extensionPath = getExtensionPath();
-    const browser = await chromium.launchPersistentContext('', {
-        args: [
-            `--disable-extensions-except=${extensionPath}`,
-            `--load-extension=${extensionPath}`,
-        ],
-    });
+test('my new test', async ({ context, extensionId }) => {
+    const page = await context.newPage();
+    const errorDetector = setupConsoleErrorDetection(page);
 
-    // Your test code here
+    await page.goto(`chrome-extension://${extensionId}/options.html`);
+    await expect(page.locator('h1').first()).toBeVisible();
 
-    await browser.close();
+    expect(errorDetector.getErrors()).toEqual([]);
 });
 ```
-

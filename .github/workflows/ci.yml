@@ -97,7 +97,9 @@ jobs:
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e
       - name: Retain E2E diagnostics
-        if: failure()
+        # Not only on failure: a flaky test that passes on a retry leaves the job
+        # green, and the trace of its failed attempt would be lost.
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: playwright-test-results

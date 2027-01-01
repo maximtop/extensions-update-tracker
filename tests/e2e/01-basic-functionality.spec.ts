@@ -2,6 +2,16 @@ import { test, expect } from './fixtures';
 import { setupConsoleErrorDetection } from './setup';
 
 /**
+ * Matches an unread count above zero.
+ */
+const NON_ZERO_COUNT = /^[1-9]\d*$/;
+
+/**
+ * How long the service worker may take to detect and save the installed extensions.
+ */
+const TRACKING_TIMEOUT_MS = 15000;
+
+/**
  * Test 1: Install extension and verify no console errors
  * Checks that the extension loads without errors in:
  * - Options page
@@ -17,14 +27,12 @@ test.describe('Basic Extension Functionality', () => {
         const optionsErrorDetector = setupConsoleErrorDetection(optionsPage);
 
         await optionsPage.goto(`chrome-extension://${extensionId}/options.html`);
-        await optionsPage.waitForLoadState('networkidle');
-        await optionsPage.waitForTimeout(1000);
 
-        // Check options page has no errors
-        expect(optionsErrorDetector.hasErrors()).toBe(false);
-        if (optionsErrorDetector.hasErrors()) {
-            console.error('Options page errors:', optionsErrorDetector.getErrors());
-        }
+        // A non-zero count means the page has loaded and rendered the tracked updates.
+        // The check is soft so that a broken page still reports its console errors below.
+        await expect.soft(optionsPage.getByTestId('unread-updates-count'))
+            .toHaveText(NON_ZERO_COUNT, { timeout: TRACKING_TIMEOUT_MS });
+        expect(optionsErrorDetector.getErrors()).toEqual([]);
 
         // Verify options page loaded correctly
         const optionsTitle = await optionsPage.title();
@@ -39,18 +47,9 @@ test.describe('Basic Extension Functionality', () => {
         const popupErrorDetector = setupConsoleErrorDetection(popupPage);
 
         await popupPage.goto(`chrome-extension://${extensionId}/popup.html`);
-        await popupPage.waitForLoadState('networkidle');
-        await popupPage.waitForTimeout(1000);
 
-        // Check popup page has no errors
-        expect(popupErrorDetector.hasErrors()).toBe(false);
-        if (popupErrorDetector.hasErrors()) {
-            console.error('Popup page errors:', popupErrorDetector.getErrors());
-        }
-
-        // Verify popup page loaded correctly by checking for root element
-        const popupRoot = popupPage.locator('#root');
-        await expect(popupRoot).toBeAttached();
+        await expect.soft(popupPage.locator('.status-count')).toHaveText(NON_ZERO_COUNT);
+        expect(popupErrorDetector.getErrors()).toEqual([]);
 
         console.log('✓ All pages loaded without errors');
     });

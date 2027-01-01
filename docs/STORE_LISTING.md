@@ -19,6 +19,10 @@ the store's description field actually accepts
 **Title and summary only change when a new version is published.** Editing
 `messages.json` alone changes nothing in the store.
 
+The package ships 16 locales, so the dashboard lists 16 languages.
+`CHROME_STORE_DESCRIPTION.md` has descriptions for ten of them; Ukrainian,
+Polish, Turkish, Traditional Chinese, Indonesian and Vietnamese have none there.
+
 ## Images
 
 `pnpm store-assets` builds the Chrome release bundle and writes the images for

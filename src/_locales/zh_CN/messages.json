@@ -7,6 +7,10 @@
         "message": "扩展更新时收到通知，附完整版本历史和未读徽章。全部本地存储，无跟踪。",
         "description": "Description of the extension"
     },
+    "common_locale_id": {
+        "message": "zh_cn",
+        "description": "Locale code of this catalog for plural form selection. Do not translate"
+    },
     "options_page_title": {
         "message": "扩展更新",
         "description": "Title for the updates page"
@@ -55,10 +59,6 @@
         "message": "新",
         "description": "Badge for new/unread updates"
     },
-    "options_update_item_view_web_store": {
-        "message": "在 Web Store 查看",
-        "description": "Button text to view the extension on Chrome Web Store"
-    },
     "options_extension_card_show_more": {
         "message": "显示更多 %count% 个版本 | 显示更多 %count% 个版本",
         "description": "Button to show more version history. Plural forms separated by |; %count% is the number of hidden versions"
@@ -82,6 +82,14 @@
     "options_extension_card_collapse": {
         "message": "收起",
         "description": "Action to collapse an expanded extension card"
+    },
+    "options_extension_card_expand_button": {
+        "message": "展开",
+        "description": "Label of the arrow button that expands an extension card"
+    },
+    "options_extension_card_collapse_button": {
+        "message": "收起",
+        "description": "Label of the arrow button that collapses an extension card"
     },
     "options_extension_card_local_badge": {
         "message": "本地",
@@ -154,10 +162,6 @@
     "popup_app_all_caught_up": {
         "message": "全部已查看！",
         "description": "Message when there are no unread updates in popup"
-    },
-    "popup_app_last_checked": {
-        "message": "最后检查",
-        "description": "Label for last check timestamp in popup"
     },
     "options_empty_no_updates": {
         "message": "尚未跟踪任何更新",
@@ -260,7 +264,7 @@
         "description": "Cancel button text in reset settings dialog"
     },
     "notification_welcome_title": {
-        "message": "欢迎使用 Extensions Update Tracker！",
+        "message": "欢迎使用扩展更新跟踪器！",
         "description": "Welcome notification title"
     },
     "notification_welcome_message": {
@@ -295,16 +299,12 @@
         "message": "新更新",
         "description": "Aria label for new/unread update badge"
     },
-    "popup_app_since_last_review": {
-        "message": "自上次查看以来",
-        "description": "Kicker line above the unread count in popup"
-    },
     "popup_app_total_recorded": {
         "message": "条更新已记录 | 条更新已记录",
         "description": "Suffix after the total updates count in popup, e.g. \"126 updates recorded in total\". Plural forms separated by |, chosen by that count"
     },
     "popup_app_caught_up_desc": {
-        "message": "下次检查后，新的版本变化将显示在这里。",
+        "message": "扩展更新后，新的版本变化将显示在这里。",
         "description": "Supporting text for the caught-up state in popup"
     },
     "popup_app_open_history": {

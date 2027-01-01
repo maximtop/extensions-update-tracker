@@ -7,6 +7,10 @@
         "message": "Recibe un aviso cuando tus extensiones se actualicen, con historial completo de versiones. Todo local, sin seguimiento.",
         "description": "Description of the extension"
     },
+    "common_locale_id": {
+        "message": "es",
+        "description": "Locale code of this catalog for plural form selection. Do not translate"
+    },
     "options_page_title": {
         "message": "Actualizaciones de Extensiones",
         "description": "Title for the options page"
@@ -55,10 +59,6 @@
         "message": "Nuevo",
         "description": "Badge for new/unread updates in update item"
     },
-    "options_update_item_view_web_store": {
-        "message": "Ver en Web Store",
-        "description": "Button text to view the extension on Chrome Web Store"
-    },
     "options_extension_card_show_more": {
         "message": "Mostrar %count% versiones más | Mostrar %count% versión más | Mostrar %count% versiones más",
         "description": "Button to show more version history. Plural forms separated by |; %count% is the number of hidden versions"
@@ -82,6 +82,14 @@
     "options_extension_card_collapse": {
         "message": "contraer",
         "description": "Action to collapse an expanded extension card"
+    },
+    "options_extension_card_expand_button": {
+        "message": "Expandir",
+        "description": "Label of the arrow button that expands an extension card"
+    },
+    "options_extension_card_collapse_button": {
+        "message": "Contraer",
+        "description": "Label of the arrow button that collapses an extension card"
     },
     "options_extension_card_local_badge": {
         "message": "Local",
@@ -154,10 +162,6 @@
     "popup_app_all_caught_up": {
         "message": "¡Todo al día!",
         "description": "Message when there are no unread updates in popup"
-    },
-    "popup_app_last_checked": {
-        "message": "Última verificación",
-        "description": "Label for last check timestamp in popup"
     },
     "options_empty_no_updates": {
         "message": "Aún no se han rastreado actualizaciones",
@@ -260,7 +264,7 @@
         "description": "Cancel button text in reset settings dialog"
     },
     "notification_welcome_title": {
-        "message": "¡Bienvenido a Extensions Update Tracker!",
+        "message": "¡Bienvenido al Rastreador de Actualizaciones de Extensiones!",
         "description": "Welcome notification title"
     },
     "notification_welcome_message": {
@@ -295,16 +299,12 @@
         "message": "Nueva actualización",
         "description": "Aria label for new/unread update badge"
     },
-    "popup_app_since_last_review": {
-        "message": "Desde tu última revisión",
-        "description": "Kicker line above the unread count in popup"
-    },
     "popup_app_total_recorded": {
         "message": "actualizaciones registradas en total | actualización registrada en total | actualizaciones registradas en total",
         "description": "Suffix after the total updates count in popup, e.g. \"126 updates recorded in total\". Plural forms separated by |, chosen by that count"
     },
     "popup_app_caught_up_desc": {
-        "message": "Los nuevos cambios de versión aparecerán aquí tras la próxima comprobación.",
+        "message": "Los nuevos cambios de versión aparecerán aquí cuando se actualice una extensión.",
         "description": "Supporting text for the caught-up state in popup"
     },
     "popup_app_open_history": {

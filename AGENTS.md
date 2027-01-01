@@ -461,7 +461,7 @@ Translation keys must follow a hierarchical naming pattern to maintain organizat
 - `popup_app_title` - Main title
 - `popup_app_unread_updates` - Label for unread count
 - `popup_app_view_all_updates` - Button text
-- `popup_app_last_checked` - Timestamp label
+- `popup_app_retry` - Retry button
 
 **Options keys:**
 - `options_page_title` - Page title

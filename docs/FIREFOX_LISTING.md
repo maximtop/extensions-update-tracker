@@ -13,12 +13,12 @@
 - Icon: `src/assets/icons/icon-128.png`
 - Reviewer notes: `docs/FIREFOX_REVIEW.md`
 
-The package and listing ship 10 locales: English, German, Spanish, French,
-Italian, Japanese, Korean, Brazilian Portuguese, Russian and Simplified Chinese.
-Use the localized names and summaries in `src/_locales/` and the corresponding
-descriptions in `CHROME_STORE_DESCRIPTION.md`, removing the auto-disable feature
-and its permission clause because Firefox does not support that operation for
-ordinary extensions.
+The package ships 16 locales. The listing uses 10 of them: English, German,
+Spanish, French, Italian, Japanese, Korean, Brazilian Portuguese, Russian and
+Simplified Chinese. Use the localized names and summaries in `src/_locales/` and
+the corresponding descriptions in `CHROME_STORE_DESCRIPTION.md`, removing the
+auto-disable feature and its permission clause because Firefox does not support
+that operation for ordinary extensions.
 
 Data collection: none. The add-on reads installed add-on metadata through the
 browser's `management` API and stores update history locally. It makes no

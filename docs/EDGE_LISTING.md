@@ -11,9 +11,18 @@
 - Visibility: public
 - Icon: `src/assets/icons/icon-128.png`
 
-Use the 10 localized names and summaries from `src/_locales/` and the 10 full
-descriptions from `CHROME_STORE_DESCRIPTION.md`. The Edge package is
-`dist/release/edge.zip`.
+Use the 16 localized names and summaries from `src/_locales/`. Full descriptions
+in `CHROME_STORE_DESCRIPTION.md` cover 10 of those locales; Ukrainian, Polish,
+Turkish, Traditional Chinese, Indonesian and Vietnamese have none there. The
+Edge package is `dist/release/edge.zip`.
+
+Partner Center requires a description of at least 250 characters and a logo for
+each language in the package, and the catalog summaries are too short for a
+description. When the package adds a language:
+
+1. Run **Deploy Edge Add-ons** with the mode `upload` to fill the draft.
+2. In Partner Center, add the description and the logo for each new language.
+3. Publish the draft there.
 
 Permission explanations:
 

@@ -7,6 +7,10 @@
         "message": "拡張機能が更新されたら通知。バージョン履歴と未読バッジ付き。すべてローカル保存、追跡なし。",
         "description": "Description of the extension"
     },
+    "common_locale_id": {
+        "message": "ja",
+        "description": "Locale code of this catalog for plural form selection. Do not translate"
+    },
     "options_page_title": {
         "message": "拡張機能の更新",
         "description": "Title for the updates page"
@@ -55,10 +59,6 @@
         "message": "新規",
         "description": "Badge for new/unread updates"
     },
-    "options_update_item_view_web_store": {
-        "message": "Web Storeで表示",
-        "description": "Button text to view the extension on Chrome Web Store"
-    },
     "options_extension_card_show_more": {
         "message": "さらに%count%バージョン表示 | さらに%count%バージョン表示",
         "description": "Button to show more version history. Plural forms separated by |; %count% is the number of hidden versions"
@@ -82,6 +82,14 @@
     "options_extension_card_collapse": {
         "message": "折りたたむ",
         "description": "Action to collapse an expanded extension card"
+    },
+    "options_extension_card_expand_button": {
+        "message": "展開",
+        "description": "Label of the arrow button that expands an extension card"
+    },
+    "options_extension_card_collapse_button": {
+        "message": "折りたたむ",
+        "description": "Label of the arrow button that collapses an extension card"
     },
     "options_extension_card_local_badge": {
         "message": "ローカル",
@@ -154,10 +162,6 @@
     "popup_app_all_caught_up": {
         "message": "すべて確認済み！",
         "description": "Message when there are no unread updates in popup"
-    },
-    "popup_app_last_checked": {
-        "message": "最終確認",
-        "description": "Label for last check timestamp in popup"
     },
     "options_empty_no_updates": {
         "message": "まだ更新は追跡されていません",
@@ -260,7 +264,7 @@
         "description": "Cancel button text in reset settings dialog"
     },
     "notification_welcome_title": {
-        "message": "Extensions Update Trackerへようこそ！",
+        "message": "拡張機能アップデートトラッカーへようこそ！",
         "description": "Welcome notification title"
     },
     "notification_welcome_message": {
@@ -295,16 +299,12 @@
         "message": "新しい更新",
         "description": "Aria label for new/unread update badge"
     },
-    "popup_app_since_last_review": {
-        "message": "前回の確認以降",
-        "description": "Kicker line above the unread count in popup"
-    },
     "popup_app_total_recorded": {
         "message": "件の更新を記録済み | 件の更新を記録済み",
         "description": "Suffix after the total updates count in popup, e.g. \"126 updates recorded in total\". Plural forms separated by |, chosen by that count"
     },
     "popup_app_caught_up_desc": {
-        "message": "次回のチェック後、新しいバージョンの変更がここに表示されます。",
+        "message": "拡張機能が更新されると、新しいバージョンの変更がここに表示されます。",
         "description": "Supporting text for the caught-up state in popup"
     },
     "popup_app_open_history": {

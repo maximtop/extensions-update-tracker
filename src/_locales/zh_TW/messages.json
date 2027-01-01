@@ -1,0 +1,434 @@
+{
+    "name": {
+        "message": "擴充功能更新追蹤器",
+        "description": "Name of the extension"
+    },
+    "description": {
+        "message": "擴充功能更新時通知您，提供完整版本記錄和未讀徽章。資料全部留在本機，無需帳戶、不追蹤。",
+        "description": "Description of the extension"
+    },
+    "common_locale_id": {
+        "message": "zh_tw",
+        "description": "Locale code of this catalog for plural form selection. Do not translate"
+    },
+    "options_page_title": {
+        "message": "擴充功能更新",
+        "description": "Title for the options page"
+    },
+    "options_tab_general": {
+        "message": "更新",
+        "description": "Label for the General tab"
+    },
+    "options_tab_settings": {
+        "message": "設定",
+        "description": "Label for the Settings tab"
+    },
+    "options_stats_unread_updates": {
+        "message": "則未讀更新 | 則未讀更新",
+        "description": "Label for unread updates count in stats bar. Plural forms separated by |, chosen by that count"
+    },
+    "options_stats_total_updates": {
+        "message": "筆累計記錄",
+        "description": "Label for total updates count in stats bar"
+    },
+    "options_controls_mark_all_read": {
+        "message": "全部標示為已讀",
+        "description": "Button to mark all updates as read in controls section"
+    },
+    "options_controls_sort_by": {
+        "message": "排序依據",
+        "description": "Label for sort dropdown"
+    },
+    "options_controls_sort_recent": {
+        "message": "最近更新",
+        "description": "Sort option for most recently updated extensions"
+    },
+    "options_controls_sort_alphabetical": {
+        "message": "A-Z",
+        "description": "Sort option for alphabetical order"
+    },
+    "options_loading": {
+        "message": "載入中...",
+        "description": "Loading indicator text for options page"
+    },
+    "options_update_item_version": {
+        "message": "版本",
+        "description": "Version label in update item"
+    },
+    "options_update_item_new_badge": {
+        "message": "新",
+        "description": "Badge for new/unread updates in update item"
+    },
+    "common_time_minutes_ago": {
+        "message": "0 分鐘前 | %count% 分鐘前",
+        "description": "Relative time in minutes, e.g. \"5 minutes ago\". Plural forms separated by |; %count% is the number of minutes"
+    },
+    "common_time_hours_ago": {
+        "message": "0 小時前 | %count% 小時前",
+        "description": "Relative time in hours, e.g. \"2 hours ago\". Plural forms separated by |; %count% is the number of hours"
+    },
+    "common_time_days_ago": {
+        "message": "0 天前 | %count% 天前",
+        "description": "Relative time in days, e.g. \"3 days ago\". Plural forms separated by |; %count% is the number of days"
+    },
+    "options_empty_no_updates": {
+        "message": "尚未追蹤到任何更新",
+        "description": "Message when no updates are available in empty state"
+    },
+    "options_empty_install_hint": {
+        "message": "安裝或更新擴充功能後，就會顯示在這裡",
+        "description": "Helper text for empty state"
+    },
+    "options_empty_no_unread": {
+        "message": "沒有未讀更新",
+        "description": "Message when filtering by unread shows no results"
+    },
+    "popup_app_title": {
+        "message": "擴充功能更新",
+        "description": "Title for the popup app"
+    },
+    "popup_app_unread_updates": {
+        "message": "則未讀更新 | 則未讀更新",
+        "description": "Label next to the big unread count in popup. Plural forms separated by |, chosen by that count"
+    },
+    "popup_app_view_updates": {
+        "message": "查看更新 | 查看更新",
+        "description": "Primary popup button opening the update history. Plural forms separated by |, chosen by the unread count"
+    },
+    "popup_app_mark_all_read": {
+        "message": "全部標示為已讀",
+        "description": "Button to mark all updates as read in popup"
+    },
+    "popup_app_all_caught_up": {
+        "message": "全部看完了！",
+        "description": "Message when there are no unread updates in popup"
+    },
+    "common_time_just_now": {
+        "message": "剛剛",
+        "description": "Time indicator for very recent activity in time utility"
+    },
+    "notification_title": {
+        "message": "擴充功能已更新",
+        "description": "Notification title when an extension is updated"
+    },
+    "notification_message": {
+        "message": "%name% 已從 %old% 更新至 %new%",
+        "description": "Notification message body with extension name and version details"
+    },
+    "notification_message_first_install": {
+        "message": "已安裝 %name%（版本 %version%）",
+        "description": "Notification message for first installation"
+    },
+    "notification_button_view_details": {
+        "message": "查看詳細資料",
+        "description": "Button to view update details in notification"
+    },
+    "notification_button_dismiss": {
+        "message": "關閉",
+        "description": "Button to dismiss notification"
+    },
+    "notification_button_enable": {
+        "message": "啟用",
+        "description": "Button to enable a disabled extension in notification"
+    },
+    "notification_button_uninstall": {
+        "message": "解除安裝",
+        "description": "Button to uninstall an extension in notification"
+    },
+    "notification_button_visit_website": {
+        "message": "前往網站",
+        "description": "Button to visit extension homepage/website in notification"
+    },
+    "options_settings_section_notifications": {
+        "message": "通知",
+        "description": "Notification settings section header"
+    },
+    "options_settings_enable_notifications": {
+        "message": "啟用通知",
+        "description": "Toggle to enable/disable all notifications"
+    },
+    "options_settings_enable_notifications_desc": {
+        "message": "擴充功能更新時顯示桌面通知",
+        "description": "Description for enable notifications toggle"
+    },
+    "options_settings_notification_sound": {
+        "message": "通知音效",
+        "description": "Notification sound toggle label"
+    },
+    "options_settings_notification_sound_desc": {
+        "message": "通知出現時播放音效",
+        "description": "Description for notification sound toggle"
+    },
+    "options_settings_section_security": {
+        "message": "更新防護",
+        "description": "Security settings section header"
+    },
+    "options_settings_auto_disable_on_update": {
+        "message": "更新後自動停用",
+        "description": "Auto-disable on update toggle label"
+    },
+    "options_settings_auto_disable_on_update_desc": {
+        "message": "擴充功能更新後會先停用，直到您查看變更並重新啟用。您會收到附有「啟用」按鈕的通知。",
+        "description": "Explanation of the auto-disable security setting and what to expect after enabling it"
+    },
+    "options_settings_section_appearance": {
+        "message": "外觀",
+        "description": "Appearance settings section header"
+    },
+    "options_settings_theme": {
+        "message": "主題",
+        "description": "Title of the color theme setting"
+    },
+    "options_settings_theme_desc": {
+        "message": "「系統」會配合瀏覽器的淺色或深色模式。",
+        "description": "Explanation of the System option of the color theme setting"
+    },
+    "options_settings_theme_system": {
+        "message": "系統",
+        "description": "Color theme option: follow the browser"
+    },
+    "options_settings_theme_light": {
+        "message": "淺色",
+        "description": "Color theme option: light"
+    },
+    "options_settings_theme_dark": {
+        "message": "深色",
+        "description": "Color theme option: dark"
+    },
+    "options_settings_mute_extension": {
+        "message": "靜音",
+        "description": "Button to mute extension notifications in settings"
+    },
+    "options_settings_unmute_extension": {
+        "message": "取消靜音",
+        "description": "Button to unmute extension notifications in settings"
+    },
+    "options_settings_reset_button": {
+        "message": "重設為預設值",
+        "description": "Button to reset all settings"
+    },
+    "options_settings_reset_confirm": {
+        "message": "確定要將所有設定重設為預設值嗎？",
+        "description": "Confirmation message for reset settings"
+    },
+    "options_settings_reset_dialog_title": {
+        "message": "重設設定",
+        "description": "Title for reset settings confirmation dialog"
+    },
+    "options_settings_reset_dialog_confirm": {
+        "message": "重設",
+        "description": "Confirm button text in reset settings dialog"
+    },
+    "options_settings_reset_dialog_cancel": {
+        "message": "取消",
+        "description": "Cancel button text in reset settings dialog"
+    },
+    "notification_welcome_title": {
+        "message": "歡迎使用擴充功能更新追蹤器！",
+        "description": "Welcome notification title"
+    },
+    "notification_welcome_message": {
+        "message": "感謝您安裝！往後只要擴充功能有更新，您就會收到通知。前往更新頁面即可查看所有變更。",
+        "description": "Welcome notification message"
+    },
+    "notification_welcome_button_view_updates": {
+        "message": "查看更新",
+        "description": "Button to open updates page from welcome notification"
+    },
+    "options_page_document_title": {
+        "message": "擴充功能更新追蹤器 - 設定",
+        "description": "Document title for the options page"
+    },
+    "options_extension_card_update_count": {
+        "message": "%count% 次更新 | %count% 次更新",
+        "description": "Recorded updates count in extension card. Plural forms separated by |; %count% is the number"
+    },
+    "options_extension_card_unread_count": {
+        "message": "%count% 則未讀 | %count% 則未讀",
+        "description": "Unread updates count in extension card. Plural forms separated by |; %count% is the number"
+    },
+    "options_extension_card_expand": {
+        "message": "展開",
+        "description": "Action to expand a collapsed extension card"
+    },
+    "options_extension_card_collapse": {
+        "message": "收合",
+        "description": "Action to collapse an expanded extension card"
+    },
+    "options_extension_card_expand_button": {
+        "message": "展開",
+        "description": "Label of the arrow button that expands an extension card"
+    },
+    "options_extension_card_collapse_button": {
+        "message": "收合",
+        "description": "Label of the arrow button that collapses an extension card"
+    },
+    "options_extension_card_show_more": {
+        "message": "再顯示 %count% 個版本 | 再顯示 %count% 個版本",
+        "description": "Button to show more version history. Plural forms separated by |; %count% is the number of hidden versions"
+    },
+    "options_extension_card_show_less": {
+        "message": "顯示較少",
+        "description": "Button to collapse version history"
+    },
+    "options_extension_card_local_badge": {
+        "message": "本機",
+        "description": "Badge shown for locally installed (development) extensions"
+    },
+    "options_extension_card_aria_label": {
+        "message": "%name%，%summary%。按一下即可%action%",
+        "description": "Aria label for extension card header"
+    },
+    "options_stats_total_updates_aria": {
+        "message": "共 %count% 次更新 | 共 %count% 次更新",
+        "description": "Aria label for total updates count in stats bar. Plural forms separated by |; %count% is the number"
+    },
+    "options_stats_unread_updates_aria": {
+        "message": "%count% 則未讀更新 | %count% 則未讀更新",
+        "description": "Aria label for unread updates count in stats bar. Plural forms separated by |; %count% is the number"
+    },
+    "options_update_item_aria_label_read": {
+        "message": "版本 %version%，更新時間：%time_ago%",
+        "description": "Aria label for read update item"
+    },
+    "options_update_item_aria_label_unread": {
+        "message": "版本 %version%，未讀，更新時間：%time_ago%",
+        "description": "Aria label for unread update item"
+    },
+    "options_update_item_new_badge_aria": {
+        "message": "新的更新",
+        "description": "Aria label for new/unread update badge"
+    },
+    "popup_app_total_recorded": {
+        "message": "筆累計更新記錄 | 筆累計更新記錄",
+        "description": "Suffix after the total updates count in popup, e.g. \"126 updates recorded in total\". Plural forms separated by |, chosen by that count"
+    },
+    "popup_app_caught_up_desc": {
+        "message": "擴充功能更新後，新的版本變更會顯示在這裡。",
+        "description": "Supporting text for the caught-up state in popup"
+    },
+    "popup_app_open_history": {
+        "message": "開啟更新記錄",
+        "description": "Button to open the update history page from popup"
+    },
+    "popup_app_retry": {
+        "message": "再試一次",
+        "description": "Button to retry loading updates after an error in popup"
+    },
+    "options_page_lead": {
+        "message": "查看變更內容、將通知頻繁的擴充功能靜音，並在本機清楚保留每個版本的記錄。",
+        "description": "Short utility description under the options page title"
+    },
+    "options_search_label": {
+        "message": "尋找擴充功能",
+        "description": "Label for the extension search field on options page"
+    },
+    "options_search_placeholder": {
+        "message": "依擴充功能名稱搜尋",
+        "description": "Placeholder for the extension search field on options page"
+    },
+    "options_filter_show": {
+        "message": "顯示",
+        "description": "Label for the All/Unread filter segmented control"
+    },
+    "options_filter_all": {
+        "message": "全部",
+        "description": "Filter option: show all updates"
+    },
+    "options_filter_unread": {
+        "message": "未讀",
+        "description": "Filter option: show unread updates only"
+    },
+    "options_empty_no_search_results": {
+        "message": "找不到相符的擴充功能",
+        "description": "Empty state title when search finds no extensions"
+    },
+    "options_clear_search": {
+        "message": "清除搜尋",
+        "description": "Button to clear the extension search query"
+    },
+    "options_extension_card_muted": {
+        "message": "通知已靜音",
+        "description": "Meta text shown when an extension is muted"
+    },
+    "options_settings_section_reset": {
+        "message": "重設設定",
+        "description": "Reset settings section header"
+    },
+    "options_settings_reset_desc": {
+        "message": "將所有設定還原為初始值。更新記錄不會刪除。",
+        "description": "Explanation of what the reset settings action does"
+    },
+    "options_tracker_status": {
+        "message": "正在追蹤已安裝的擴充功能",
+        "description": "Status text in the top navigation showing the tracker is active"
+    },
+    "options_tab_about": {
+        "message": "關於",
+        "description": "Label for the About tab"
+    },
+    "options_about_version": {
+        "message": "版本 %version%",
+        "description": "Version line on the About tab, e.g. \"Version 1.1.0\""
+    },
+    "options_about_section_resources": {
+        "message": "資源",
+        "description": "Resources section header on the About tab"
+    },
+    "options_about_github": {
+        "message": "GitHub 存放區",
+        "description": "Link title to the GitHub repository on the About tab"
+    },
+    "options_about_github_desc": {
+        "message": "瀏覽原始碼和版本發布記錄",
+        "description": "Description under the GitHub repository link on the About tab"
+    },
+    "options_about_report_issue": {
+        "message": "回報問題",
+        "description": "Link title to open a GitHub issue on the About tab"
+    },
+    "options_about_report_issue_desc": {
+        "message": "發現錯誤或有想法嗎？歡迎在 GitHub 建立 issue",
+        "description": "Description under the report-an-issue link on the About tab"
+    },
+    "options_about_rate": {
+        "message": "為這個擴充功能評分",
+        "description": "Link title to rate the extension on the About tab"
+    },
+    "options_about_rate_desc": {
+        "message": "在 Chrome 線上應用程式商店留下評論",
+        "description": "Description under the rate-this-extension link on the About tab"
+    },
+    "options_about_privacy_desc": {
+        "message": "這個擴充功能不會收集或傳送任何資料。您的更新記錄只儲存在本機裝置上。",
+        "description": "Privacy statement text on the About tab"
+    },
+    "options_about_author": {
+        "message": "作者：%author%",
+        "description": "Author credit line on the About tab, e.g. \"Created by Maxim Topciu\""
+    },
+    "options_about_license": {
+        "message": "MIT 授權",
+        "description": "License link text on the About tab"
+    },
+    "popup_app_more_updates": {
+        "message": "+%count% 則其他更新 | +%count% 則其他更新",
+        "description": "Overflow row in popup when more unread updates exist than listed. Plural forms separated by |; %count% is the hidden count"
+    },
+    "options_toast_marked_read": {
+        "message": "已將 %count% 則更新標示為已讀 | 已將 %count% 則更新標示為已讀",
+        "description": "Toast message after mark-all-as-read. Plural forms separated by |; %count% is how many updates were marked"
+    },
+    "options_toast_undo": {
+        "message": "復原",
+        "description": "Undo action button in the mark-all-as-read toast"
+    },
+    "options_update_item_mark_read": {
+        "message": "標示為已讀",
+        "description": "Per-row button marking a single update as read"
+    },
+    "options_extension_card_local_badge_title": {
+        "message": "並非從 Chrome 線上應用程式商店安裝",
+        "description": "Tooltip explaining the LOCAL badge on an extension card"
+    }
+}

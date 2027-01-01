@@ -93,6 +93,9 @@ export const ExtensionCard: React.FC<ExtensionCardProps> = observer(({ extension
         action: expandAction,
     });
 
+    const expandButtonLabel = isExpanded
+        ? t('options_extension_card_collapse_button')
+        : t('options_extension_card_expand_button');
     const muteLabel = isMuted ? t('options_settings_unmute_extension') : t('options_settings_mute_extension');
     const historyId = `history-${extensionId}`;
 
@@ -142,8 +145,8 @@ export const ExtensionCard: React.FC<ExtensionCardProps> = observer(({ extension
                             onClick={() => {
                                 window.open(extensionInfo.homepageUrl, '_blank', 'noopener,noreferrer');
                             }}
-                            title={t('options_update_item_view_web_store')}
-                            aria-label={t('options_update_item_view_web_store')}
+                            title={t('notification_button_visit_website')}
+                            aria-label={t('notification_button_visit_website')}
                         >
                             <svg
                                 viewBox="0 0 24 24"
@@ -197,7 +200,7 @@ export const ExtensionCard: React.FC<ExtensionCardProps> = observer(({ extension
                         onClick={toggleExpanded}
                         aria-expanded={isExpanded}
                         aria-controls={historyId}
-                        aria-label={expandAction}
+                        aria-label={expandButtonLabel}
                     >
                         <svg
                             className={`chevron ${isExpanded ? 'expanded' : ''}`}

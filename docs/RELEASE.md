@@ -74,7 +74,7 @@ immutable GitHub Release assets.
 `dist/release/firefox.zip`. Chrome and Edge use a service worker. Firefox uses
 an event-page background script, the permanent ID
 `extensions-update-tracker@maximtop.dev`, a Firefox 140 minimum, and declares
-that no data is collected or transmitted. All packages contain the same ten
+that no data is collected or transmitted. All packages contain the same
 locale catalogs.
 
 Firefox omits the optional auto-disable setting because it cannot enable or

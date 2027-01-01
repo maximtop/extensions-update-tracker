@@ -7,6 +7,10 @@
         "message": "Dapatkan notifikasi saat ekstensi diperbarui, riwayat versi lengkap, dan lencana belum dibaca. Lokal, tanpa akun atau pelacakan.",
         "description": "Description of the extension"
     },
+    "common_locale_id": {
+        "message": "id",
+        "description": "Locale code of this catalog for plural form selection. Do not translate"
+    },
     "options_page_title": {
         "message": "Pembaruan ekstensi",
         "description": "Title for the options page"
@@ -55,10 +59,6 @@
         "message": "Baru",
         "description": "Badge for new/unread updates in update item"
     },
-    "options_update_item_view_web_store": {
-        "message": "Lihat di Web Store",
-        "description": "Button text to view the extension on Chrome Web Store"
-    },
     "common_time_minutes_ago": {
         "message": "0 menit yang lalu | %count% menit yang lalu",
         "description": "Relative time in minutes, e.g. \"5 minutes ago\". Plural forms separated by |; %count% is the number of minutes"
@@ -102,10 +102,6 @@
     "popup_app_all_caught_up": {
         "message": "Semua sudah dilihat!",
         "description": "Message when there are no unread updates in popup"
-    },
-    "popup_app_last_checked": {
-        "message": "Terakhir diperiksa",
-        "description": "Label for last check timestamp in popup"
     },
     "common_time_just_now": {
         "message": "baru saja",
@@ -228,7 +224,7 @@
         "description": "Cancel button text in reset settings dialog"
     },
     "notification_welcome_title": {
-        "message": "Selamat datang di Extensions Update Tracker!",
+        "message": "Selamat datang di Pelacak Pembaruan Ekstensi!",
         "description": "Welcome notification title"
     },
     "notification_welcome_message": {
@@ -240,7 +236,7 @@
         "description": "Button to open updates page from welcome notification"
     },
     "options_page_document_title": {
-        "message": "Extensions Update Tracker - Setelan",
+        "message": "Pelacak Pembaruan Ekstensi - Setelan",
         "description": "Document title for the options page"
     },
     "options_extension_card_update_count": {
@@ -258,6 +254,14 @@
     "options_extension_card_collapse": {
         "message": "menciutkan",
         "description": "Action to collapse an expanded extension card"
+    },
+    "options_extension_card_expand_button": {
+        "message": "Luaskan",
+        "description": "Label of the arrow button that expands an extension card"
+    },
+    "options_extension_card_collapse_button": {
+        "message": "Ciutkan",
+        "description": "Label of the arrow button that collapses an extension card"
     },
     "options_extension_card_show_more": {
         "message": "Tampilkan %count% versi lainnya | Tampilkan %count% versi lainnya",
@@ -295,16 +299,12 @@
         "message": "Pembaruan baru",
         "description": "Aria label for new/unread update badge"
     },
-    "popup_app_since_last_review": {
-        "message": "Sejak terakhir Anda memeriksa",
-        "description": "Kicker line above the unread count in popup"
-    },
     "popup_app_total_recorded": {
         "message": "pembaruan tercatat seluruhnya | pembaruan tercatat seluruhnya",
         "description": "Suffix after the total updates count in popup, e.g. \"126 updates recorded in total\". Plural forms separated by |, chosen by that count"
     },
     "popup_app_caught_up_desc": {
-        "message": "Perubahan versi baru akan muncul di sini setelah pemeriksaan berikutnya.",
+        "message": "Perubahan versi baru akan muncul di sini saat ekstensi diperbarui.",
         "description": "Supporting text for the caught-up state in popup"
     },
     "popup_app_open_history": {

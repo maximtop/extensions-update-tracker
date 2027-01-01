@@ -7,6 +7,10 @@
         "message": "Werden Sie benachrichtigt, wenn sich Ihre Erweiterungen aktualisieren – mit vollständigem Versionsverlauf. Alles lokal.",
         "description": "Description of the extension"
     },
+    "common_locale_id": {
+        "message": "de",
+        "description": "Locale code of this catalog for plural form selection. Do not translate"
+    },
     "options_page_title": {
         "message": "Erweiterungs-Updates",
         "description": "Title for the options page"
@@ -54,10 +58,6 @@
     "options_update_item_new_badge": {
         "message": "Neu",
         "description": "Badge for new/unread updates in update item"
-    },
-    "options_update_item_view_web_store": {
-        "message": "Im Web Store anzeigen",
-        "description": "Button text to view the extension on Chrome Web Store"
     },
     "common_time_minutes_ago": {
         "message": "vor 0 Minuten | vor %count% Minute | vor %count% Minuten",
@@ -122,10 +122,6 @@
     "popup_app_all_caught_up": {
         "message": "Alles erledigt!",
         "description": "Message when there are no unread updates in popup"
-    },
-    "popup_app_last_checked": {
-        "message": "Zuletzt geprüft",
-        "description": "Label for last check timestamp in popup"
     },
     "options_empty_no_updates": {
         "message": "Noch keine Updates verfolgt",
@@ -228,7 +224,7 @@
         "description": "Cancel button text in reset settings dialog"
     },
     "notification_welcome_title": {
-        "message": "Willkommen bei Extensions Update Tracker!",
+        "message": "Willkommen beim Erweiterungs-Update-Tracker!",
         "description": "Welcome notification title"
     },
     "notification_welcome_message": {
@@ -258,6 +254,14 @@
     "options_extension_card_collapse": {
         "message": "einklappen",
         "description": "Action to collapse an expanded extension card"
+    },
+    "options_extension_card_expand_button": {
+        "message": "Erweitern",
+        "description": "Label of the arrow button that expands an extension card"
+    },
+    "options_extension_card_collapse_button": {
+        "message": "Einklappen",
+        "description": "Label of the arrow button that collapses an extension card"
     },
     "options_extension_card_show_more": {
         "message": "%count% weitere Versionen anzeigen | %count% weitere Version anzeigen | %count% weitere Versionen anzeigen",
@@ -295,16 +299,12 @@
         "message": "Neues Update",
         "description": "Aria label for new/unread update badge"
     },
-    "popup_app_since_last_review": {
-        "message": "Seit der letzten Überprüfung",
-        "description": "Kicker line above the unread count in popup"
-    },
     "popup_app_total_recorded": {
         "message": "Updates insgesamt erfasst | Update insgesamt erfasst | Updates insgesamt erfasst",
         "description": "Suffix after the total updates count in popup, e.g. \"126 updates recorded in total\". Plural forms separated by |, chosen by that count"
     },
     "popup_app_caught_up_desc": {
-        "message": "Neue Versionsänderungen erscheinen hier nach der nächsten Prüfung.",
+        "message": "Neue Versionsänderungen erscheinen hier, sobald eine Erweiterung aktualisiert wird.",
         "description": "Supporting text for the caught-up state in popup"
     },
     "popup_app_open_history": {

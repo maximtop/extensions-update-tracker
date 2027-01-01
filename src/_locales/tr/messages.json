@@ -7,6 +7,10 @@
         "message": "Uzantılarınız güncellenince bildirim alın; tam sürüm geçmişi ve okunmamış rozeti. Her şey yerel: hesap yok, izleme yok.",
         "description": "Description of the extension"
     },
+    "common_locale_id": {
+        "message": "tr",
+        "description": "Locale code of this catalog for plural form selection. Do not translate"
+    },
     "options_page_title": {
         "message": "Uzantı güncellemeleri",
         "description": "Title for the options page"
@@ -55,10 +59,6 @@
         "message": "Yeni",
         "description": "Badge for new/unread updates in update item"
     },
-    "options_update_item_view_web_store": {
-        "message": "Web Mağazası'nda görüntüle",
-        "description": "Button text to view the extension on Chrome Web Store"
-    },
     "common_time_minutes_ago": {
         "message": "0 dakika önce | %count% dakika önce",
         "description": "Relative time in minutes, e.g. \"5 minutes ago\". Plural forms separated by |; %count% is the number of minutes"
@@ -100,12 +100,8 @@
         "description": "Button to mark all updates as read in popup"
     },
     "popup_app_all_caught_up": {
-        "message": "Her şey güncel!",
+        "message": "Okunmamış güncelleme yok!",
         "description": "Message when there are no unread updates in popup"
-    },
-    "popup_app_last_checked": {
-        "message": "Son kontrol",
-        "description": "Label for last check timestamp in popup"
     },
     "common_time_just_now": {
         "message": "az önce",
@@ -228,7 +224,7 @@
         "description": "Cancel button text in reset settings dialog"
     },
     "notification_welcome_title": {
-        "message": "Extensions Update Tracker'a hoş geldiniz!",
+        "message": "Uzantı Güncelleme Takipçisi'ne hoş geldiniz!",
         "description": "Welcome notification title"
     },
     "notification_welcome_message": {
@@ -240,7 +236,7 @@
         "description": "Button to open updates page from welcome notification"
     },
     "options_page_document_title": {
-        "message": "Extensions Update Tracker - Ayarlar",
+        "message": "Uzantı Güncelleme Takipçisi - Ayarlar",
         "description": "Document title for the options page"
     },
     "options_extension_card_update_count": {
@@ -258,6 +254,14 @@
     "options_extension_card_collapse": {
         "message": "daraltmak",
         "description": "Action to collapse an expanded extension card"
+    },
+    "options_extension_card_expand_button": {
+        "message": "Genişlet",
+        "description": "Label of the arrow button that expands an extension card"
+    },
+    "options_extension_card_collapse_button": {
+        "message": "Daralt",
+        "description": "Label of the arrow button that collapses an extension card"
     },
     "options_extension_card_show_more": {
         "message": "%count% sürüm daha göster | %count% sürüm daha göster",
@@ -295,16 +299,12 @@
         "message": "Yeni güncelleme",
         "description": "Aria label for new/unread update badge"
     },
-    "popup_app_since_last_review": {
-        "message": "Son bakışınızdan bu yana",
-        "description": "Kicker line above the unread count in popup"
-    },
     "popup_app_total_recorded": {
         "message": "güncelleme toplamda kaydedildi | güncelleme toplamda kaydedildi",
         "description": "Suffix after the total updates count in popup, e.g. \"126 updates recorded in total\". Plural forms separated by |, chosen by that count"
     },
     "popup_app_caught_up_desc": {
-        "message": "Yeni sürüm değişiklikleri bir sonraki kontrolden sonra burada görünecek.",
+        "message": "Bir uzantı güncellendiğinde yeni sürüm değişiklikleri burada görünecek.",
         "description": "Supporting text for the caught-up state in popup"
     },
     "popup_app_open_history": {

@@ -21,7 +21,7 @@ Every update is stored with the version it replaced and the moment it was detect
 - Mark as read, with undo — clear the whole queue in one click, and restore it if you were too quick
 - Mute noisy extensions — stop the alerts for extensions that ship daily, while still recording their history
 - Auto-disable on update (optional) — an updated extension stays off until you review the change and switch it back on yourself
-- Search and sort — find an extension by name, order the list by most recent or most updated
+- Search and sort — find an extension by name, order the list by most recent or alphabetically
 
 #### Who it is for
 
@@ -57,7 +57,7 @@ Jedes Update wird mit der ersetzten Version und dem Zeitpunkt der Erkennung gesp
 - Als gelesen markieren, mit Rückgängig — die ganze Liste mit einem Klick leeren und bei Bedarf wiederherstellen
 - Laute Erweiterungen stummschalten — keine Benachrichtigungen für Erweiterungen, die täglich erscheinen, der Verlauf wird trotzdem aufgezeichnet
 - Automatisch deaktivieren bei Update (optional) — eine aktualisierte Erweiterung bleibt aus, bis Sie die Änderung geprüft und sie selbst wieder eingeschaltet haben
-- Suchen und sortieren — eine Erweiterung nach Namen finden, die Liste nach Aktualität oder Anzahl der Updates ordnen
+- Suchen und sortieren — eine Erweiterung nach Namen finden, die Liste nach Aktualität oder alphabetisch ordnen
 
 #### Für wen
 
@@ -93,7 +93,7 @@ Cada actualización se guarda con la versión a la que sustituyó y el momento e
 - Marcar como leído, con deshacer — vacía la lista con un clic y restáurala si te has precipitado
 - Silenciar extensiones ruidosas — sin avisos para las que se actualizan a diario, pero su historial se sigue registrando
 - Desactivación automática al actualizar (opcional) — una extensión actualizada queda apagada hasta que revises el cambio y la vuelvas a activar tú
-- Buscar y ordenar — encuentra una extensión por nombre y ordena la lista por más reciente o más actualizada
+- Buscar y ordenar — encuentra una extensión por nombre y ordena la lista por más reciente o alfabéticamente
 
 #### Para quién es
 
@@ -129,7 +129,7 @@ Chaque mise à jour est conservée avec la version qu'elle remplace et l'instant
 - Marquer comme lu, avec annulation — videz la liste en un clic, et rétablissez-la si vous avez été trop rapide
 - Mettre en sourdine les extensions bavardes — plus d'alertes pour celles qui publient tous les jours, leur historique reste enregistré
 - Désactivation automatique à la mise à jour (optionnelle) — une extension mise à jour reste éteinte jusqu'à ce que vous examiniez le changement et la réactiviez vous-même
-- Rechercher et trier — retrouvez une extension par son nom, classez la liste par récence ou par nombre de mises à jour
+- Rechercher et trier — retrouvez une extension par son nom, classez la liste par récence ou par ordre alphabétique
 
 #### Pour qui
 
@@ -165,7 +165,7 @@ Ogni aggiornamento viene salvato con la versione che ha sostituito e il momento 
 - Segna come letto, con annulla — svuota l'elenco con un clic e ripristinalo se sei stato troppo rapido
 - Silenzia le estensioni rumorose — niente avvisi per quelle che escono ogni giorno, lo storico continua comunque a essere registrato
 - Disattivazione automatica all'aggiornamento (opzionale) — un'estensione aggiornata resta spenta finché non esamini la modifica e la riattivi tu
-- Cerca e ordina — trova un'estensione per nome, ordina l'elenco per più recente o più aggiornata
+- Cerca e ordina — trova un'estensione per nome, ordina l'elenco per più recente o in ordine alfabetico
 
 #### A chi serve
 
@@ -201,7 +201,7 @@ Gratuito e open source: https://github.com/maximtop/extensions-update-tracker
 - 既読にする（取り消し可能） — ワンクリックで一覧を空にし、早すぎたと思えば元に戻せます
 - 頻繁な拡張機能をミュート — 毎日更新される拡張機能の通知を止めつつ、履歴の記録は続けます
 - 更新時の自動無効化（任意） — 更新された拡張機能は、変更を確認して自分でオンに戻すまで無効のままになります
-- 検索と並べ替え — 名前で拡張機能を探し、更新の新しい順や更新回数順に並べ替えられます
+- 検索と並べ替え — 名前で拡張機能を探し、更新の新しい順や名前順に並べ替えられます
 
 #### こんな方に
 
@@ -237,7 +237,7 @@ Gratuito e open source: https://github.com/maximtop/extensions-update-tracker
 - 읽음 처리와 실행 취소 — 클릭 한 번으로 목록을 비우고, 너무 성급했다면 되돌릴 수 있습니다
 - 잦은 확장 프로그램 음소거 — 매일 업데이트되는 확장 프로그램의 알림은 끄고 기록은 계속 남깁니다
 - 업데이트 시 자동 비활성화(선택) — 업데이트된 확장 프로그램은 변경 사항을 검토하고 직접 다시 켤 때까지 꺼진 상태로 유지됩니다
-- 검색과 정렬 — 이름으로 확장 프로그램을 찾고 최신순 또는 업데이트가 많은 순으로 정렬합니다
+- 검색과 정렬 — 이름으로 확장 프로그램을 찾고 최신순 또는 이름순으로 정렬합니다
 
 #### 이런 분께
 
@@ -273,7 +273,7 @@ Cada atualização é guardada com a versão que substituiu e o momento em que f
 - Marcar como lido, com desfazer — esvazie a lista com um clique e restaure se você foi rápido demais
 - Silenciar extensões barulhentas — sem avisos para as que saem todo dia, e o histórico continua sendo registrado
 - Desativação automática ao atualizar (opcional) — uma extensão atualizada fica desligada até você revisar a mudança e ligá-la de novo
-- Buscar e ordenar — encontre uma extensão pelo nome e ordene a lista por mais recente ou mais atualizada
+- Buscar e ordenar — encontre uma extensão pelo nome e ordene a lista por mais recente ou em ordem alfabética
 
 #### Para quem é
 
@@ -309,7 +309,7 @@ Gratuito e de código aberto: https://github.com/maximtop/extensions-update-trac
 - Отметить прочитанным, с отменой — очистить весь список одним нажатием и вернуть его, если поторопились
 - Заглушить шумные расширения — уведомления для тех, что выходят ежедневно, отключаются, история продолжает записываться
 - Автоотключение при обновлении (по желанию) — обновлённое расширение остаётся выключенным, пока вы не проверите изменение и не включите его сами
-- Поиск и сортировка — найти расширение по названию, отсортировать список по свежести или по числу обновлений
+- Поиск и сортировка — найти расширение по названию, отсортировать список по свежести или по алфавиту
 
 #### Кому это нужно
 
@@ -345,7 +345,7 @@ Gratuito e de código aberto: https://github.com/maximtop/extensions-update-trac
 - 标记为已读，可撤销 — 一键清空列表，手快了也能立即恢复
 - 静音频繁更新的扩展 — 每天都发版的扩展不再提醒，但历史照常记录
 - 更新时自动停用（可选） — 更新后的扩展保持关闭，直到你查看变更并亲自重新启用
-- 搜索与排序 — 按名称查找扩展，按最近更新或更新次数排序
+- 搜索与排序 — 按名称查找扩展，按最近更新或名称顺序排序
 
 #### 适合谁
 

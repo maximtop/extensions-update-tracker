@@ -17,7 +17,7 @@ pnpm release firefox
 ```
 
 The store-ready result is `dist/release/firefox.zip`. The source includes the
-TypeScript and React application, Rspack configuration, 10 locale catalogs,
+TypeScript and React application, Rspack configuration, locale catalogs,
 tests and the exact dependency lockfile. Dependencies come from the npm
 registry. No credentials or environment-specific files are required. The
 bundles are generated but are not minified, so the matching source archive is

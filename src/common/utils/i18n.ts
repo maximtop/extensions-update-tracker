@@ -1,5 +1,5 @@
 /**
- * @file Resolves the UI language and exposes translation helpers backed by `@adguard/translate`.
+ * @file Exposes translation helpers backed by `@adguard/translate`.
  */
 
 import { translate, type I18nInterface, type Locale } from '@adguard/translate';
@@ -8,38 +8,25 @@ import browser from 'webextension-polyfill';
 const BASE_LOCALE: Locale = 'en';
 
 /**
- * Locales bundled with the extension (folders in src/_locales),
- * in `@adguard/translate` notation: lowercase with underscore separators
- */
-const SUPPORTED_LOCALES: Locale[] = [
-    'de', 'en', 'es', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt_br', 'ru', 'tr', 'uk', 'vi', 'zh_cn', 'zh_tw',
-];
-
-/**
- * Resolves the browser UI language (BCP 47, e.g. "pt-BR") to the bundled locale
- * chrome.i18n actually serves messages from, so plural form selection matches
- * the language of the loaded messages
+ * Reads a message of the catalog the browser loaded
  *
- * @returns Locale code supported by `@adguard/translate`
+ * @param key The message key in messages.json
+ *
+ * @returns The raw message
  */
-function resolveLocale(): Locale {
-    const normalized = browser.i18n.getUILanguage().toLowerCase().replace('-', '_') as Locale;
-    if (SUPPORTED_LOCALES.includes(normalized)) {
-        return normalized;
-    }
-    const language = normalized.split('_')[0] as Locale;
-    if (SUPPORTED_LOCALES.includes(language)) {
-        return language;
-    }
-    return BASE_LOCALE;
+function getMessage(key: string): string {
+    return browser.i18n.getMessage(key);
 }
 
 const i18nInterface: I18nInterface = {
-    getMessage: (key: string) => browser.i18n.getMessage(key),
-    getUILanguage: resolveLocale,
+    getMessage,
+    // Plural forms must follow the language of the loaded messages. The browser UI language can differ:
+    // Firefox picks the catalog from its whole language list. So each catalog names its own locale.
+    // Safe assertion: the value comes from a bundled catalog, and the tests check it for every folder
+    getUILanguage: () => getMessage('common_locale_id') as Locale,
     // chrome.i18n falls back to the default locale on its own,
     // so base-locale lookups go through the same call
-    getBaseMessage: (key: string) => browser.i18n.getMessage(key),
+    getBaseMessage: getMessage,
     getBaseUILanguage: () => BASE_LOCALE,
 };
 
@@ -48,7 +35,7 @@ const translator = translate.createTranslator(i18nInterface);
 /**
  * Values substituted into `%placeholder%` markers of a message
  */
-export type TranslationParams = Record<string, string | number>;
+type TranslationParams = Record<string, string | number>;
 
 /**
  * Get a translated message, substituting `%placeholder%` parameters
@@ -74,13 +61,4 @@ export function t(key: string, params?: TranslationParams): string {
  */
 export function tPlural(key: string, count: number, params?: TranslationParams): string {
     return translator.getPlural(key, count, params);
-}
-
-/**
- * Get the current UI language
- *
- * @returns The current language code (e.g., 'en', 'zh_CN', 'es')
- */
-export function getUILanguage(): string {
-    return browser.i18n.getUILanguage();
 }

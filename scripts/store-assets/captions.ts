@@ -59,6 +59,12 @@ export const CAPTIONS: Record<string, Captions> = {
         autoDisable: 'Désactivez les extensions mises à jour jusqu’à validation',
         darkTheme: 'Un thème sombre qui suit votre navigateur',
     },
+    id: {
+        popup: 'Tahu saat ekstensi Anda diperbarui',
+        history: 'Riwayat versi lengkap dengan tanggal',
+        autoDisable: 'Ekstensi yang diperbarui nonaktif sampai disetujui',
+        darkTheme: 'Tema gelap yang mengikuti browser Anda',
+    },
     it: {
         popup: 'Scopri quando si aggiornano le tue estensioni',
         history: 'Storico delle versioni con le date',
@@ -77,6 +83,12 @@ export const CAPTIONS: Record<string, Captions> = {
         autoDisable: '업데이트된 확장 프로그램은 승인할 때까지 비활성화',
         darkTheme: '브라우저 설정을 따르는 다크 테마',
     },
+    pl: {
+        popup: 'Wiedz, kiedy aktualizują się rozszerzenia',
+        history: 'Historia wersji z datami',
+        autoDisable: 'Zaktualizowane rozszerzenia czekają na akceptację',
+        darkTheme: 'Ciemny motyw zgodny z przeglądarką',
+    },
     pt_BR: {
         popup: 'Saiba quando suas extensões são atualizadas',
         history: 'Histórico de versões com datas',
@@ -89,10 +101,34 @@ export const CAPTIONS: Record<string, Captions> = {
         autoDisable: 'Обновлённые расширения отключаются до одобрения',
         darkTheme: 'Тёмная тема вслед за браузером',
     },
+    tr: {
+        popup: 'Uzantılarınız güncellenince haberiniz olsun',
+        history: 'Tarihleriyle sürüm geçmişi',
+        autoDisable: 'Güncellenen uzantılar onayınıza dek kapalı kalır',
+        darkTheme: 'Tarayıcınıza uyan koyu tema',
+    },
+    uk: {
+        popup: 'Знайте, коли оновлюються розширення',
+        history: 'Історія версій з датами',
+        autoDisable: 'Оновлені розширення вимкнені до вашої згоди',
+        darkTheme: 'Темна тема слідом за браузером',
+    },
+    vi: {
+        popup: 'Biết ngay khi tiện ích được cập nhật',
+        history: 'Lịch sử phiên bản kèm ngày',
+        autoDisable: 'Tắt tiện ích vừa cập nhật cho đến khi bạn duyệt',
+        darkTheme: 'Giao diện tối theo trình duyệt',
+    },
     zh_CN: {
         popup: '扩展何时更新\n一目了然',
         history: '带日期的版本历史',
         autoDisable: '扩展更新后先停用，经您确认再启用',
         darkTheme: '深色主题，跟随浏览器设置',
+    },
+    zh_TW: {
+        popup: '擴充功能何時更新\n一目了然',
+        history: '附日期的版本記錄',
+        autoDisable: '擴充功能更新後先停用，經您確認再啟用',
+        darkTheme: '深色主題，跟隨瀏覽器設定',
     },
 };

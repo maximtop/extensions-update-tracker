@@ -7,6 +7,10 @@
         "message": "Сповіщення про оновлення розширень, повна історія версій і лічильник непрочитаних. Усе локально, без облікових записів і стеження.",
         "description": "Description of the extension"
     },
+    "common_locale_id": {
+        "message": "uk",
+        "description": "Locale code of this catalog for plural form selection. Do not translate"
+    },
     "options_page_title": {
         "message": "Оновлення розширень",
         "description": "Title for the options page"
@@ -55,10 +59,6 @@
         "message": "Нове",
         "description": "Badge for new/unread updates in update item"
     },
-    "options_update_item_view_web_store": {
-        "message": "Переглянути у Вебмагазині",
-        "description": "Button text to view the extension on Chrome Web Store"
-    },
     "common_time_minutes_ago": {
         "message": "0 хвилин тому | %count% хвилину тому | %count% хвилини тому | %count% хвилин тому",
         "description": "Relative time in minutes, e.g. \"5 minutes ago\". Plural forms separated by |; %count% is the number of minutes"
@@ -102,10 +102,6 @@
     "popup_app_all_caught_up": {
         "message": "Ви все переглянули!",
         "description": "Message when there are no unread updates in popup"
-    },
-    "popup_app_last_checked": {
-        "message": "Остання перевірка",
-        "description": "Label for last check timestamp in popup"
     },
     "common_time_just_now": {
         "message": "щойно",
@@ -228,7 +224,7 @@
         "description": "Cancel button text in reset settings dialog"
     },
     "notification_welcome_title": {
-        "message": "Ласкаво просимо до Extensions Update Tracker!",
+        "message": "Вас вітає «Трекер оновлень розширень»!",
         "description": "Welcome notification title"
     },
     "notification_welcome_message": {
@@ -240,7 +236,7 @@
         "description": "Button to open updates page from welcome notification"
     },
     "options_page_document_title": {
-        "message": "Extensions Update Tracker – Налаштування",
+        "message": "Трекер оновлень розширень – Налаштування",
         "description": "Document title for the options page"
     },
     "options_extension_card_update_count": {
@@ -258,6 +254,14 @@
     "options_extension_card_collapse": {
         "message": "згорнути",
         "description": "Action to collapse an expanded extension card"
+    },
+    "options_extension_card_expand_button": {
+        "message": "Розгорнути",
+        "description": "Label of the arrow button that expands an extension card"
+    },
+    "options_extension_card_collapse_button": {
+        "message": "Згорнути",
+        "description": "Label of the arrow button that collapses an extension card"
     },
     "options_extension_card_show_more": {
         "message": "Показати ще %count% версій | Показати ще %count% версію | Показати ще %count% версії | Показати ще %count% версій",
@@ -288,23 +292,19 @@
         "description": "Aria label for read update item"
     },
     "options_update_item_aria_label_unread": {
-        "message": "Версія %version%, непрочитане, оновлено %time_ago%",
+        "message": "Версія %version%, непрочитана, оновлено %time_ago%",
         "description": "Aria label for unread update item"
     },
     "options_update_item_new_badge_aria": {
         "message": "Нове оновлення",
         "description": "Aria label for new/unread update badge"
     },
-    "popup_app_since_last_review": {
-        "message": "Від вашого останнього перегляду",
-        "description": "Kicker line above the unread count in popup"
-    },
     "popup_app_total_recorded": {
         "message": "оновлень записано загалом | оновлення записано загалом | оновлення записано загалом | оновлень записано загалом",
         "description": "Suffix after the total updates count in popup, e.g. \"126 updates recorded in total\". Plural forms separated by |, chosen by that count"
     },
     "popup_app_caught_up_desc": {
-        "message": "Нові зміни версій з’являться тут після наступної перевірки.",
+        "message": "Нові зміни версій з’являться тут, коли оновиться розширення.",
         "description": "Supporting text for the caught-up state in popup"
     },
     "popup_app_open_history": {

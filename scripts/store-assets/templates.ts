@@ -42,6 +42,7 @@ const SCRIPT_SERIFS: Record<string, string> = {
     ja: "'Hiragino Mincho ProN'",
     ko: 'AppleMyungjo',
     'zh-CN': "'Songti SC'",
+    'zh-TW': "'Songti TC'",
 };
 
 const FEATURED_ICON = `<img src="${iconDataUrl(FEATURED_EXTENSION.icon)}" width="100%" height="100%">`;

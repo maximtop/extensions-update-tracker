@@ -7,6 +7,10 @@
         "message": "Get notified when your extensions update, with a full version history and an unread badge. All local — no account, no tracking.",
         "description": "Description of the extension"
     },
+    "common_locale_id": {
+        "message": "en",
+        "description": "Locale code of this catalog for plural form selection. Do not translate"
+    },
     "options_page_title": {
         "message": "Extension updates",
         "description": "Title for the options page"
@@ -55,10 +59,6 @@
         "message": "New",
         "description": "Badge for new/unread updates in update item"
     },
-    "options_update_item_view_web_store": {
-        "message": "View on Web Store",
-        "description": "Button text to view the extension on Chrome Web Store"
-    },
     "common_time_minutes_ago": {
         "message": "0 minutes ago | %count% minute ago | %count% minutes ago",
         "description": "Relative time in minutes, e.g. \"5 minutes ago\". Plural forms separated by |; %count% is the number of minutes"
@@ -102,10 +102,6 @@
     "popup_app_all_caught_up": {
         "message": "All caught up!",
         "description": "Message when there are no unread updates in popup"
-    },
-    "popup_app_last_checked": {
-        "message": "Last checked",
-        "description": "Label for last check timestamp in popup"
     },
     "common_time_just_now": {
         "message": "just now",
@@ -259,6 +255,14 @@
         "message": "collapse",
         "description": "Action to collapse an expanded extension card"
     },
+    "options_extension_card_expand_button": {
+        "message": "Expand",
+        "description": "Label of the arrow button that expands an extension card"
+    },
+    "options_extension_card_collapse_button": {
+        "message": "Collapse",
+        "description": "Label of the arrow button that collapses an extension card"
+    },
     "options_extension_card_show_more": {
         "message": "Show %count% more versions | Show %count% more version | Show %count% more versions",
         "description": "Button to show more version history. Plural forms separated by |; %count% is the number of hidden versions"
@@ -295,16 +299,12 @@
         "message": "New update",
         "description": "Aria label for new/unread update badge"
     },
-    "popup_app_since_last_review": {
-        "message": "Since you last checked",
-        "description": "Kicker line above the unread count in popup"
-    },
     "popup_app_total_recorded": {
         "message": "updates recorded in total | update recorded in total | updates recorded in total",
         "description": "Suffix after the total updates count in popup, e.g. \"126 updates recorded in total\". Plural forms separated by |, chosen by that count"
     },
     "popup_app_caught_up_desc": {
-        "message": "New version changes will appear here after the next check.",
+        "message": "New version changes will appear here when an extension updates.",
         "description": "Supporting text for the caught-up state in popup"
     },
     "popup_app_open_history": {

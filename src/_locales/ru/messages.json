@@ -7,6 +7,10 @@
         "message": "Уведомляем, когда обновляются ваши расширения: полная история версий и счётчик непрочитанных. Всё локально.",
         "description": "Description of the extension"
     },
+    "common_locale_id": {
+        "message": "ru",
+        "description": "Locale code of this catalog for plural form selection. Do not translate"
+    },
     "options_page_title": {
         "message": "Обновления расширений",
         "description": "Title for the updates page"
@@ -55,10 +59,6 @@
         "message": "Новое",
         "description": "Badge for new/unread updates"
     },
-    "options_update_item_view_web_store": {
-        "message": "Посмотреть в Web Store",
-        "description": "Button text to view the extension on Chrome Web Store"
-    },
     "options_extension_card_update_count": {
         "message": "%count% обновлений | %count% обновление | %count% обновления | %count% обновлений",
         "description": "Recorded updates count in extension card. Plural forms separated by |; %count% is the number"
@@ -74,6 +74,14 @@
     "options_extension_card_collapse": {
         "message": "свернуть",
         "description": "Action to collapse an expanded extension card"
+    },
+    "options_extension_card_expand_button": {
+        "message": "Развернуть",
+        "description": "Label of the arrow button that expands an extension card"
+    },
+    "options_extension_card_collapse_button": {
+        "message": "Свернуть",
+        "description": "Label of the arrow button that collapses an extension card"
     },
     "options_extension_card_show_more": {
         "message": "Показать ещё %count% версий | Показать ещё %count% версию | Показать ещё %count% версии | Показать ещё %count% версий",
@@ -167,10 +175,6 @@
         "message": "Все проверено!",
         "description": "Message when there are no unread updates in popup"
     },
-    "popup_app_last_checked": {
-        "message": "Последняя проверка",
-        "description": "Label for last check timestamp in popup"
-    },
     "common_time_just_now": {
         "message": "только что",
         "description": "Time indicator for very recent activity in time utility"
@@ -260,7 +264,7 @@
         "description": "Cancel button text in reset settings dialog"
     },
     "notification_welcome_title": {
-        "message": "Добро пожаловать в Extensions Update Tracker!",
+        "message": "Добро пожаловать в «Трекер расширений»!",
         "description": "Welcome notification title"
     },
     "notification_welcome_message": {
@@ -295,16 +299,12 @@
         "message": "Новое обновление",
         "description": "Aria label for new/unread update badge"
     },
-    "popup_app_since_last_review": {
-        "message": "С момента последнего просмотра",
-        "description": "Kicker line above the unread count in popup"
-    },
     "popup_app_total_recorded": {
         "message": "обновлений записано всего | обновление записано всего | обновления записано всего | обновлений записано всего",
         "description": "Suffix after the total updates count in popup, e.g. \"126 updates recorded in total\". Plural forms separated by |, chosen by that count"
     },
     "popup_app_caught_up_desc": {
-        "message": "Новые изменения версий появятся здесь после следующей проверки.",
+        "message": "Новые изменения версий появятся здесь, когда обновится расширение.",
         "description": "Supporting text for the caught-up state in popup"
     },
     "popup_app_open_history": {

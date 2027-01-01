@@ -7,6 +7,10 @@
         "message": "擴充功能更新時通知您，提供完整版本記錄和未讀徽章。資料全部留在本機，無需帳戶、不追蹤。",
         "description": "Description of the extension"
     },
+    "common_locale_id": {
+        "message": "zh_tw",
+        "description": "Locale code of this catalog for plural form selection. Do not translate"
+    },
     "options_page_title": {
         "message": "擴充功能更新",
         "description": "Title for the options page"
@@ -55,10 +59,6 @@
         "message": "新",
         "description": "Badge for new/unread updates in update item"
     },
-    "options_update_item_view_web_store": {
-        "message": "在線上應用程式商店查看",
-        "description": "Button text to view the extension on Chrome Web Store"
-    },
     "common_time_minutes_ago": {
         "message": "0 分鐘前 | %count% 分鐘前",
         "description": "Relative time in minutes, e.g. \"5 minutes ago\". Plural forms separated by |; %count% is the number of minutes"
@@ -102,10 +102,6 @@
     "popup_app_all_caught_up": {
         "message": "全部看完了！",
         "description": "Message when there are no unread updates in popup"
-    },
-    "popup_app_last_checked": {
-        "message": "上次檢查",
-        "description": "Label for last check timestamp in popup"
     },
     "common_time_just_now": {
         "message": "剛剛",
@@ -228,7 +224,7 @@
         "description": "Cancel button text in reset settings dialog"
     },
     "notification_welcome_title": {
-        "message": "歡迎使用 Extensions Update Tracker！",
+        "message": "歡迎使用擴充功能更新追蹤器！",
         "description": "Welcome notification title"
     },
     "notification_welcome_message": {
@@ -240,7 +236,7 @@
         "description": "Button to open updates page from welcome notification"
     },
     "options_page_document_title": {
-        "message": "Extensions Update Tracker - 設定",
+        "message": "擴充功能更新追蹤器 - 設定",
         "description": "Document title for the options page"
     },
     "options_extension_card_update_count": {
@@ -258,6 +254,14 @@
     "options_extension_card_collapse": {
         "message": "收合",
         "description": "Action to collapse an expanded extension card"
+    },
+    "options_extension_card_expand_button": {
+        "message": "展開",
+        "description": "Label of the arrow button that expands an extension card"
+    },
+    "options_extension_card_collapse_button": {
+        "message": "收合",
+        "description": "Label of the arrow button that collapses an extension card"
     },
     "options_extension_card_show_more": {
         "message": "再顯示 %count% 個版本 | 再顯示 %count% 個版本",
@@ -295,16 +299,12 @@
         "message": "新的更新",
         "description": "Aria label for new/unread update badge"
     },
-    "popup_app_since_last_review": {
-        "message": "自您上次查看以來",
-        "description": "Kicker line above the unread count in popup"
-    },
     "popup_app_total_recorded": {
         "message": "筆累計更新記錄 | 筆累計更新記錄",
         "description": "Suffix after the total updates count in popup, e.g. \"126 updates recorded in total\". Plural forms separated by |, chosen by that count"
     },
     "popup_app_caught_up_desc": {
-        "message": "下次檢查後，新的版本變更會顯示在這裡。",
+        "message": "擴充功能更新後，新的版本變更會顯示在這裡。",
         "description": "Supporting text for the caught-up state in popup"
     },
     "popup_app_open_history": {

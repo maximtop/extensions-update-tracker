@@ -7,6 +7,10 @@
         "message": "Nhận thông báo khi tiện ích cập nhật, xem đủ lịch sử phiên bản và huy hiệu chưa đọc. Lưu cục bộ, không tài khoản, không theo dõi.",
         "description": "Description of the extension"
     },
+    "common_locale_id": {
+        "message": "vi",
+        "description": "Locale code of this catalog for plural form selection. Do not translate"
+    },
     "options_page_title": {
         "message": "Bản cập nhật tiện ích",
         "description": "Title for the options page"
@@ -24,7 +28,7 @@
         "description": "Label for unread updates count in stats bar. Plural forms separated by |, chosen by that count"
     },
     "options_stats_total_updates": {
-        "message": "tổng số đã ghi",
+        "message": "bản cập nhật đã ghi nhận",
         "description": "Label for total updates count in stats bar"
     },
     "options_controls_mark_all_read": {
@@ -54,10 +58,6 @@
     "options_update_item_new_badge": {
         "message": "Mới",
         "description": "Badge for new/unread updates in update item"
-    },
-    "options_update_item_view_web_store": {
-        "message": "Xem trên Web Store",
-        "description": "Button text to view the extension on Chrome Web Store"
     },
     "common_time_minutes_ago": {
         "message": "0 phút trước | %count% phút trước",
@@ -102,10 +102,6 @@
     "popup_app_all_caught_up": {
         "message": "Bạn đã xem hết!",
         "description": "Message when there are no unread updates in popup"
-    },
-    "popup_app_last_checked": {
-        "message": "Lần kiểm tra gần nhất",
-        "description": "Label for last check timestamp in popup"
     },
     "common_time_just_now": {
         "message": "vừa xong",
@@ -228,7 +224,7 @@
         "description": "Cancel button text in reset settings dialog"
     },
     "notification_welcome_title": {
-        "message": "Chào mừng bạn đến với Extensions Update Tracker!",
+        "message": "Chào mừng bạn đến với Trình theo dõi cập nhật tiện ích!",
         "description": "Welcome notification title"
     },
     "notification_welcome_message": {
@@ -240,7 +236,7 @@
         "description": "Button to open updates page from welcome notification"
     },
     "options_page_document_title": {
-        "message": "Extensions Update Tracker - Cài đặt",
+        "message": "Trình theo dõi cập nhật tiện ích - Cài đặt",
         "description": "Document title for the options page"
     },
     "options_extension_card_update_count": {
@@ -259,12 +255,20 @@
         "message": "thu gọn",
         "description": "Action to collapse an expanded extension card"
     },
+    "options_extension_card_expand_button": {
+        "message": "Mở rộng",
+        "description": "Label of the arrow button that expands an extension card"
+    },
+    "options_extension_card_collapse_button": {
+        "message": "Thu gọn",
+        "description": "Label of the arrow button that collapses an extension card"
+    },
     "options_extension_card_show_more": {
         "message": "Hiện thêm %count% phiên bản | Hiện thêm %count% phiên bản",
         "description": "Button to show more version history. Plural forms separated by |; %count% is the number of hidden versions"
     },
     "options_extension_card_show_less": {
-        "message": "Thu gọn",
+        "message": "Ẩn bớt",
         "description": "Button to collapse version history"
     },
     "options_extension_card_local_badge": {
@@ -295,16 +299,12 @@
         "message": "Bản cập nhật mới",
         "description": "Aria label for new/unread update badge"
     },
-    "popup_app_since_last_review": {
-        "message": "Kể từ lần xem gần nhất",
-        "description": "Kicker line above the unread count in popup"
-    },
     "popup_app_total_recorded": {
         "message": "bản cập nhật đã ghi nhận tổng cộng | bản cập nhật đã ghi nhận tổng cộng",
         "description": "Suffix after the total updates count in popup, e.g. \"126 updates recorded in total\". Plural forms separated by |, chosen by that count"
     },
     "popup_app_caught_up_desc": {
-        "message": "Thay đổi phiên bản mới sẽ xuất hiện ở đây sau lần kiểm tra tiếp theo.",
+        "message": "Thay đổi phiên bản mới sẽ xuất hiện ở đây khi một tiện ích được cập nhật.",
         "description": "Supporting text for the caught-up state in popup"
     },
     "popup_app_open_history": {

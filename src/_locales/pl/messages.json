@@ -7,6 +7,10 @@
         "message": "Powiadomienia o aktualizacjach rozszerzeń, pełna historia wersji i licznik nieprzeczytanych. Lokalnie — bez konta i śledzenia.",
         "description": "Description of the extension"
     },
+    "common_locale_id": {
+        "message": "pl",
+        "description": "Locale code of this catalog for plural form selection. Do not translate"
+    },
     "options_page_title": {
         "message": "Aktualizacje rozszerzeń",
         "description": "Title for the options page"
@@ -24,7 +28,7 @@
         "description": "Label for unread updates count in stats bar. Plural forms separated by |, chosen by that count"
     },
     "options_stats_total_updates": {
-        "message": "zapisanych łącznie",
+        "message": "łącznie w historii",
         "description": "Label for total updates count in stats bar"
     },
     "options_controls_mark_all_read": {
@@ -52,12 +56,8 @@
         "description": "Version label in update item"
     },
     "options_update_item_new_badge": {
-        "message": "Nowe",
+        "message": "Nowa",
         "description": "Badge for new/unread updates in update item"
-    },
-    "options_update_item_view_web_store": {
-        "message": "Zobacz w Web Store",
-        "description": "Button text to view the extension on Chrome Web Store"
     },
     "common_time_minutes_ago": {
         "message": "0 minut temu | %count% minutę temu | %count% minuty temu | %count% minut temu",
@@ -102,10 +102,6 @@
     "popup_app_all_caught_up": {
         "message": "Wszystko przejrzane!",
         "description": "Message when there are no unread updates in popup"
-    },
-    "popup_app_last_checked": {
-        "message": "Ostatnie sprawdzenie",
-        "description": "Label for last check timestamp in popup"
     },
     "common_time_just_now": {
         "message": "przed chwilą",
@@ -228,7 +224,7 @@
         "description": "Cancel button text in reset settings dialog"
     },
     "notification_welcome_title": {
-        "message": "Witamy w Extensions Update Tracker!",
+        "message": "Witamy w Monitorze aktualizacji rozszerzeń!",
         "description": "Welcome notification title"
     },
     "notification_welcome_message": {
@@ -240,7 +236,7 @@
         "description": "Button to open updates page from welcome notification"
     },
     "options_page_document_title": {
-        "message": "Extensions Update Tracker – Ustawienia",
+        "message": "Monitor aktualizacji rozszerzeń – Ustawienia",
         "description": "Document title for the options page"
     },
     "options_extension_card_update_count": {
@@ -258,6 +254,14 @@
     "options_extension_card_collapse": {
         "message": "zwinąć",
         "description": "Action to collapse an expanded extension card"
+    },
+    "options_extension_card_expand_button": {
+        "message": "Rozwiń",
+        "description": "Label of the arrow button that expands an extension card"
+    },
+    "options_extension_card_collapse_button": {
+        "message": "Zwiń",
+        "description": "Label of the arrow button that collapses an extension card"
     },
     "options_extension_card_show_more": {
         "message": "Pokaż jeszcze %count% wersji | Pokaż jeszcze %count% wersję | Pokaż jeszcze %count% wersje | Pokaż jeszcze %count% wersji",
@@ -295,16 +299,12 @@
         "message": "Nowa aktualizacja",
         "description": "Aria label for new/unread update badge"
     },
-    "popup_app_since_last_review": {
-        "message": "Od ostatniego sprawdzenia",
-        "description": "Kicker line above the unread count in popup"
-    },
     "popup_app_total_recorded": {
         "message": "zapisanych aktualizacji łącznie | zapisana aktualizacja łącznie | zapisane aktualizacje łącznie | zapisanych aktualizacji łącznie",
         "description": "Suffix after the total updates count in popup, e.g. \"126 updates recorded in total\". Plural forms separated by |, chosen by that count"
     },
     "popup_app_caught_up_desc": {
-        "message": "Nowe zmiany wersji pojawią się tutaj po następnym sprawdzeniu.",
+        "message": "Nowe zmiany wersji pojawią się tutaj po aktualizacji rozszerzenia.",
         "description": "Supporting text for the caught-up state in popup"
     },
     "popup_app_open_history": {
